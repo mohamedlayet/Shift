@@ -25,3 +25,6 @@ Progress is saved in the browser's localStorage (`mmr-v3`), so it stays on each 
 
 ## Microscope
 `src/6d-scope.js` shows the Patho and Para practical slide photos behind an eyepiece (move, focus, power). Answers are saved on the matching bank questions.
+
+## Passcode page
+`python tools/passcode.py` sets a new code and publishes; `--off` opens the site. It hides the site from visitors, but this repository is still public, so it is not real protection.

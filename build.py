@@ -98,6 +98,7 @@ html = f"""<!doctype html>
 <title>Mid-Module Revision</title>
 <meta name="claude:search" content="A study app for medical students revising for the practical and final exams in microbiology, parasitology, pathology and pharmacology. Students read lecture summaries, answer a multiple-choice question bank, take timed mock exams, flip flashcards and review their mistakes. Mixed Arabic and English interface with a crimson header, subject emblems and an istighfar break page where a tree grows as you tap. Similar to a question bank or revision app.">
 <meta name="description" content="Mid-Module Revision · Foundation 2: {len(qs)} practical and final exam questions, lecture summaries, mock exams, flashcards and spaced review. Made by Mohamed Ellayet.">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#C41E3A">
 <link rel="icon" href="{icon}">
 <script>try{{var s=JSON.parse(localStorage.getItem('mmr-v3')||'{{}}').set||{{}},t=s.theme||'auto';document.documentElement.dataset.accent=s.accent||'crimson';document.documentElement.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t}}catch(e){{}}</script>
