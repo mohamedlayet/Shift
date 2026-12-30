@@ -1603,13 +1603,13 @@ const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { local
 /* Short-run review built for the 10 days before the exam:
    wrong / "مش عارف" → back in review right away · guessed → after 12 hours
    right in review → box up: 1 → 2 → 3 → 5 days · nothing is pushed past the day before the exam */
-const EXAMS = [{ d: '2027-01-05', n: 'فاينال فارما ومايكرو', s: ['phar', 'micro'] }, { d: '2027-01-09', n: 'فاينال باثولوجي وباراسايت', s: ['path', 'para'] }];
+const EXAMS = [{ d: '2027-01-10', n: 'امتحان العملي', g: 'prac' }, { d: '2027-01-18', n: 'الفاينال', g: 'final' }];
 const isoDay = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
 const ownExam = () => S.set.exam && S.set.exam >= isoDay() ? S.set.exam : ''; // a date the student set; ignored once it's past
 const nextExam = () => EXAMS.find(e => e.d >= isoDay()) || EXAMS[EXAMS.length - 1];
 const examDay = () => ownExam() || nextExam().d;
 const examName = () => ownExam() ? 'الامتحان' : nextExam().n;
-const examOf = id => { const e = QI[id] && EXAMS.find(x => x.s.includes(LEC[QI[id].lec].s)); return ownExam() || (e ? e.d : examDay()); };
+const examOf = id => { const e = QI[id] && EXAMS.find(x => x.g === LEC[QI[id].lec].g); return ownExam() || (e ? e.d : examDay()); };
 const BOX = [0, 0, 1, 2, 3, 5]; // days, by box
 const lastCall = id => new Date(examOf(id) + 'T08:00').getTime() - DAY; // morning of the day before
 const capD = (d, id) => { const c = lastCall(id); return c > now() ? Math.min(d, c) : d; };
@@ -2530,7 +2530,7 @@ function vSettings() {
     <div class="set-row"><div style="flex:1"><h4>الثيم</h4><p>فاتح، غامق، أو زي الجهاز</p></div><div class="seg" id="st-th"><button data-v="light" class="${t === 'light' ? 'on' : ''}">الفاتح</button><button data-v="dark" class="${t === 'dark' ? 'on' : ''}">الغامق</button><button data-v="auto" class="${t === 'auto' ? 'on' : ''}">تلقائي</button></div></div>
     <div class="set-row"><div style="flex:1"><h4>لون الموقع</h4><p>اختار اللون اللي يريّح عينك</p></div><div class="swatches" id="st-ac">${ACCENTS.map(([v, c, l]) => `<button data-v="${v}" title="${l}" aria-label="${l}" style="--sw:${c}" class="${(S.set.accent || 'crimson') === v ? 'on' : ''}"></button>`).join('')}</div></div>
     <div class="set-row"><div style="flex:1"><h4>هدفك اليومي</h4><p>عدد الأسئلة اللي عايز تحلها كل يوم</p></div><input type="number" id="st-goal" min="5" max="300" step="5" value="${S.set.goal}" style="width:90px"></div>
-    <div class="set-row"><div style="flex:1"><h4>ميعاد الامتحان</h4><p>هيظهرلك عدّاد في الرئيسية، والمراجعة بتتظبط عليه (المتسجّل: فارما ومايكرو 5 يناير، باثولوجي وباراسايت 9 يناير)</p></div><input type="date" id="st-exam" value="${examDay()}"></div>
+    <div class="set-row"><div style="flex:1"><h4>ميعاد الامتحان</h4><p>هيظهرلك عدّاد في الرئيسية، والمراجعة بتتظبط عليه (المتسجّل: العملي 10 يناير، الفاينال 18 يناير)</p></div><input type="date" id="st-exam" value="${examDay()}"></div>
     <div class="set-row"><div style="flex:1"><h4>ترتيب الاختيارات عشوائي</h4><p>عشان متحفظش مكان الإجابة</p></div><label class="toggle"><input type="checkbox" id="st-sh" ${S.set.shuffle ? 'checked' : ''}></label></div>
     <div class="set-row"><div style="flex:1"><h4>زرار “بخمّن”</h4><p>لو خمّنت وطلعت صح، السؤال يرجعلك في المراجعة</p></div><label class="toggle"><input type="checkbox" id="st-cf" ${S.set.conf ? 'checked' : ''}></label></div>
     <div class="set-row"><div style="flex:1"><h4>حجم الخط</h4><p>للأسئلة والملخصات</p></div><div class="seg" id="st-fs">${[[.9, 'صغير'], [1, 'عادي'], [1.1, 'كبير'], [1.2, 'أكبر']].map(([v, l]) => `<button data-v="${v}" class="${+S.set.fs === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>

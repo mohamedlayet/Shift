@@ -33,13 +33,13 @@ const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { local
 /* Short-run review built for the 10 days before the exam:
    wrong / "مش عارف" → back in review right away · guessed → after 12 hours
    right in review → box up: 1 → 2 → 3 → 5 days · nothing is pushed past the day before the exam */
-const EXAMS = [{ d: '2027-01-05', n: 'فاينال فارما ومايكرو', s: ['phar', 'micro'] }, { d: '2027-01-09', n: 'فاينال باثولوجي وباراسايت', s: ['path', 'para'] }];
+const EXAMS = [{ d: '2027-01-10', n: 'امتحان العملي', g: 'prac' }, { d: '2027-01-18', n: 'الفاينال', g: 'final' }];
 const isoDay = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
 const ownExam = () => S.set.exam && S.set.exam >= isoDay() ? S.set.exam : ''; // a date the student set; ignored once it's past
 const nextExam = () => EXAMS.find(e => e.d >= isoDay()) || EXAMS[EXAMS.length - 1];
 const examDay = () => ownExam() || nextExam().d;
 const examName = () => ownExam() ? 'الامتحان' : nextExam().n;
-const examOf = id => { const e = QI[id] && EXAMS.find(x => x.s.includes(LEC[QI[id].lec].s)); return ownExam() || (e ? e.d : examDay()); };
+const examOf = id => { const e = QI[id] && EXAMS.find(x => x.g === LEC[QI[id].lec].g); return ownExam() || (e ? e.d : examDay()); };
 const BOX = [0, 0, 1, 2, 3, 5]; // days, by box
 const lastCall = id => new Date(examOf(id) + 'T08:00').getTime() - DAY; // morning of the day before
 const capD = (d, id) => { const c = lastCall(id); return c > now() ? Math.min(d, c) : d; };
