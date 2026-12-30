@@ -94,7 +94,7 @@
 "g": "prac",
 "label": "Practical 5",
 "badge": "P5",
-"title": "Fungi & Viruses"
+"title": "Fungi (Candida)"
 },
 {
 "id": "micro-p6",
@@ -7586,15 +7586,14 @@
 "id": "f2p-ml-6",
 "lec": "micro-p2",
 "src": "prac",
-"q": "Identify this culture medium: type, composition, uses, and method of sterilization.",
+"q": "Identify this culture medium: type, use, and method of sterilization.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
 "Name: Peptone water",
 "Type: Simple medium",
-"Composition: 1% peptone + 0.5% NaCl",
-"Uses: (1) Base for other media, (2) Indole test",
+"Uses: Base for other media",
 "Method of sterilization: Autoclaving"
 ],
 "x": "Peptone water is 1% peptone with 0.5% NaCl, a simple medium, and it has two uses in the file: a base for other media and the indole test. Like the other simple media it is autoclaved.",
@@ -7606,15 +7605,14 @@
 "id": "f2p-ml-7",
 "lec": "micro-p2",
 "src": "prac",
-"q": "Identify this culture medium: type, composition, uses, and method of sterilization.",
+"q": "Identify this culture medium: type, use, and method of sterilization.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
 "Name: Nutrient broth",
 "Type: Simple medium",
-"Composition: 1% peptone + 0.5% NaCl + meat filtrate",
-"Uses: (1) Culture of bacteria, (2) Base for coagulase test",
+"Uses: Culture of bacteria",
 "Method of sterilization: Autoclaving"
 ],
 "x": "Nutrient broth is the peptone/NaCl base with meat filtrate added, and the meat filtrate is what makes it a culture medium rather than just a base. It is used for culturing bacteria and as the base for the coagulase test, and it is autoclaved.",
@@ -7705,14 +7703,13 @@
 "id": "f2p-ml-12",
 "lec": "micro-p2",
 "src": "prac",
-"q": "Identify this culture medium: type, composition, use, and selective agent.",
+"q": "Identify this culture medium: type, use, and selective agent.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
 "Name: Lowenstein-Jensen (L-J) medium",
 "Type: Selective medium",
-"Composition: 3 parts fresh beaten eggs + 1 part water + malachite green",
 "Use: Culture of Mycobacterium tuberculosis",
 "Why selective? Malachite green inhibits all bacteria except M. tuberculosis"
 ],
@@ -7726,14 +7723,13 @@
 "id": "f2p-ml-13",
 "lec": "micro-p2",
 "src": "prac",
-"q": "Identify this culture medium: type, composition, use, selective agent, and differential components.",
+"q": "Identify this culture medium: type, use, selective agent, and differential components.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
 "Name: TCBS (Thiosulfate Citrate Bile Salt Sucrose) agar",
 "Type: Selective & differential medium",
-"Composition: Thiosulfate, citrate, bile salts, sucrose, bromothymol blue",
 "Use: Isolation of Vibrio cholerae; Sterilization: Autoclave",
 "Why selective? Alkaline pH",
 "Why differential? Test sugar = sucrose; Indicator = bromothymol blue"
@@ -7806,14 +7802,14 @@
 "id": "f2p-ml-39",
 "lec": "micro-p2",
 "src": "prac",
-"q": "Identify this apparatus and state its two main uses with examples.",
+"q": "Identify this apparatus and state its two main uses.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
 "Name: Anaerobic gas pack jar",
 "1. Culture anaerobic bacteria (e.g., Clostridium)",
-"2. Culture microaerophilic bacteria requiring low oxygen tension (2–10%): Helicobacter, Campylobacter (42°C), M. bovis"
+"2. Culture microaerophilic bacteria"
 ],
 "x": "The anaerobic gas pack jar has two uses: anaerobes such as Clostridium, and microaerophiles needing a low oxygen tension of 2-10% - Helicobacter, Campylobacter (grown at 42°C) and M. bovis.",
 "pics": [
@@ -7954,7 +7950,7 @@
 "id": "f2p-ml-21",
 "lec": "micro-p3",
 "src": "prac",
-"q": "Identify this test, its principle, positive organism, and negative organism.",
+"q": "Identify this test and give a positive and a negative organism.",
 "w": 1,
 "o": [],
 "a": "",
@@ -7974,7 +7970,7 @@
 "id": "f2p-ml-22",
 "lec": "micro-p3",
 "src": "prac",
-"q": "Identify this test, its principle, positive organism, and negative organism.",
+"q": "Identify this test and give a positive and a negative organism.",
 "w": 1,
 "o": [],
 "a": "",
@@ -8102,15 +8098,14 @@
 "id": "f2p-ml-28",
 "lec": "micro-p4",
 "src": "prac",
-"q": "Identify this test, what it detects, and give positive & negative organisms.",
+"q": "Identify this test, what it detects, and the organism it is the key test for.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
 "Test: Oxidase test (key test for detection of Neisseria)",
 "Detects: Oxidase enzyme",
-"Positive (+ve): Neisseria",
-"Negative (−ve): Enterobacteriaceae (E. coli, Klebsiella)"
+"Positive (+ve): Neisseria"
 ],
 "x": "The oxidase test detects the oxidase enzyme: positive for Neisseria and negative for the Enterobacteriaceae such as E. coli and Klebsiella, which is why the file calls it the key test for Neisseria.",
 "pics": [
@@ -8137,130 +8132,20 @@
 ]
 },
 {
-"id": "f2p-ml-30",
-"lec": "micro-p4",
-"src": "prac",
-"q": "Identify the organism, Gram reaction, shape, arrangement, spore, capsule, and special stain.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Organism: Bacillus anthracis",
-"Stain / Gram reaction: Gram-positive rectangular bacilli in chains",
-"Spore: Rectangular spores in chains",
-"Capsule: Protein / polypeptide capsule (D-glutamic acid)",
-"Special stain: Polychrome methylene blue (+ve MacFadyean reaction)"
-],
-"x": "Gram-positive rectangular bacilli in chains, with rectangular spores also in chains and a protein capsule made of D-glutamic acid. The special stain is polychrome methylene blue, which gives a positive MacFadyean reaction.",
-"pics": [
-"img/ml2_2_p10_b_anthracis.webp"
-]
-},
-{
 "id": "f2p-ml-44",
 "lec": "micro-p4",
 "src": "prac",
-"q": "Identify the organism group shown, give examples, and state the next key biochemical test.",
+"q": "Identify the organism group shown: stain, Gram reaction, shape, and an example.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
 "Organism: Gram-negative bacilli (Gram stain — Gram-negative rods)",
-"Examples: E. coli, Klebsiella",
-"Next step / key test: Oxidase test = negative (proves Enterobacteriaceae)"
+"Examples: E. coli, Klebsiella"
 ],
 "x": "Gram-negative bacilli such as E. coli and Klebsiella belong to the Enterobacteriaceae, and the oxidase test being negative is the key step that proves it.",
 "pics": [
 "img/ml2_2_p11_gnb.webp"
-]
-},
-{
-"id": "f2p-ml-31",
-"lec": "micro-p4",
-"src": "prac",
-"q": "Identify this lactose-fermenting organism (pink non-mucoid colonies) on MacConkey agar and state selective/differential agents.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Organism: E. coli (lactose fermenter)",
-"Medium: MacConkey agar",
-"Reaction: Pink non-mucoid colonies due to lactose fermentation",
-"Selective agent: Bile salts; Differential: Lactose (test sugar) + Neutral red (indicator)"
-],
-"x": "Pink non-mucoid colonies on MacConkey mean lactose fermentation: the bile salts make the medium selective and lactose with neutral red makes it differential, which is why E. coli comes out pink.",
-"pics": [
-"img/ml2_2_p12_ecoli_mac.webp"
-]
-},
-{
-"id": "f2p-ml-45",
-"lec": "micro-p4",
-"src": "prac",
-"q": "Identify this lactose-fermenting organism showing pink MUCOID colonies on MacConkey agar and explain why it is mucoid.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Organism: Klebsiella (lactose fermenter)",
-"Medium: MacConkey agar (Selective: bile salts; Differential: lactose + neutral red)",
-"Reaction: Pink MUCOID colonies due to lactose fermentation + extracellular slime / capsule"
-],
-"x": "Klebsiella also ferments lactose, but its colony is mucoid because of the extracellular slime - that is what separates it from E. coli on the same plate.",
-"pics": [
-"img/ml2_2_p13_kleb_mac.webp"
-]
-},
-{
-"id": "f2p-ml-32",
-"lec": "micro-p4",
-"src": "prac",
-"q": "Identify the lactose non-fermenting organisms (pale colonies) on MacConkey agar.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Organisms: Salmonella / Shigella (lactose non-fermenters)",
-"Medium: MacConkey agar (Selective: bile salts; Differential: lactose + neutral red)",
-"Reaction: Pale colonies (do not ferment lactose)"
-],
-"x": "Lactose non-fermenters cannot turn the neutral red, so their colonies stay pale. That is how Salmonella and Shigella look on MacConkey.",
-"pics": [
-"img/ml2_2_p14_salm_shig_mac.webp"
-]
-},
-{
-"id": "f2p-ml-33",
-"lec": "micro-p4",
-"src": "prac",
-"q": "Identify this biochemical test and state the positive (blue) and negative (green) organisms.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Test: Citrate utilization test",
-"Blue (+ve for citrate fermentation): Klebsiella",
-"Green (−ve): E. coli"
-],
-"x": "Blue is positive for citrate use (Klebsiella) and green is negative (E. coli), so the colour alone gives the organism.",
-"pics": [
-"img/ml2_2_p16_citrate.webp"
-]
-},
-{
-"id": "f2p-ml-46",
-"lec": "micro-p4",
-"src": "prac",
-"q": "Identify this biochemical test shown (red ring at top of broth).",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Test: Indole production test (red ring = positive, e.g., E. coli; performed in peptone water)"
-],
-"x": "A red ring at the top means indole was produced, which is E. coli's result, and the test is done in peptone water - which is why peptone water is listed among its uses.",
-"pics": [
-"img/ml2_2_p17_indole.webp"
 ]
 },
 {
@@ -8301,43 +8186,6 @@
 ]
 },
 {
-"id": "f2p-ml-48",
-"lec": "micro-p5",
-"src": "prac",
-"q": "Identify these fungal structures and give two examples.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Type: Filamentous fungi (moulds)",
-"Description: Branching filaments (hyphae) which may be septate or non-septate",
-"Examples: Dermatophytes and Aspergillus"
-],
-"x": "Filamentous fungi are branching filaments (hyphae) that may be septate or non-septate, and the file's examples are the dermatophytes and Aspergillus.",
-"pics": [
-"img/ml2_2_p20_moulds_hyphae.webp"
-]
-},
-{
-"id": "f2p-ml-35",
-"lec": "micro-p5",
-"src": "prac",
-"q": "Identify this virus, its family, nucleic acid, envelope, shape, and disease caused.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Virus: Rabies virus",
-"Family: Rhabdoviruses",
-"Characteristics: Single-stranded RNA virus, enveloped, bullet-shaped",
-"Disease: Causes rabies"
-],
-"x": "Rabies virus is a rhabdovirus: single-stranded RNA, enveloped and bullet-shaped, and it causes rabies.",
-"pics": [
-"img/ml2_2_p21_rabies.webp"
-]
-},
-{
 "id": "f2p-ml-49",
 "lec": "micro-p6",
 "src": "prac",
@@ -8375,14 +8223,13 @@
 "id": "f2p-ml-36",
 "lec": "micro-p6",
 "src": "prac",
-"q": "Identify this sterilization instrument, its uses, and sterilization conditions.",
+"q": "Identify this sterilization instrument and state its use.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
 "Instrument: Autoclave",
-"Uses: Sterilization by steam above 100°C (moist heat under pressure) for surgical instruments and bacteriological media",
-"Conditions: 121°C for 20 min OR 134°C for 3–6 min"
+"Uses: Sterilization by steam above 100°C (moist heat under pressure) for surgical instruments and bacteriological media"
 ],
 "x": "The autoclave sterilizes with steam above 100°C under pressure, for surgical instruments and bacteriological media, at 121°C for 20 minutes or 134°C for 3-6 minutes.",
 "pics": [
@@ -8394,16 +8241,13 @@
 "id": "f2p-ml-51",
 "lec": "micro-p6",
 "src": "prac",
-"q": "Identify this instrument: uses, temperature/time, items sterilized, and 3 methods to test its efficiency.",
+"q": "Identify this instrument and state its use.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
 "Instrument: Hot air oven",
-"Use: Sterilization by dry heat",
-"Temperature & time: 180°C for 1 hour OR 170°C for 2 hours",
-"Items sterilized: Glassware (test tubes, Petri dishes), heat-resistant oils, powders",
-"Testing efficiency: (1) Thermocouple thermometer, (2) Browne’s sterilization control tubes, (3) Spore indicator: Bacillus subtilis"
+"Use: Sterilization by dry heat"
 ],
 "x": "Dry heat in the hot air oven: 180°C for 1 hour or 170°C for 2 hours, for glassware such as test tubes and Petri dishes and for heat-resistant oils and powders. Its efficiency is tested by a thermocouple thermometer, Browne's sterilization control tubes, and a spore indicator (Bacillus subtilis).",
 "pics": [
@@ -8433,15 +8277,12 @@
 "id": "f2p-ml-53",
 "lec": "micro-p6",
 "src": "prac",
-"q": "Identify this filter, items sterilized by it, why, and enumerate all 4 types of filters (including HEPA).",
+"q": "Identify this filter and state its use.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Instrument: Seitz filter (sterilization by filtration)",
-"Items sterilized: Biological fluids (serum, hormones, antibiotics, vaccines)",
-"Why? They contain biological proteins destroyed by heat",
-"Types of filters: (1) Membrane filters, (2) Seitz filter, (3) Syringe filter, (4) HEPA (high-efficiency particle arrester) filter — decontaminates air entering operating rooms and air withdrawn from dangerous-pathogen areas"
+"Instrument: Seitz filter (sterilization by filtration)"
 ],
 "x": "The Seitz filter sterilizes biological fluids - serum, hormones, antibiotics, vaccines - because they contain proteins that heat would destroy. The other filters are the membrane filter, the syringe filter and the HEPA filter, which decontaminates the air of operating rooms and of areas with dangerous pathogens.",
 "pics": [
@@ -8453,7 +8294,7 @@
 "id": "f2p-ml-54",
 "lec": "micro-p6",
 "src": "prac",
-"q": "Identify this instrument, type of sterilization, and uses.",
+"q": "Identify this instrument and state its use.",
 "w": 1,
 "o": [],
 "a": "",
@@ -8466,26 +8307,6 @@
 "pics": [
 "img/ml2_2_p31_plasma1.webp",
 "img/ml2_2_p32_plasma2.webp"
-]
-},
-{
-"id": "f2p-ml-55",
-"lec": "micro-p6",
-"src": "prac",
-"q": "Identify this flame source, define Sterilization vs Disinfection, and enumerate all methods of sterilization by heat.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Instrument: Bunsen (Benzene) flame — used for sterilization of bacteriological loop (red heat)",
-"Sterilization: Destroys ALL forms of microorganisms including bacterial spores",
-"Disinfection: Destroys all pathogenic microorganisms, but NOT bacterial spores",
-"Dry heat methods: (1) Incineration, (2) Red heat / flame, (3) Hot air oven, (4) Infra-red",
-"Moist heat methods: Below 100°C (Pasteurization, Inspissation); At 100°C (Boiling, Tyndallization); Above 100°C (Autoclaving = steam under pressure)"
-],
-"x": "The Bunsen flame gives red heat for the loop. Sterilization destroys all forms of microorganisms including spores, while disinfection destroys the pathogenic ones but not the spores. Heat sterilization splits into dry heat (incineration, red heat/flame, hot air oven, infra-red) and moist heat: below 100°C pasteurization and inspissation, at 100°C boiling and tyndallization, above 100°C autoclaving.",
-"pics": [
-"img/ml2_2_p33_flame.webp"
 ]
 },
 {
@@ -15848,7 +15669,7 @@
 "id": "f2p-path-4",
 "lec": "path-p1",
 "src": "prac",
-"q": "Identify the diffuse suppurative lesion, type of inflammation, gross picture, pus character, and causative organism.",
+"q": "Identify the diffuse suppurative lesion, type of inflammation, and gross picture.",
 "w": 1,
 "o": [],
 "a": "",
@@ -15856,7 +15677,6 @@
 "Diagnosis: Cellulitis",
 "Type: Acute diffuse suppurative inflammation",
 "Gross picture: Diffuse redness, tenderness (pain), swelling, hotness, and loss of function",
-"Pus character: Thin, sanguineous, and slowly forming (vs localized: thick, yellow, rapidly forming)",
 "Causative organism: Streptococcus pyogenes"
 ],
 "x": "The key word is diffuse: in cellulitis the inflammation spreads through the tissue instead of being walled off, so there is no pyogenic membrane and the pus behaves differently - thin, sanguineous and slowly forming, against the thick yellow rapidly forming pus of localized suppuration. The organism is Streptococcus pyogenes, not Staphylococcus.",
@@ -15882,6 +15702,34 @@
 "img/pp2_p05_appendicitis_micro.webp",
 "img/pp2_p05_appendicitis_gross.webp"
 ]
+},
+{
+"id": "col-path-1",
+"lec": "path-p1",
+"src": "prac",
+"q": "Classify inflammation into its types.",
+"w": 1,
+"o": [],
+"a": "",
+"ma": [
+"Acute: (1) Suppurative, (2) Non-suppurative",
+"Chronic: (1) Non-specific, (2) Specific (granulomatous)"
+],
+"x": "Acute inflammation is divided by whether pus forms; chronic inflammation is divided by whether a granuloma forms."
+},
+{
+"id": "col-path-2",
+"lec": "path-p1",
+"src": "prac",
+"q": "Classify acute suppurative inflammation and give the examples of each type.",
+"w": 1,
+"o": [],
+"a": "",
+"ma": [
+"Localized: Abscess, furuncle (boil), carbuncle",
+"Diffuse: Cellulitis"
+],
+"x": "The three localized lesions stay confined; cellulitis is the one that spreads diffusely."
 },
 {
 "id": "f2p-path-6",
@@ -15932,12 +15780,27 @@
 "ma": [
 "Diagnosis: Sarcoidosis granuloma",
 "Type: Chronic specific idiopathic (unknown etiology) non-caseating granuloma",
-"Microscopic picture: Accumulation of epithelioid cells, giant cells, plasma cells, lymphocytes, and fibroblasts forming a tumor-like mass without caseating necrosis"
+"Microscopic picture: Accumulation of epithelioid cells, giant cells, plasma cells, lymphocytes, and fibroblasts forming a tumor-like mass without caseating necrosis",
+"Bodies seen in the giant cells: Asteroid body and Schaumann body"
 ],
 "x": "The granuloma has the same epithelioid cells, giant cells, lymphocytes, plasma cells and fibroblasts, but no caseating necrosis in the centre and no organism, which is why the file classes sarcoidosis as a chronic specific idiopathic (unknown etiology) non-caseating granuloma.",
 "pics": [
 "img/pp2_p07_sarcoidosis.webp"
 ]
+},
+{
+"id": "col-path-3",
+"lec": "path-p2",
+"src": "prac",
+"q": "Name the two types of granuloma with an example of each.",
+"w": 1,
+"o": [],
+"a": "",
+"ma": [
+"Caseating: TB granuloma",
+"Non-caseating: Sarcoidosis, bilharzial granuloma"
+],
+"x": "The difference is the central caseating necrosis, which is seen in the TB granuloma."
 },
 {
 "id": "f2p-path-10",
@@ -16004,14 +15867,12 @@
 "id": "f2p-path-31",
 "lec": "path-p3",
 "src": "prac",
-"q": "State the fate of cloudy swelling, fate of fatty change, and list the types of reversible vs irreversible cell injury.",
+"q": "List the types of reversible and irreversible cell injury.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Fate of cloudy swelling: If injury stops → normal cell; If injury continues → hydropic swelling or cell death",
-"Fate of fatty change: If injury stops → normal cell; If injury continues → cell death",
-"Reversible cell injury: Cloudy swelling, hydropic swelling, fatty change",
+"Reversible cell injury: Cloudy swelling, fatty change",
 "Irreversible cell injury: Necrosis, apoptosis"
 ],
 "x": "Both cloudy swelling and fatty change are reversible, so each returns to a normal cell if the injury stops. If the injury continues, cloudy swelling goes on to hydropic swelling or cell death and fatty change goes on to cell death, while necrosis and apoptosis are the irreversible types of cell injury."
@@ -16124,6 +15985,22 @@
 ]
 },
 {
+"id": "col-path-4",
+"lec": "path-p3",
+"src": "prac",
+"q": "Define metaplasia and give three examples.",
+"w": 1,
+"o": [],
+"a": "",
+"ma": [
+"Definition: Transformation of one differentiated cell type to another differentiated cell type",
+"1. Squamous metaplasia in the wall of the bronchi (mucus-secreting columnar → squamous)",
+"2. Squamous metaplasia in the urinary bladder (transitional → squamous)",
+"3. Barrett's esophagus (squamous → intestinal epithelium)"
+],
+"x": "Both the old and the new cell types are differentiated; what changes is the type."
+},
+{
 "id": "f2p-path-17",
 "lec": "path-p4",
 "src": "prac",
@@ -16135,7 +16012,7 @@
 "Diagnosis: Squamous cell papilloma",
 "Tumor behavior / origin: Benign epithelial tumor (surface epithelium)",
 "Gross picture: Well-defined, non-capsulated, white-pink cauliflower, papillary or warty growth; homogeneous cut section with no hemorrhage and no necrosis",
-"Microscopic picture: Central fibrovascular connective tissue core covered by benign hyperplastic squamous epithelium resting on an intact basement membrane; hyperplasia of layers: (1) hyperkeratosis, (2) hypergranulosis, (3) acanthosis, (4) basal cell hyperplasia"
+"Microscopic picture: Central fibrovascular connective tissue core covered by benign hyperplastic squamous epithelium resting on an intact basement membrane; hyperplasia of layers: (1) hyperkeratosis, (2) hypergranulosis, (3) acanthosis, (4) basal cell hyperplasia, (5) parakeratosis"
 ],
 "x": "What makes it benign is the architecture: a central fibrovascular connective tissue core covered by hyperplastic squamous epithelium that rests on an intact basement membrane, so nothing breaks through. The hyperplasia is described layer by layer as hyperkeratosis, hypergranulosis, acanthosis and basal cell hyperplasia, and the gross picture fits it - well defined, non-capsulated, white-pink cauliflower-like, with a homogeneous cut section and no hemorrhage or necrosis.",
 "pics": [
@@ -16264,55 +16141,33 @@
 "id": "f2p-path-33",
 "lec": "path-p4",
 "src": "prac",
-"q": "Identify these hysterectomy jar specimens (F2, F3, F4) and describe their gross features.",
+"q": "Identify this hysterectomy jar specimen (F4) and describe its gross features.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Diagnosis (F4): Multiple uterine leiomyomas (four intramural well-circumscribed masses in 14×7×6 cm enlarged uterus, largest 4×4 cm, grayish-white whorly cut section surrounded by compressed myometrium)",
-"Diagnosis (F2 & F3): Intramural uterine leiomyoma (F2 fundal mass 4×3 cm; F3 fundal mass 4×4 cm; both well-circumscribed with grayish-white, whorled cut surface)"
+"Diagnosis (F4): Multiple uterine leiomyomas (four intramural well-circumscribed masses in 14×7×6 cm enlarged uterus, largest 4×4 cm, grayish-white whorly cut section surrounded by compressed myometrium)"
 ],
 "x": "Several separate masses in one enlarged uterus, each well-circumscribed with the same grayish-white whorly cut surface and each surrounded by compressed myometrium, is multiple uterine leiomyomas (fibroids).",
 "pics": [
-"img/pp2_p15_f4_leiomyoma_jar.webp",
-"img/pp2_p23_f2_leiomyoma.webp",
-"img/pp2_p23_f3_leiomyoma.webp"
+"img/pp2_p15_f4_leiomyoma_jar.webp"
 ]
 },
 {
-"id": "f2p-path-22",
+"id": "col-path-5",
 "lec": "path-p4",
 "src": "prac",
-"q": "Identify this thyroid lesion (gross and microscopic) and state its behavior/origin.",
+"q": "Classify benign tumors by tissue of origin, with an example of each.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Diagnosis: Follicular adenoma of the thyroid",
-"Behavior / origin: Benign encapsulated epithelial tumor of thyroid follicular epithelium"
+"Epithelial — surface epithelium: Squamous cell papilloma",
+"Epithelial — glandular epithelium: Adenoma",
+"Mesenchymal — adipocytes (fat cells): Lipoma",
+"Mesenchymal — smooth muscle: Leiomyoma"
 ],
-"x": "Follicular adenoma of the thyroid is a solitary, well-circumscribed, completely encapsulated benign epithelial tumor arising from thyroid follicular epithelium, with no capsular or vascular invasion.",
-"pics": [
-"img/pp2_p16_thyroid_gross.webp",
-"img/pp2_p16_thyroid_micro.webp"
-]
-},
-{
-"id": "f2p-path-35",
-"lec": "path-p4",
-"src": "prac",
-"q": "Compare growth pattern (A vs B) of Benign vs Malignant tumors shown in the diagram.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"A (Benign tumor): Expansile growth, surrounded by fibrous capsule, homogeneous cut surface, no invasion, no necrosis/hemorrhage",
-"B (Malignant tumor): Invasive growth with ulceration of skin, lymphatic & blood vessel invasion, hemorrhage and necrosis, non-capsulated"
-],
-"x": "The diagram is the whole benign-versus-malignant contrast: the benign tumour grows by expansion and stays inside a fibrous capsule with a homogeneous cut surface and no invasion, while the malignant one invades, ulcerates the skin, enters lymphatics and blood vessels, and shows hemorrhage and necrosis with no capsule.",
-"pics": [
-"img/pp2_p14_benign_vs_malignant.webp"
-]
+"x": "Start with epithelial or mesenchymal, then name the exact tissue."
 },
 {
 "id": "f2p-path-24",
@@ -16326,7 +16181,7 @@
 "Diagnosis: Basal cell carcinoma (BCC / Rodent ulcer)",
 "Tumor behavior / origin: Locally malignant epithelial tumor (basal cells)",
 "Common site: Face (sun exposure)",
-"Gross picture: Malignant ulcer with raised inverted beaded edges, necrotic floor, indurated base",
+"Gross picture: Papule or nodule, or a malignant ulcer with raised inverted beaded edges, necrotic floor, indurated base",
 "Microscopic picture: Nests of basaloid cells, peripheral palisading, retraction artifact (peritumoral cleft), epidermal connection, atypia and mitoses"
 ],
 "x": "Basal cell carcinoma is locally malignant: it destroys the tissue around it but does not metastasise, which is why it is called a rodent ulcer. Microscopically the nests are of basaloid cells with peripheral palisading, a retraction artifact (peritumoral cleft) and a connection to the epidermis. Grossly the edge is raised and inverted/beaded, which is what separates it from the everted edge of squamous cell carcinoma.",
@@ -16347,7 +16202,7 @@
 "ma": [
 "Diagnosis: Squamous cell carcinoma (SCC — malignant ulcer)",
 "Tumor behavior / origin: Malignant epithelial tumor (surface epithelium)",
-"Gross picture: Malignant ulcer with raised everted edges, necrotic floor (bleeds easily on contact), indurated base",
+"Gross picture: Fungating mass, or a malignant ulcer with raised everted edges, necrotic floor (bleeds easily on contact), indurated base",
 "Microscopic picture: Dermis is invaded by nests of malignant epithelial cells with central keratin pearls formation and features of atypia (pleomorphism, loss of orientation, hyperchromasia)"
 ],
 "x": "The everted edge of the ulcer is the gross clue that points to squamous cell carcinoma rather than the inverted beaded edge of basal cell carcinoma. Microscopically nests of malignant squamous cells invade the dermis and form central keratin pearls, and with any malignant description the file says to write the atypia features: pleomorphism, loss of orientation and hyperchromasia.",
@@ -16369,7 +16224,7 @@
 "Diagnosis: Adenocarcinoma of colon",
 "Tumor behavior / origin: Malignant epithelial tumor (glandular epithelium)",
 "Site: Exocrine and endocrine glands (colon)",
-"Gross picture: (1) Malignant ulcer (raised everted edges, indurated base, necrotic floor) OR (2) Fungating polypoid cauliflower mass with necrosis",
+"Gross picture: (1) Malignant ulcer (raised everted edges, indurated base, necrotic floor) OR (2) Fungating polypoid cauliflower mass with necrosis OR (3) Infiltrative",
 "Microscopic picture: Upper part = normal colon; lower part = proliferating malignant glandular cells showing loss of polarity, pleomorphism, increased N/C ratio, hyperchromasia, and increased mitotic division"
 ],
 "x": "A malignant tumour of the glandular epithelium: it can present as a malignant ulcer with raised everted edges, indurated base and necrotic floor, or as a fungating polypoid cauliflower mass with necrosis. Microscopically the upper part is normal colon and the lower part is proliferating malignant glands showing loss of polarity, pleomorphism, an increased N/C ratio, hyperchromasia and increased mitotic division.",
@@ -16391,7 +16246,7 @@
 "ma": [
 "Diagnosis: Rhabdomyosarcoma",
 "Tumor behavior / origin: Malignant mesenchymal tumor with skeletal muscle differentiation",
-"Gross picture: Fleshy grayish-white mass with extensive hemorrhage and necrosis",
+"Gross picture: Large fleshy grayish-white mass with extensive hemorrhage and necrosis",
 "Microscopic picture: Subepithelial proliferation of malignant cells showing rhabdomyoblastic differentiation (strap cells, tadpole cells, or tennis-racket cells) with eccentric nuclei, eosinophilic cytoplasm, and striations"
 ],
 "x": "The cells show skeletal muscle differentiation: strap cells, tadpole cells or tennis-racket cells with eccentric nuclei, eosinophilic cytoplasm and striations, proliferating under the epithelium. Grossly it is a fleshy grayish-white mass with extensive hemorrhage and necrosis, which is what a sarcoma looks like next to a benign tumour.",
@@ -16427,24 +16282,39 @@
 "id": "f2p-path-28",
 "lec": "path-p5",
 "src": "prac",
-"q": "Identify this fibrous soft-tissue sarcoma: behavior/origin, pattern, microscopic picture, and age types.",
+"q": "Identify this fibrous soft-tissue sarcoma: behavior/origin, gross picture, pattern, and microscopic picture.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
 "Diagnosis: Fibrosarcoma",
 "Tumor behavior / origin: Malignant mesenchymal tumor (soft-tissue sarcoma of fibroblasts of fibrous tissue)",
+"Gross picture: Large fleshy mass",
 "Pattern: Herringbone pattern",
-"Microscopic picture: Malignant spindle-shaped cells with long tapering dark nuclei arranged in a classic herringbone pattern",
-"Types: Adult type (>10 yrs, usually 40–55 yrs; deep soft tissue of lower limbs/trunk, rare in retroperitoneum/mediastinum) and Infantile type (<2 yrs; axial regions or extremities)"
+"Microscopic picture: Malignant spindle-shaped cells with long tapering dark nuclei arranged in a classic herringbone pattern"
 ],
 "x": "The signature is the herringbone pattern of long tapering dark spindle nuclei, which is why the question asks for the pattern by name. It is a sarcoma of the fibroblasts of fibrous tissue: the adult type appears after 10 years, usually at 40-55, in the deep soft tissue of the lower limbs or trunk, and the infantile type appears before age 2 in the axial regions or extremities.",
 "pics": [
 "img/pp2_p21_fibro_micro1.webp",
-"img/pp2_p21_fibro_micro2.webp",
-"img/pp2_p21_fibro_clin1.webp",
-"img/pp2_p21_fibro_clin2.webp"
+"img/pp2_p21_fibro_micro2.webp"
 ]
+},
+{
+"id": "col-path-6",
+"lec": "path-p5",
+"src": "prac",
+"q": "Classify malignant tumors by tissue of origin, with an example of each.",
+"w": 1,
+"o": [],
+"a": "",
+"ma": [
+"Epithelial — surface epithelium: Basal cell carcinoma (locally malignant), squamous cell carcinoma",
+"Epithelial — glandular epithelium: Adenocarcinoma",
+"Mesenchymal — skeletal muscle: Rhabdomyosarcoma",
+"Mesenchymal — smooth muscle: Leiomyosarcoma",
+"Mesenchymal — fibrous tissue: Fibrosarcoma"
+],
+"x": "Malignant epithelial tumors are carcinomas and malignant mesenchymal tumors are sarcomas."
 },
 {
 "id": "f2p-pm-01",
@@ -17158,23 +17028,6 @@
 "x": "Finger-like benign squamous fronds over fibrovascular cores.",
 "pics": [
 "img/pm_42.webp"
-]
-},
-{
-"id": "f2p-pm-43",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Hyaline change in liver"
-],
-"x": "Homogeneous pink structureless hyaline deposits.",
-"pics": [
-"img/pm_43.webp"
 ]
 },
 {

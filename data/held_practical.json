@@ -1,0 +1,220 @@
+[
+{
+"id": "f2p-ml-30",
+"lec": "micro-p4",
+"src": "prac",
+"q": "Identify the organism, Gram reaction, shape, arrangement, spore, capsule, and special stain.",
+"w": 1,
+"o": [],
+"a": "",
+"ma": [
+"Organism: Bacillus anthracis",
+"Stain / Gram reaction: Gram-positive rectangular bacilli in chains",
+"Spore: Rectangular spores in chains",
+"Capsule: Protein / polypeptide capsule (D-glutamic acid)",
+"Special stain: Polychrome methylene blue (+ve MacFadyean reaction)"
+],
+"x": "Gram-positive rectangular bacilli in chains, with rectangular spores also in chains and a protein capsule made of D-glutamic acid. The special stain is polychrome methylene blue, which gives a positive MacFadyean reaction.",
+"pics": [
+"img/ml2_2_p10_b_anthracis.webp"
+]
+},
+{
+"id": "f2p-ml-31",
+"lec": "micro-p4",
+"src": "prac",
+"q": "Identify this lactose-fermenting organism (pink non-mucoid colonies) on MacConkey agar and state selective/differential agents.",
+"w": 1,
+"o": [],
+"a": "",
+"ma": [
+"Organism: E. coli (lactose fermenter)",
+"Medium: MacConkey agar",
+"Reaction: Pink non-mucoid colonies due to lactose fermentation",
+"Selective agent: Bile salts; Differential: Lactose (test sugar) + Neutral red (indicator)"
+],
+"x": "Pink non-mucoid colonies on MacConkey mean lactose fermentation: the bile salts make the medium selective and lactose with neutral red makes it differential, which is why E. coli comes out pink.",
+"pics": [
+"img/ml2_2_p12_ecoli_mac.webp"
+]
+},
+{
+"id": "f2p-ml-45",
+"lec": "micro-p4",
+"src": "prac",
+"q": "Identify this lactose-fermenting organism showing pink MUCOID colonies on MacConkey agar and explain why it is mucoid.",
+"w": 1,
+"o": [],
+"a": "",
+"ma": [
+"Organism: Klebsiella (lactose fermenter)",
+"Medium: MacConkey agar (Selective: bile salts; Differential: lactose + neutral red)",
+"Reaction: Pink MUCOID colonies due to lactose fermentation + extracellular slime / capsule"
+],
+"x": "Klebsiella also ferments lactose, but its colony is mucoid because of the extracellular slime - that is what separates it from E. coli on the same plate.",
+"pics": [
+"img/ml2_2_p13_kleb_mac.webp"
+]
+},
+{
+"id": "f2p-ml-32",
+"lec": "micro-p4",
+"src": "prac",
+"q": "Identify the lactose non-fermenting organisms (pale colonies) on MacConkey agar.",
+"w": 1,
+"o": [],
+"a": "",
+"ma": [
+"Organisms: Salmonella / Shigella (lactose non-fermenters)",
+"Medium: MacConkey agar (Selective: bile salts; Differential: lactose + neutral red)",
+"Reaction: Pale colonies (do not ferment lactose)"
+],
+"x": "Lactose non-fermenters cannot turn the neutral red, so their colonies stay pale. That is how Salmonella and Shigella look on MacConkey.",
+"pics": [
+"img/ml2_2_p14_salm_shig_mac.webp"
+]
+},
+{
+"id": "f2p-ml-33",
+"lec": "micro-p4",
+"src": "prac",
+"q": "Identify this biochemical test and state the positive (blue) and negative (green) organisms.",
+"w": 1,
+"o": [],
+"a": "",
+"ma": [
+"Test: Citrate utilization test",
+"Blue (+ve for citrate fermentation): Klebsiella",
+"Green (−ve): E. coli"
+],
+"x": "Blue is positive for citrate use (Klebsiella) and green is negative (E. coli), so the colour alone gives the organism.",
+"pics": [
+"img/ml2_2_p16_citrate.webp"
+]
+},
+{
+"id": "f2p-ml-46",
+"lec": "micro-p4",
+"src": "prac",
+"q": "Identify this biochemical test shown (red ring at top of broth).",
+"w": 1,
+"o": [],
+"a": "",
+"ma": [
+"Test: Indole production test (red ring = positive, e.g., E. coli; performed in peptone water)"
+],
+"x": "A red ring at the top means indole was produced, which is E. coli's result, and the test is done in peptone water - which is why peptone water is listed among its uses.",
+"pics": [
+"img/ml2_2_p17_indole.webp"
+]
+},
+{
+"id": "f2p-ml-48",
+"lec": "micro-p5",
+"src": "prac",
+"q": "Identify these fungal structures and give two examples.",
+"w": 1,
+"o": [],
+"a": "",
+"ma": [
+"Type: Filamentous fungi (moulds)",
+"Description: Branching filaments (hyphae) which may be septate or non-septate",
+"Examples: Dermatophytes and Aspergillus"
+],
+"x": "Filamentous fungi are branching filaments (hyphae) that may be septate or non-septate, and the file's examples are the dermatophytes and Aspergillus.",
+"pics": [
+"img/ml2_2_p20_moulds_hyphae.webp"
+]
+},
+{
+"id": "f2p-ml-35",
+"lec": "micro-p5",
+"src": "prac",
+"q": "Identify this virus, its family, nucleic acid, envelope, shape, and disease caused.",
+"w": 1,
+"o": [],
+"a": "",
+"ma": [
+"Virus: Rabies virus",
+"Family: Rhabdoviruses",
+"Characteristics: Single-stranded RNA virus, enveloped, bullet-shaped",
+"Disease: Causes rabies"
+],
+"x": "Rabies virus is a rhabdovirus: single-stranded RNA, enveloped and bullet-shaped, and it causes rabies.",
+"pics": [
+"img/ml2_2_p21_rabies.webp"
+]
+},
+{
+"id": "f2p-ml-55",
+"lec": "micro-p6",
+"src": "prac",
+"q": "Identify this flame source, define Sterilization vs Disinfection, and enumerate all methods of sterilization by heat.",
+"w": 1,
+"o": [],
+"a": "",
+"ma": [
+"Instrument: Bunsen (Benzene) flame — used for sterilization of bacteriological loop (red heat)",
+"Sterilization: Destroys ALL forms of microorganisms including bacterial spores",
+"Disinfection: Destroys all pathogenic microorganisms, but NOT bacterial spores",
+"Dry heat methods: (1) Incineration, (2) Red heat / flame, (3) Hot air oven, (4) Infra-red",
+"Moist heat methods: Below 100°C (Pasteurization, Inspissation); At 100°C (Boiling, Tyndallization); Above 100°C (Autoclaving = steam under pressure)"
+],
+"x": "The Bunsen flame gives red heat for the loop. Sterilization destroys all forms of microorganisms including spores, while disinfection destroys the pathogenic ones but not the spores. Heat sterilization splits into dry heat (incineration, red heat/flame, hot air oven, infra-red) and moist heat: below 100°C pasteurization and inspissation, at 100°C boiling and tyndallization, above 100°C autoclaving.",
+"pics": [
+"img/ml2_2_p33_flame.webp"
+]
+},
+{
+"id": "f2p-path-22",
+"lec": "path-p4",
+"src": "prac",
+"q": "Identify this thyroid lesion (gross and microscopic) and state its behavior/origin.",
+"w": 1,
+"o": [],
+"a": "",
+"ma": [
+"Diagnosis: Follicular adenoma of the thyroid",
+"Behavior / origin: Benign encapsulated epithelial tumor of thyroid follicular epithelium"
+],
+"x": "Follicular adenoma of the thyroid is a solitary, well-circumscribed, completely encapsulated benign epithelial tumor arising from thyroid follicular epithelium, with no capsular or vascular invasion.",
+"pics": [
+"img/pp2_p16_thyroid_gross.webp",
+"img/pp2_p16_thyroid_micro.webp"
+]
+},
+{
+"id": "f2p-path-35",
+"lec": "path-p4",
+"src": "prac",
+"q": "Compare growth pattern (A vs B) of Benign vs Malignant tumors shown in the diagram.",
+"w": 1,
+"o": [],
+"a": "",
+"ma": [
+"A (Benign tumor): Expansile growth, surrounded by fibrous capsule, homogeneous cut surface, no invasion, no necrosis/hemorrhage",
+"B (Malignant tumor): Invasive growth with ulceration of skin, lymphatic & blood vessel invasion, hemorrhage and necrosis, non-capsulated"
+],
+"x": "The diagram is the whole benign-versus-malignant contrast: the benign tumour grows by expansion and stays inside a fibrous capsule with a homogeneous cut surface and no invasion, while the malignant one invades, ulcerates the skin, enters lymphatics and blood vessels, and shows hemorrhage and necrosis with no capsule.",
+"pics": [
+"img/pp2_p14_benign_vs_malignant.webp"
+]
+},
+{
+"id": "f2p-pm-43",
+"lec": "path-p6",
+"src": "prac",
+"q": "Identify the pathology slide shown under the microscope.",
+"tag": "Microscope slide",
+"w": 1,
+"o": [],
+"a": "",
+"ma": [
+"Diagnosis: Hyaline change in liver"
+],
+"x": "Homogeneous pink structureless hyaline deposits.",
+"pics": [
+"img/pm_43.webp"
+]
+}
+]
