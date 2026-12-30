@@ -18,7 +18,8 @@ const Q = D.questions, QI = Object.fromEntries(Q.map(q => [q.id, q]));
 const byLec = {}; Q.forEach(q => (byLec[q.lec] = byLec[q.lec] || []).push(q.id));
 const lecsOf = s => D.lectures.filter(l => l.s === s);
 const idsOfS = s => Q.filter(q => LEC[q.lec].s === s).map(q => q.id);
-const SRC = { bank: 'Past exams', guide: 'أسئلة التأكيدات', formative: 'Formative exam' };
+const SRC = { final: 'End & Final', azza: 'Dr. Azza', week: 'Weekly', prac: 'Practical' };
+const GRP = { final: 'الفاينال', prac: 'العملي' }; // lecture groups
 
 /* ---------- state ---------- */
 const KEY = 'mmr-v3';
@@ -32,20 +33,25 @@ const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { local
 /* Short-run review built for the 10 days before the exam:
    wrong / "مش عارف" → back in review right away · guessed → after 12 hours
    right in review → box up: 1 → 2 → 3 → 5 days · nothing is pushed past the day before the exam */
-const EXAM_DEF = '2026-12-21';
-const examDay = () => S.set.exam || EXAM_DEF;
+const EXAMS = [{ d: '2027-01-05', n: 'فاينال فارما ومايكرو', s: ['phar', 'micro'] }, { d: '2027-01-09', n: 'فاينال باثولوجي وباراسايت', s: ['path', 'para'] }];
+const isoDay = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
+const ownExam = () => S.set.exam && S.set.exam >= isoDay() ? S.set.exam : ''; // a date the student set; ignored once it's past
+const nextExam = () => EXAMS.find(e => e.d >= isoDay()) || EXAMS[EXAMS.length - 1];
+const examDay = () => ownExam() || nextExam().d;
+const examName = () => ownExam() ? 'الامتحان' : nextExam().n;
+const examOf = id => { const e = QI[id] && EXAMS.find(x => x.s.includes(LEC[QI[id].lec].s)); return ownExam() || (e ? e.d : examDay()); };
 const BOX = [0, 0, 1, 2, 3, 5]; // days, by box
-const lastCall = () => new Date(examDay() + 'T08:00').getTime() - DAY; // morning of the day before
-const capD = d => { const c = lastCall(); return c > now() ? Math.min(d, c) : d; };
+const lastCall = id => new Date(examOf(id) + 'T08:00').getTime() - DAY; // morning of the day before
+const capD = (d, id) => { const c = lastCall(id); return c > now() ? Math.min(d, c) : d; };
 function schedule(id, g) { // 0 wrong · 1 guess/hard · 2 good · 3 easy
   if (!S.srs[id] && g >= 2) return; // right first time → no need to review it
   const r = S.srs[id] || { b: 0, d: 0 };
   if (g === 0) { r.b = 1; r.d = now(); }
   else if (g === 1) { r.b = Math.max(1, r.b); r.d = now() + DAY / 2; }
   else { r.b = Math.min(5, r.b + (g === 3 ? 2 : 1)); r.d = now() + BOX[r.b] * DAY; }
-  r.d = capD(r.d); S.srs[id] = r; save();
+  r.d = capD(r.d, id); S.srs[id] = r; save();
 }
-Object.values(S.srs).forEach(r => { r.d = capD(r.d); }); // pull old long gaps (7, 16, 35 days) back inside the exam window
+Object.keys(S.srs).forEach(id => { const r = S.srs[id]; r.d = capD(r.d, id); }); // pull old long gaps (7, 16, 35 days) back inside the exam window
 const due = () => Object.keys(S.srs).filter(id => QI[id] && S.srs[id].d <= now());
 function record(id, res, pick) {
   S.a[id] = { r: res, t: now(), p: pick, n: ((S.a[id] && S.a[id].n) || 0) + 1 };
@@ -103,7 +109,7 @@ const TABS = [['', 'الرئيسية', 'home'], ['sums', 'الملخصات', 'bo
 function shell() {
   document.body.insertAdjacentHTML('afterbegin', `
   <header class="top"><div class="top-in">
-    <a class="brand" href="#/" aria-label="Mid-Module Revision"><span class="mark">${LOGO}</span><span><b>Mid-Module Revision</b><small>Foundation 2 · مراجعة الميد موديول</small></span></a>
+    <a class="brand" href="#/" aria-label="Mid-Module Revision"><span class="mark">${LOGO}</span><span><b>Mid-Module Revision</b><small>Foundation 2 · العملي والفاينال</small></span></a>
     <nav class="nav" id="nav"></nav>
     <div class="tools"><button class="tbtn" id="b-sync" aria-label="زامن أجهزتك">${ic('cloud')}</button><button class="tbtn" id="b-brk" title="استراحة استغفار">${ic('leaf')}</button><button class="tbtn" id="b-search" title="بحث (Ctrl K)">${ic('search')}</button><button class="tbtn" id="b-theme" title="الثيم">${ic('moon')}</button></div>
   </div><div class="readbar"><i id="rbar"></i></div></header>
@@ -153,7 +159,7 @@ function vHome() {
   const all = agg(Q.map(q => q.id)), td = S.days[today()] || 0, goal = S.set.goal || 40, dn = due().length, sk = streak();
   let cd = '';
   const ex0 = new Date(examDay() + 'T00:00'), t00 = new Date(); t00.setHours(0, 0, 0, 0); const dl = Math.round((ex0 - t00) / DAY), wdl = ex0.toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' });
-  { const ex = new Date(examDay() + 'T00:00'), t0 = new Date(); t0.setHours(0, 0, 0, 0); const d = Math.round((ex - t0) / DAY), wd = ex.toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' }); if (d >= 0) cd = d === 0 ? `<span class="count-pill">الامتحان النهارده! ربنا معاك</span>` : `<span class="count-pill"><b>${d}</b>${d === 1 ? 'يوم' : d === 2 ? 'يومين' : d <= 10 ? 'أيام' : 'يوم'} على الامتحان · ${wd}</span>`; }
+  { const ex = new Date(examDay() + 'T00:00'), t0 = new Date(); t0.setHours(0, 0, 0, 0); const d = Math.round((ex - t0) / DAY), wd = ex.toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' }); if (d >= 0) cd = d === 0 ? `<span class="count-pill">${examName()} النهارده! ربنا معاك</span>` : `<span class="count-pill"><b>${d}</b>${d === 1 ? 'يوم' : d === 2 ? 'يومين' : d <= 10 ? 'أيام' : 'يوم'} على ${examName()} · ${wd}</span>`; }
   const last = S.last && LEC[S.last.lec], ls = S.lastSum && SUM[S.lastSum.id];
   const weak = D.lectures.map(l => ({ l, a: agg(byLec[l.id] || []) })).filter(x => x.a.done >= 4).sort((x, y) => x.a.acc - y.a.acc).slice(0, 4);
   const cont = [];
@@ -163,10 +169,10 @@ function vHome() {
   <section class="hero h3">
     <div class="row" style="flex-wrap:wrap;gap:10px"><span class="hi">${hi}</span></div>
     <h1 class="ttl" aria-label="Mid-Module Revision"><span class="t1">Mid-Module</span><span class="t2">Revision<svg class="sw" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C60 5 140 3 296 8" /><path d="M40 16C110 10 190 9 270 12" /></svg></span><span class="t3">Foundation 2 · ${esc(new Date(examDay()).getFullYear())}</span></h1>
-    <p>ملخصات وأسئلة لكل المحاضرات، وسيستم كامل مبني إنه يساعدك تقفل.</p>
-    <div class="acts"><a class="btn w" href="#/bank">${ic('play')} ابدأ حل</a><a class="btn t" href="#/sums">${ic('book')} افتح الملخصات</a>${dn ? `<a class="btn t" href="#/cards?due=1">${ic('review')} راجع ${dn}</a>` : ''}</div>
+    <p>أسئلة العملي بالصور وأسئلة الفاينال، وملخصات، وسيستم كامل مبني إنه يساعدك تقفل.</p>
+    <div class="acts"><a class="btn w" href="#/bank?g=prac">${ic('play')} أسئلة العملي</a><a class="btn t" href="#/bank?g=final">${ic('qs')} أسئلة الفاينال</a><a class="btn t" href="#/sums">${ic('book')} افتح الملخصات</a>${dn ? `<a class="btn t" href="#/cards?due=1">${ic('review')} راجع ${dn}</a>` : ''}</div>
     <div class="hcard" aria-label="ملخص تقدمك">
-      ${dl >= 0 ? `<div class="hc-top"><div class="hc-cd" style="--cp:${Math.max(4, Math.min(100, 100 - dl / 30 * 100))}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="tr"/><circle cx="50" cy="50" r="44" class="pg" pathLength="100"/></svg><b>${dl}</b><small>${dl === 1 ? 'يوم' : dl === 2 ? 'يومين' : dl <= 10 ? 'أيام' : 'يوم'}</small></div><div class="hc-tx"><span class="hc-k">${dl ? 'باقي على الامتحان' : 'الامتحان النهارده'}</span><b>${esc(wdl)}</b><small>${pct(all.done, Q.length)}% من البنك خلصته · ${all.done} من ${Q.length}</small></div></div>` : ''}
+      ${dl >= 0 ? `<div class="hc-top"><div class="hc-cd" style="--cp:${Math.max(4, Math.min(100, 100 - dl / 30 * 100))}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="tr"/><circle cx="50" cy="50" r="44" class="pg" pathLength="100"/></svg><b>${dl}</b><small>${dl === 1 ? 'يوم' : dl === 2 ? 'يومين' : dl <= 10 ? 'أيام' : 'يوم'}</small></div><div class="hc-tx"><span class="hc-k">${dl ? 'باقي على ' + examName() : examName() + ' النهارده'}</span><b>${esc(wdl)}</b><small>${pct(all.done, Q.length)}% من البنك خلصته · ${all.done} من ${Q.length}</small></div></div>` : ''}
       <div class="hc-subs">${D.subjects.map(x => { const ids = idsOfS(x.id), a = agg(ids), p = pct(a.done, ids.length); return `<a class="hc-s" data-s="${x.id}" href="#/bank/${x.id}">${emb(x.id, 'xs')}<span class="hc-n">${esc(x.name)}</span><span class="hc-b"><i style="width:${Math.max(p, 2)}%"></i></span><b>${p}%</b></a>`; }).join('')}</div>
       <div class="hc-ft"><span><b>${Q.length}</b> سؤال</span><span><b>${D.sums.length}</b> ملخص</span><span><b>${sk}</b> ستريك</span></div>
     </div>

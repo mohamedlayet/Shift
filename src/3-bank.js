@@ -6,39 +6,43 @@ function start(ids, opt = {}) {
   SES = { ids, i: 0, ans: {}, conf: {}, elim: {}, mode: opt.mode || 'practice', title: opt.title || 'جلسة حل', t0: now(), limit: opt.mode === 'exam' ? Math.max(5, ids.length) * 72 : 0, finished: false, qt: now(), duel: opt.duel || null };
   go('#/session');
 }
-const B = { lecs: new Set(), type: 'all', status: 'all', src: 'all', n: 20, mode: 'practice', shuffle: true };
+const B = { lecs: new Set(), type: 'all', status: 'all', n: 20, mode: 'practice', shuffle: true, g: 'final' };
+// written answers: compare questions show their table, the rest a list with the label in bold
+const maHtml = q => q.tbl ? `<div class="tw matb"><table><thead><tr>${q.tbl.h.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${q.tbl.r.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`
+  : `<ul style="margin:0;padding-left:18px">${(q.ma || []).map(m => `<li>${esc(m).replace(/^([^:;.]{2,48}): /, '<b>$1:</b> ')}</li>`).join('')}</ul>`;
 function vBank(r) {
   const sid = SUBJ[r.p[0]] ? r.p[0] : (S.last && LEC[S.last.lec] ? LEC[S.last.lec].s : 'micro');
-  const pre = r.q.get('l'); if (r.q.get('mode') === 'exam') B.mode = 'exam';
-  if (pre && LEC[pre]) { B.lecs = new Set([pre]); } else if (!B.lecs.size) B.lecs = new Set(lecsOf(sid).map(l => l.id));
+  const pre = r.q.get('l'); if (r.q.get('mode') === 'exam') B.mode = 'exam'; if (GRP[r.q.get('g')]) B.g = r.q.get('g'); if (pre && LEC[pre]) B.g = LEC[pre].g;
+  if (pre && LEC[pre]) { B.lecs = new Set([pre]); } else if (!B.lecs.size || r.q.get('g')) B.lecs = new Set(lecsOf(sid).filter(l => l.g === B.g).map(l => l.id));
   const s = SUBJ[sid];
-  const rows = lecsOf(sid).map(l => { const ids = byLec[l.id] || [], a = agg(ids), w = ids.filter(id => QI[id].w).length, left = ids.filter(id => !st(id)).length, mi = ids.filter(id => ['bad', 'g'].includes(st(id))).length; return `
+  const gl = lecsOf(sid).filter(l => l.g === B.g), gids = gl.flatMap(l => byLec[l.id]);
+  const rows = gl.map(l => { const ids = byLec[l.id] || [], a = agg(ids), w = ids.filter(id => QI[id].w).length, left = ids.filter(id => !st(id)).length, mi = ids.filter(id => ['bad', 'g'].includes(st(id))).length; return `
     <div class="card lecr lr2" data-s="${l.s}" id="r-${l.id}" ${pre === l.id ? 'style="outline:2px solid var(--s)"' : ''}>
-      <span class="badge lr-b"><small>LEC</small>${esc(l.badge.replace(/^L/, ''))}</span>
+      <span class="badge lr-b"><small>${l.g === 'prac' ? 'LAB' : l.badge[0] === 'L' ? 'LEC' : 'ANS'}</small>${esc(l.badge.replace(/^[LPA]/, ''))}</span>
       <div style="min-width:0"><div class="t"><span class="en">${esc(l.title)}</span></div><div class="s lr-s"><span>${ic('qs')}<b>${ids.length}</b> سؤال</span>${w ? `<span>${ic('note')}<b>${w}</b> Written</span>` : ''}<span>${ic('target')}دقتك <b>${a.acc}%</b></span></div></div>
       <div class="pg lr-pg">${ring(pct(a.done, ids.length), 'var(--s)', pct(a.done, ids.length) + '%', 'sm')}<div style="flex:1;min-width:0">${stack(a)}<div class="li-s" style="margin-top:6px">حليت ${a.done} من ${ids.length}</div></div></div>
       <div class="acts"><button class="btn sm pri" data-go="${l.id}">${ic('play')} ابدأ</button>${left && left < ids.length ? `<button class="btn sm" data-left="${l.id}">اللي لسه (${left})</button>` : ''}${mi ? `<button class="btn sm" data-mi="${l.id}" style="color:var(--bad)">الغلط (${mi})</button>` : ''}</div>
     </div>`; }).join('');
   const seg = (k, opts) => `<div class="seg" data-k="${k}">${opts.map(([v, t]) => `<button data-v="${v}" class="${B[k] === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
   const el = view(`
-  <div class="ph"><div><span class="eyebrow">Question bank · ${Q.length} questions</span><h1>بنك الأسئلة</h1><p>كل الأسئلة هنا من محاضراتك بس، واتراجعت سؤال سؤال على السلايدز. اختار محاضرة وابدأ، أو اعمل امتحان على مزاجك من الجنب.</p></div></div>
+  <div class="ph"><div><span class="eyebrow">Question bank · ${Q.length} questions</span><h1>بنك الأسئلة</h1><p>أسئلة العملي بصور السلايدات والعينات، وأسئلة الفاينال والإند موديول. اختار القسم والمحاضرة وابدأ، أو اعمل امتحان على مزاجك من الجنب.</p></div></div>
   <div class="subtabs">${D.subjects.map(x => `<a href="#/bank/${x.id}" data-s="${x.id}" class="${x.id === sid ? 'on' : ''}">${emb(x.id, 'xs')}<span class="disp">${esc(x.code)}</span>${esc(x.name)}<span class="li-s" style="color:inherit;opacity:.75">${idsOfS(x.id).length}</span></a>`).join('')}</div>
   <div class="bq">
-    <div><div class="bq-h" data-s="${sid}">${emb(sid)}<div style="flex:1;min-width:0"><h2>${esc(s.name)}</h2><small>${lecsOf(sid).length} محاضرات · ${nq(idsOfS(sid).length)}</small></div>${legend()}</div><div class="lecs">${rows}</div></div>
+    <div><div class="bq-h" data-s="${sid}">${emb(sid)}<div style="flex:1;min-width:0"><h2>${esc(s.name)}</h2><small>${GRP[B.g]} · ${gl.length} ${B.g === 'prac' ? 'أجزاء' : 'محاضرات'} · ${nq(gids.length)}</small></div>${legend()}</div>
+      <div class="gsw">${Object.keys(GRP).map(g => `<button data-g="${g}" class="${B.g === g ? 'on' : ''}">${ic(g === 'prac' ? 'eye' : 'exam')}<span><b>${GRP[g]}</b><small>${nq(lecsOf(sid).filter(l => l.g === g).reduce((n, l) => n + byLec[l.id].length, 0))}</small></span></button>`).join('')}</div><div class="lecs">${rows}</div></div>
     <aside class="card builder bd2" id="bld">
       <div class="bd-h">${tile('sparkle', 'var(--crimson)')}<div><h3>اعمل جلسة على مزاجك</h3><div class="li-s">اختار المحاضرات والإعدادات وابدأ</div></div></div>
-      <div class="field"><div class="row"><span class="lb bd-l">${ic('book')} المحاضرات</span><span class="sp"></span><button class="btn xs ghost" id="b-all">الكل</button><button class="btn xs ghost" id="b-none">ولا حاجة</button></div>
+      <div class="field"><div class="row" style="flex-wrap:wrap;gap:6px"><span class="lb bd-l">${ic('book')} المحاضرات</span><span class="sp"></span><button class="btn xs ghost" id="b-all">الكل</button>${Object.keys(GRP).map(g => `<button class="btn xs ghost" data-bg="${g}">${GRP[g]}</button>`).join('')}<button class="btn xs ghost" id="b-none">ولا حاجة</button></div>
         ${D.subjects.map(x => `<div class="lecpick" data-s="${x.id}" style="margin-top:8px"><span class="lp-s">${esc(x.short)}</span>${lecsOf(x.id).map(l => `<button data-l="${l.id}" class="${B.lecs.has(l.id) ? 'on' : ''}">${esc(l.badge)}</button>`).join('')}</div>`).join('')}</div>
       <div class="field"><span class="lb bd-l">${ic('text')} النوع</span>${seg('type', [['all', 'الكل'], ['mcq', 'MCQ'], ['w', 'Written']])}</div>
       <div class="field"><span class="lb bd-l">${ic('flag')} الأسئلة</span>${seg('status', [['all', 'الكل'], ['new', 'اللي لسه'], ['wrong', 'الغلط والتخمين'], ['flag', 'المحفوظة']])}</div>
-      <div class="field"><span class="lb bd-l">${ic('bookmark')} المصدر</span>${seg('src', [['all', 'الكل'], ['bank', 'امتحانات سابقة'], ['guide', 'أسئلة التأكيدات'], ['formative', 'Formative exam']])}</div>
       <div class="field"><span class="lb bd-l">${ic('target')} العدد <b id="b-n" class="ltr bd-n"></b></span><input type="range" class="range" id="b-range" min="5" max="100" step="5"></div>
       <div class="field"><span class="lb bd-l">${ic('clock')} الطريقة</span>${seg('mode', [['practice', 'تدريب (تشوف الإجابة على طول)'], ['exam', 'امتحان بوقت']])}</div>
       <label class="toggle"><input type="checkbox" id="b-sh" ${B.shuffle ? 'checked' : ''}>ترتيب عشوائي</label>
       <button class="btn pri" style="width:100%;margin-top:12px" id="b-go">${ic('play')} <span id="b-cnt"></span></button>
     </aside>
   </div>`);
-  const pool = () => Q.filter(q => B.lecs.has(q.lec) && (B.type === 'all' || (B.type === 'w' ? q.w : !q.w)) && (B.src === 'all' || q.src === B.src) &&
+  const pool = () => Q.filter(q => B.lecs.has(q.lec) && (B.type === 'all' || (B.type === 'w' ? q.w : !q.w)) &&
     (B.status === 'all' || (B.status === 'new' ? !st(q.id) : B.status === 'wrong' ? ['bad', 'g'].includes(st(q.id)) : S.flag[q.id]))).map(q => q.id);
   const upd = () => { const n = pool().length; const rg = $('#b-range'); rg.max = Math.max(5, Math.ceil(n / 5) * 5); if (+rg.value > +rg.max) rg.value = rg.max; const k = Math.min(+rg.value, n);
     $('#b-n').textContent = n ? `${k} من ${n}` : '0'; $('#b-cnt').textContent = n ? `${B.mode === 'exam' ? 'ابدأ الامتحان' : 'ابدأ'} · ${nq(k)}` : 'مفيش أسئلة'; $('#b-go').disabled = !n; };
@@ -46,6 +50,8 @@ function vBank(r) {
   $$('.seg', el).forEach(sg => sg.onclick = e => { const b = e.target.closest('button'); if (!b) return; B[sg.dataset.k] = b.dataset.v; $$('button', sg).forEach(x => x.classList.toggle('on', x === b)); upd(); });
   $$('.lecpick button', el).forEach(b => b.onclick = () => { const id = b.dataset.l; B.lecs.has(id) ? B.lecs.delete(id) : B.lecs.add(id); b.classList.toggle('on'); upd(); });
   $('#b-all').onclick = () => { D.lectures.forEach(l => B.lecs.add(l.id)); $$('.lecpick button', el).forEach(b => b.classList.add('on')); upd(); };
+  $$('[data-bg]', el).forEach(b => b.onclick = () => { B.lecs = new Set(D.lectures.filter(l => l.g === b.dataset.bg).map(l => l.id)); $$('.lecpick button', el).forEach(x => x.classList.toggle('on', B.lecs.has(x.dataset.l))); upd(); });
+  $$('[data-g]', el).forEach(b => b.onclick = () => { if (B.g !== b.dataset.g) go(`#/bank/${sid}?g=${b.dataset.g}`); });
   $('#b-none').onclick = () => { B.lecs.clear(); $$('.lecpick button', el).forEach(b => b.classList.remove('on')); upd(); };
   $('#b-sh').onchange = e => B.shuffle = e.target.checked;
   $('#b-go').onclick = () => { const p = pool(); start(p, { n: Math.min(B.n, p.length), mode: B.mode, shuffle: B.shuffle, title: B.mode === 'exam' ? 'امتحان تجريبي' : 'جلسة مخصوصة' }); };
@@ -59,7 +65,7 @@ function vBank(r) {
 /* ---------- session ---------- */
 function optOrder(q) {
   if (!SES.ord) SES.ord = {};
-  if (!SES.ord[q.id]) { const fixed = !S.set.shuffle || q.o.some(o => /all of the above|none of the above|both|a and b|b and c|a & b|all the above|^[a-e] and [a-e]/i.test(o.t)); SES.ord[q.id] = fixed ? q.o.map(o => o.l) : shuffle(q.o.map(o => o.l)); }
+  if (!SES.ord[q.id]) { const fixed = !S.set.shuffle || q.o.some(o => /all of the above|none of the above|both|a and b|b and c|a & b|all the above|all of them|none of these|^[a-e] ?(and|&) ?[a-e]/i.test(o.t)); SES.ord[q.id] = fixed ? q.o.map(o => o.l) : shuffle(q.o.map(o => o.l)); }
   return SES.ord[q.id].map(L => q.o.find(o => o.l === L));
 }
 function vSession() {
@@ -78,7 +84,7 @@ function vSession() {
   } else {
     const shown = a && a.shown;
     body = `${!shown ? `<textarea class="wrin" id="wr" placeholder="جاوب في دماغك أو اكتب هنا الأول (اختياري)…">${esc((a && a.txt) || '')}</textarea>` : ''}
-      ${shown ? `<div class="eyebrow" style="margin:4px 0 8px">Model answer · الإجابة النموذجية</div><div class="model"><ul style="margin:0;padding-left:18px">${(q.ma || []).map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>${a.txt ? `<div class="li-s" style="margin-top:10px">إجابتك:</div><div class="model" style="opacity:.8;white-space:pre-line">${esc(a.txt)}</div>` : ''}
+      ${shown ? `<div class="eyebrow" style="margin:4px 0 8px">Model answer · الإجابة النموذجية</div><div class="model">${maHtml(q)}</div>${a.txt ? `<div class="li-s" style="margin-top:10px">إجابتك:</div><div class="model" style="opacity:.8;white-space:pre-line">${esc(a.txt)}</div>` : ''}
         ${!a.res ? `<div class="li-s" style="margin-top:14px">قارن بالإجابة النموذجية وقيّم نفسك:</div><div class="selfg"><button class="btn" data-sg="ok" style="color:var(--ok)">${ic('check')} عرفتها كلها</button><button class="btn" data-sg="g" style="color:var(--guess)">عرفت جزء</button><button class="btn" data-sg="bad" style="color:var(--bad)">${ic('x')} معرفتهاش</button></div>` : ''}` : ''}`;
   }
   let fb = '';

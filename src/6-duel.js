@@ -132,7 +132,7 @@ function duelModal(d) {
 
 /* main page */
 function vDuel() {
-  const scopes = `<option value="all">كل المواد</option>${D.subjects.map(s => `<optgroup label="${esc(s.name)}"><option value="s:${s.id}">${esc(s.name)} · كل المحاضرات</option>${lecsOf(s.id).map(l => `<option value="l:${l.id}">${esc(lecName(l))} · ${esc(l.title)}</option>`).join('')}</optgroup>`).join('')}`;
+  const scopes = `<option value="all">كل المواد</option>${D.subjects.map(s => `<optgroup label="${esc(s.name)}"><option value="s:${s.id}">${esc(s.name)} · كل المحاضرات</option>${lecsOf(s.id).filter(l => l.g === 'final').map(l => `<option value="l:${l.id}">${esc(lecName(l))} · ${esc(l.title)}</option>`).join('')}</optgroup>`).join('')}`;
   const past = Object.values(S.duels).sort((a, b) => b.at - a.at).slice(0, 8);
   const row = d => {
     const v = played(d) && d.opp ? verdict(d) : null, other = d.opp ? d.opp.n : d.role === 'guest' ? d.host : '';

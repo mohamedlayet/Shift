@@ -36,7 +36,7 @@ function vCards(r) {
     $('#fc-again').onclick = () => { FC = null; render(); }; return confetti();
   }
   const q = QI[f.ids[f.i]], l = LEC[q.lec];
-  const back = q.w ? `<ul style="margin:0;padding-left:18px">${(q.ma || []).map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : `<div style="font-size:19px;font-weight:600;color:var(--ok)">${esc(q.a.split('').map(L => (q.o.find(o => o.l === L) || {}).t).join(' · '))}</div>${q.x ? `<p class="muted" style="margin-top:12px">${esc(q.x)}</p>` : ''}`;
+  const back = q.w ? maHtml(q) : `<div style="font-size:19px;font-weight:600;color:var(--ok)">${esc(q.a.split('').map(L => (q.o.find(o => o.l === L) || {}).t).join(' · '))}</div>${q.x ? `<p class="muted" style="margin-top:12px">${esc(q.x)}</p>` : ''}`;
   const el = view(`<div class="flash" data-s="${l.s}">
     <div class="ses-top"><a class="btn sm ghost" href="#/review">${ic('x')} خروج</a><div class="pr"><i style="width:${pct(f.i, f.ids.length)}%"></i></div><span class="n">${f.i + 1} / ${f.ids.length}</span></div>
     <div class="fc ${f.flip ? 'flip' : ''}" id="fc">
@@ -96,7 +96,7 @@ function vDash() {
 function vMore() {
   const it = (h, i, c, t, s, id = '') => `<a class="card stat mi" href="${h}" style="--t:${TC[c]}"${id ? ` id="${id}"` : ''}>${tile(i, c)}<div style="flex:1;min-width:0"><h3>${t}</h3><p>${s}</p></div><span class="mi-go">${ic('chevL')}</span></a>`;
   view(`<div class="ph"><div><span class="eyebrow">More</span><h1>المزيد</h1></div></div><div class="grid g2">
-    ${it('#/mistakes', 'mist', 'red', 'غلطاتي', `${nq(mistakes().length)}`)}${it('#/saved', 'bookmark', 'gold', 'المحفوظة', `${Object.keys(S.flag).length} محفوظ`)}
+    ${it('#/mistakes', 'mist', 'red', 'غلطاتي', `${nq(mistakes().length)}`)}${it('#/saved', 'bookmark', 'gold', 'المحفوظة', `${Object.keys(S.flag).filter(id => QI[id]).length} محفوظ`)}
     ${it('#/dash', 'dash', 'blue', 'الداشبورد', 'دقتك وأيام مذاكرتك')}${it('#/cards', 'cards', 'violet', 'الكروت', 'راجع بسرعة')}
     ${it('#/duel', 'duel', 'orange', 'تحدّى صاحبك', 'تحلّوا نفس الأسئلة مع بعض')}${it('#/settings', 'gear', 'slate', 'الإعدادات', 'الثيم، اللون، الهدف، ميعاد الامتحان')}
     ${it('#', 'cloud', 'indigo', 'زامن أجهزتك', SY.on ? 'شغّالة' : 'كمّل من أي جهاز', 'm-sync')}${it('#/break', 'leaf', 'green', 'استراحة استغفار', `${S.istg.trees} شجرة في حديقتك · ${S.istg.total} استغفار`)}${it('#', 'timer', 'teal', 'تايمر مذاكرة', '25 دقيقة تركيز', 'm-pomo')}
@@ -112,7 +112,7 @@ function vSettings() {
     <div class="set-row"><div style="flex:1"><h4>الثيم</h4><p>فاتح، غامق، أو زي الجهاز</p></div><div class="seg" id="st-th"><button data-v="light" class="${t === 'light' ? 'on' : ''}">الفاتح</button><button data-v="dark" class="${t === 'dark' ? 'on' : ''}">الغامق</button><button data-v="auto" class="${t === 'auto' ? 'on' : ''}">تلقائي</button></div></div>
     <div class="set-row"><div style="flex:1"><h4>لون الموقع</h4><p>اختار اللون اللي يريّح عينك</p></div><div class="swatches" id="st-ac">${ACCENTS.map(([v, c, l]) => `<button data-v="${v}" title="${l}" aria-label="${l}" style="--sw:${c}" class="${(S.set.accent || 'crimson') === v ? 'on' : ''}"></button>`).join('')}</div></div>
     <div class="set-row"><div style="flex:1"><h4>هدفك اليومي</h4><p>عدد الأسئلة اللي عايز تحلها كل يوم</p></div><input type="number" id="st-goal" min="5" max="300" step="5" value="${S.set.goal}" style="width:90px"></div>
-    <div class="set-row"><div style="flex:1"><h4>ميعاد الامتحان</h4><p>هيظهرلك عدّاد في الرئيسية، والمراجعة بتتظبط عليه (المتسجّل: الاتنين 21 ديسمبر)</p></div><input type="date" id="st-exam" value="${examDay()}"></div>
+    <div class="set-row"><div style="flex:1"><h4>ميعاد الامتحان</h4><p>هيظهرلك عدّاد في الرئيسية، والمراجعة بتتظبط عليه (المتسجّل: فارما ومايكرو 5 يناير، باثولوجي وباراسايت 9 يناير)</p></div><input type="date" id="st-exam" value="${examDay()}"></div>
     <div class="set-row"><div style="flex:1"><h4>ترتيب الاختيارات عشوائي</h4><p>عشان متحفظش مكان الإجابة</p></div><label class="toggle"><input type="checkbox" id="st-sh" ${S.set.shuffle ? 'checked' : ''}></label></div>
     <div class="set-row"><div style="flex:1"><h4>زرار “بخمّن”</h4><p>لو خمّنت وطلعت صح، السؤال يرجعلك في المراجعة</p></div><label class="toggle"><input type="checkbox" id="st-cf" ${S.set.conf ? 'checked' : ''}></label></div>
     <div class="set-row"><div style="flex:1"><h4>حجم الخط</h4><p>للأسئلة والملخصات</p></div><div class="seg" id="st-fs">${[[.9, 'صغير'], [1, 'عادي'], [1.1, 'كبير'], [1.2, 'أكبر']].map(([v, l]) => `<button data-v="${v}" class="${+S.set.fs === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>

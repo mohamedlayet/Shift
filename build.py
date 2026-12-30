@@ -8,20 +8,6 @@ SCR = os.path.join(PROJ, 'data')
 CACHE = os.path.join(SCR, 'assets')
 SRC = os.path.join(PROJ, 'src')
 
-h = open(os.path.join(SCR, 'old_v2.html'), encoding='utf-8').read()
-D = json.loads(re.search(r'window\.MMR=(.*?);\n</script>', h, re.S).group(1).replace('<\\/', '</'))
-AUD = json.load(open(os.path.join(SCR, 'audit_decisions.json'), encoding='utf-8'))
-# micro study guide (2026-12-11): its MCQs join the bank; summaries merged below
-D['questions'] += json.load(open(os.path.join(SCR, 'micro_q.json'), encoding='utf-8'))
-# Apex quiz PDF (2026-12-12): replacements for questions that depended on a previous one
-D['questions'] += json.load(open(os.path.join(SCR, 'extra_q.json'), encoding='utf-8'))
-# Apex formative quiz (2026-12-11): first, so it wins over identical bank copies in the dedupe
-FQ = json.load(open(os.path.join(SCR, 'fq_q.json'), encoding='utf-8'))
-D['questions'] = FQ + D['questions']
-# pharma 'doctor' questions come from the pharma summary, so they share the summaries source
-for q in D['questions']:
-    if q.get('src') == 'doctor': q['src'] = 'guide'
-
 # ---------- subjects & lectures ----------
 SUBJECTS = [
     {'id': 'micro', 'name': 'Microbiology', 'short': 'Micro', 'code': 'Micro'},
@@ -29,46 +15,14 @@ SUBJECTS = [
     {'id': 'path', 'name': 'Pathology', 'short': 'Path', 'code': 'Path'},
     {'id': 'phar', 'name': 'Pharmacology', 'short': 'Pharma', 'code': 'Pharma'},
 ]
-TITLES = {'micro-3': 'Normal flora, virulence factors & antimicrobials'}
-lectures = []
-for l in D['lectures']:
-    if l['id'] == 'path-4': continue
-    lectures.append({'id': l['id'], 's': l['s'], 'label': l['label'], 'badge': l['badge'], 'title': TITLES.get(l['id'], l['title'])})
-
-# ---------- questions: audit ----------
-drop = set(k for k in AUD['drop'] if not k.endswith('*'))
-dropp = [k[:-1] for k in AUD['drop'] if k.endswith('*')]
-qs = []
-for q in D['questions']:
-    if q['id'] in drop or any(q['id'].startswith(p) for p in dropp) or q['lec'] == 'path-4':
-        continue
-    q = dict(q)
-    if q['id'] in AUD['move']: q['lec'] = AUD['move'][q['id']]
-    if q['id'] in AUD.get('edit', {}): q.update(AUD['edit'][q['id']])
-    if q['id'] == 'para-lec4-46':
-        q['q'] = re.sub(r'\s*3\)\s.*$', '', q['q'])
-        q['ma'] = [m for m in q.get('ma', []) if not m.strip().startswith('3)')]
-    qs.append(q)
-# dedupe identical question + answer within a lecture
-def norm(s): return re.sub(r'[^a-z0-9]+', '', s.lower())
-seen, out, dups = set(), [], 0
-for q in qs:
-    ans = q.get('a', '') and ' '.join(o['t'] for o in q['o'] if o['l'] in q['a']) or ' '.join(q.get('ma', []))
-    k = (q['lec'], norm(q['q'])[:160], norm(ans)[:80])
-    if k in seen: dups += 1; continue
-    seen.add(k); out.append(q)
-qs = out
-# fewer written questions (user, 2026-12-11): picture-less "Identify" items + near-repeats
-WDROP = {'para-lec3-29', 'para-lec3-32', 'phar-lect1-30',
-         # 2nd trim (user): repeats of formative written Qs + minor ones; formative Qs are never dropped
-         'phar-lect1-27', 'phar-rev-w1', 'para-lec3-17', 'para-lec3-24', 'para-lec3-26', 'para-paray-60',
-         'para-lec3-23', 'para-lec3-30', 'para-lec3-31', 'para-lec3-33', 'para-lec3-16', 'micro-lect2-17', 'micro-lect2-14', 'phar-lect2-33'}
-nw0 = sum(1 for q in qs if q.get('w'))
-qs = [q for q in qs if q.get('src') == 'formative' or not (q.get('w') and (q['id'] in WDROP or (re.search(r'-g[78]$', q['id']) and not q.get('pics'))))]
-print('written', nw0, '->', sum(1 for q in qs if q.get('w')))
-print('dropped', len(D['questions']) - len(qs) - dups, 'audited ·', dups, 'duplicates · kept', len(qs))
+# practical + final bank (2026-12-30). The mid-module bank is kept in data/midmodule/, not built.
+BANK = json.load(open(os.path.join(SCR, 'final_q.json'), encoding='utf-8'))
+lectures, qs = BANK['lectures'], BANK['questions']
 from collections import Counter
 c = Counter(q['lec'] for q in qs)
+assert len({q['id'] for q in qs}) == len(qs) and set(c) == {l['id'] for l in lectures}
+for q in qs:
+    for p in q.get('pics', []): assert os.path.exists(os.path.join(PROJ, p)), p
 for l in lectures: print(f"  {l['id']:9} {c[l['id']]:4}  {l['title']}")
 
 # ---------- summaries ----------
@@ -119,7 +73,7 @@ for k, v in G.items():
                  'extra': k == 'path-4', 'secs': v['secs']})
 ph = P['phar']
 sums.append({'id': 'phar', 's': 'phar', 'lab': 'Lec 1–4', 'title': ph['title'], 'intro': ph['intro'], 'credit': ph['credit'],
-             'lecs': ['phar-1', 'phar-2', 'phar-34', 'phar-rev'], 'secs': ph['secs']})
+             'lecs': ['phar-1', 'phar-34'], 'secs': ph['secs']})
 order = {'micro': 0, 'para': 1, 'path': 2, 'phar': 3}
 sums.sort(key=lambda s: (order[s['s']], s['extra'] if 'extra' in s else False, s['id']))
 
@@ -142,8 +96,8 @@ html = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mid-Module Revision</title>
-<meta name="claude:search" content="A study app for medical students revising for a mid-module exam in microbiology, parasitology, pathology and pharmacology. Students read lecture summaries, answer a multiple-choice question bank, take timed mock exams, flip flashcards and review their mistakes. Mixed Arabic and English interface with a crimson header, subject emblems and an istighfar break page where a tree grows as you tap. Similar to a question bank or revision app.">
-<meta name="description" content="Mid-Module Revision · Foundation 2: verbatim lecture summaries, {len(qs)} lecture-checked questions, mock exams, flashcards and spaced review. Made by Mohamed Ellayet.">
+<meta name="claude:search" content="A study app for medical students revising for the practical and final exams in microbiology, parasitology, pathology and pharmacology. Students read lecture summaries, answer a multiple-choice question bank, take timed mock exams, flip flashcards and review their mistakes. Mixed Arabic and English interface with a crimson header, subject emblems and an istighfar break page where a tree grows as you tap. Similar to a question bank or revision app.">
+<meta name="description" content="Mid-Module Revision · Foundation 2: {len(qs)} practical and final exam questions, lecture summaries, mock exams, flashcards and spaced review. Made by Mohamed Ellayet.">
 <meta name="theme-color" content="#C41E3A">
 <link rel="icon" href="{icon}">
 <script>try{{var s=JSON.parse(localStorage.getItem('mmr-v3')||'{{}}').set||{{}},t=s.theme||'auto';document.documentElement.dataset.accent=s.accent||'crimson';document.documentElement.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t}}catch(e){{}}</script>
