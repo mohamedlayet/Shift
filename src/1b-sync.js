@@ -36,6 +36,7 @@ function mergeState(base, L, R, wipe, treeN) {
   M.flag = map(b0.flag, L.flag, R.flag, (b, l, r) => l || r, true);
   M.note = map(b0.note, L.note, R.note, (b, l, r) => same(l, b) ? r : same(r, b) ? l : l.includes(r) ? l : r.includes(l) ? r : r + '\n' + l, true);
   M.lab = map(b0.lab, L.lab, R.lab, (b, l, r) => later(l, r));
+  { const by = {}; [...(wipe ? [] : R.osce || []), ...(L.osce || [])].forEach(x => { by[x.t] = x; }); M.osce = Object.values(by).sort((a, b) => a.t - b.t).slice(-20); }
   M.days = cmap(b0.days, L.days, R.days); M.time = cmap(b0.time, L.time, R.time);
   M.read = map(b0.read, L.read, R.read, flags); M.chk = map(b0.chk, L.chk, R.chk, flags);
   M.duels = map(b0.duels, L.duels, R.duels, (b, l, r) => { const w = later(l, r, 'at'), x = w === l ? r : l; return Object.assign({}, x, w, { me: w.me && w.me.m ? w.me : x.me && x.me.m ? x.me : w.me || x.me, opp: w.opp || x.opp || null }); });
@@ -182,13 +183,13 @@ const tipSet = v => { try { localStorage.setItem(TIPK, JSON.stringify(v)); } cat
 const tipDue = () => { const v = tipGet(); return v.n === 0 || (v.n === 1 && now() - v.t >= DAY); };
 function syncTip() {
   if (SY.on || !tipDue() || $('.sytip')) return;
-  if (['session', 'cards', 'duel', 'lobby', 'break'].includes(route().v) || $('.ov') || $('.intro2') || document.hidden) return void setTimeout(syncTip, 4000); // never interrupt solving
+  if (['session', 'cards', 'duel', 'lobby', 'break', 'osce', 'lab', 'scope'].includes(route().v) || $('.ov') || $('.intro2') || document.hidden) return void setTimeout(syncTip, 4000); // never interrupt solving
   const b = $('#b-sync'), t = document.createElement('div');
   t.className = 'sytip'; t.setAttribute('role', 'dialog'); t.setAttribute('aria-label', 'زامن أجهزتك');
   t.innerHTML = `<b>بتذاكر من أكتر من جهاز؟</b><p>دوس على السحابة دي، وتقدّمك يمشي معاك على كل أجهزتك.</p><div class="row"><button class="btn sm pri" data-y>شغّل المزامنة</button><button class="btn sm ghost" data-n>تمام، فهمت</button></div>`;
   const place = () => { const r = b.getBoundingClientRect(), w = t.offsetWidth, c = r.left + r.width / 2, x = Math.max(12, Math.min(document.documentElement.clientWidth - w - 12, c - w / 2)); t.style.left = x + 'px'; t.style.top = r.bottom + 12 + 'px'; t.style.setProperty('--ax', c - x + 'px'); };
   const close = e => { tipSet({ n: e === true || (e && e.currentTarget === b) ? 2 : tipGet().n + 1, t: now() }); b.classList.remove('hint'); t.classList.add('out'); setTimeout(() => t.remove(), 220); removeEventListener('resize', place); removeEventListener('hashchange', nav); b.removeEventListener('click', close); };
-  const nav = () => { if (['session', 'cards', 'duel', 'lobby', 'break'].includes(route().v)) close(); };
+  const nav = () => { if (['session', 'cards', 'duel', 'lobby', 'break', 'osce', 'lab', 'scope'].includes(route().v)) close(); };
   document.body.appendChild(t); place(); b.classList.add('hint');
   $('[data-y]', t).onclick = () => { close(true); syncUI(); }; $('[data-n]', t).onclick = close;
   b.addEventListener('click', close); addEventListener('resize', place); addEventListener('hashchange', nav);

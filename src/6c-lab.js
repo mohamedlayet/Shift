@@ -5,7 +5,7 @@ const tyQ = i => ['What type of medium is it?', MT[i], MT.filter((x, k) => k !==
 const nmQ = (n, ...w) => ['Name this medium.', n, w];
 const AUT = ['How is it sterilized?', 'Autoclaving', ['Flaming', 'Dry heat (hot air oven)', 'Filtration']];
 const LABG = { media: 'الميديا', growth: 'نمو البكتيريا', test: 'الاختبارات' };
-const STN = [
+const STALL = [
   ['peptone', 'media', 'Peptone water', ['ml2_1_p15_peptone'], [nmQ('Peptone water', 'Nutrient broth', 'Robertson cooked meat', 'Löffler’s serum'), tyQ(0), ['What is it used for?', 'As a base for other media', ['To show the type of hemolysis', 'Isolation of diphtheria', 'Isolation of Vibrio cholerae']], AUT]],
   ['broth', 'media', 'Nutrient broth', ['ml2_1_p16_nut_broth'], [nmQ('Nutrient broth', 'Peptone water', 'Robertson cooked meat', 'Löffler’s serum'), tyQ(0), ['What is it used for?', 'Culture of bacteria', ['To show the type of hemolysis', 'Isolation of Vibrio cholerae', 'Isolation of diphtheria']], AUT]],
   ['nutrient', 'media', 'Nutrient agar', ['ml2_1_p17_nut_agar'], [nmQ('Nutrient agar', 'Blood agar', 'MacConkey’s agar', 'Chocolate agar'), tyQ(0), ['What are its uses?', 'Base for other media, and it can show pigment production', ['Shows the type of hemolysis', 'Isolation of the Enterobacteriaceae family', 'Culture of M. tuberculosis']], AUT]],
@@ -30,30 +30,30 @@ const STN = [
   ['disc', 'test', 'Disc diffusion test', ['ml2_1_p38_disc_diff'], [['Name this test.', 'Disc diffusion test', ['E test', 'Oxidase test', 'Catalase test']], ['What is it used for?', 'Measuring antibiotic sensitivity', ['Detecting the oxidase enzyme', 'Showing the type of hemolysis', 'Showing pigment production']]]],
   ['etest', 'test', 'E test', ['ml2_1_p39_etest'], [['Name this test.', 'E test', ['Disc diffusion test', 'Oxidase test', 'Catalase test']], ['What is it used for?', 'Measuring antibiotic sensitivity', ['Detecting the coagulase enzyme', 'Showing the type of hemolysis', 'Showing pigment production']]]],
 ].map(([id, g, n, pics, qs]) => ({ id, g, n, pics: pics.map(p => `img/${p}.webp`), qs }));
+const STN = STALL.filter(s => PLATES[s.id]); // the exam's stations are plates; tubes, the jar and the rest are asked in the written part
 const STI = Object.fromEntries(STN.map(s => [s.id, s]));
 let LAB = null, LABF = 'all';
-const labSet = () => S.set.labm || 'pick'; // pick = choices · say = answer aloud like the real lab
+const labSet = () => S.set.labm || 'say'; // pick = choices · say = answer aloud like the real lab
 const nst = n => n === 1 ? 'محطة واحدة' : n === 2 ? 'محطتين' : n <= 10 ? `${n} محطات` : `${n} محطة`;
 
 /* the specimen with its tools, shared by the tour and the open view */
-function stageHtml(s) {
+function stageHtml(s, exam) { // exam: nothing that gives the answer away
   return `<div class="card lstage"><div class="lbox" id="l3"></div><div class="lphoto" id="lph" hidden>${s.pics.map(p => `<img src="${p}" alt="صورة العينة من الملف">`).join('')}</div>
-    <div class="ltools"><button id="l-lid">${ic('eye')}<span>افتح الغطا</span></button><button id="l-back">${ic('sun')}<span>على النور</span></button><button id="l-in" aria-label="قرّب"><b>+</b></button><button id="l-out" aria-label="بعّد"><b>−</b></button><button id="l-re" aria-label="رجّعها زي الأول">${ic('review')}</button><button id="l-ph">${ic('cards')}<span>الصورة الحقيقية</span></button></div>
-    <p class="lhint">لفّها بإيدك وقرّب عشان تشوف التفاصيل. الـ3D رسم للتعوّد، والصورة الحقيقية هي المرجع.</p></div>`;
+    <div class="ltools"><button id="l-lid">${ic('eye')}<span>افتح الغطا</span></button><button id="l-back">${ic('sun')}<span>على النور</span></button><button id="l-in" aria-label="قرّب"><b>+</b></button><button id="l-out" aria-label="بعّد"><b>−</b></button><button id="l-re" aria-label="رجّعها زي الأول">${ic('review')}</button><button id="l-ph" ${exam ? 'hidden' : ''}>${ic('cards')}<span>الصورة الحقيقية</span></button></div>
+    ${exam ? '' : '<p class="lhint">لفّها بإيدك وقرّب عشان تشوف التفاصيل. الـ3D رسم للتعوّد، والصورة الحقيقية هي المرجع.</p>'}</div>`;
 }
-function stageOn(el, s) {
+function stageOn(el, s, exam) {
   const box = $('#l3', el), ph = $('#lph', el), V = specimen(box, s.id), tg = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); };
   const lid = $('#l-lid', el), bk = $('#l-back', el), pb = $('#l-ph', el), im = $$('img', ph);
   im.forEach(i => i.onclick = () => lightbox(i.src));
   const photo = on => { ph.hidden = !on; box.hidden = on; $('.ltools', el).classList.toggle('ph', on); $('span', pb).textContent = on ? 'ارجع للـ3D' : 'الصورة الحقيقية'; tg(pb, on); };
-  if (!V) { photo(true); $('.ltools', el).hidden = true; $('.lhint', el).textContent = 'جهازك مش بيدعم الـ3D، فدي الصورة الحقيقية.'; return; }
+  if (!V) { photo(true); $('.ltools', el).hidden = true; if (!exam) $('.lhint', el).textContent = 'جهازك مش بيدعم الـ3D، فدي الصورة الحقيقية.'; return; }
   V.fail = () => { photo(true); $('.ltools', el).hidden = true; };
-  if (V.tube) lid.hidden = true;
   lid.onclick = () => { const on = !lid.classList.contains('on'); tg(lid, on); $('span', lid).textContent = on ? 'اقفل الغطا' : 'افتح الغطا'; V.lid(on); };
-  bk.onclick = () => { const on = !bk.classList.contains('on'); tg(bk, on); if (on && !V.tube && !lid.classList.contains('on')) lid.onclick(); V.back(on); };
+  bk.onclick = () => { const on = !bk.classList.contains('on'); tg(bk, on); if (on && !lid.classList.contains('on')) lid.onclick(); V.back(on); };
   $('#l-in', el).onclick = () => V.zoom(.8); $('#l-out', el).onclick = () => V.zoom(1.25); $('#l-re', el).onclick = () => V.reset();
   pb.onclick = () => photo(!pb.classList.contains('on'));
-  cleanup.push(() => V.off());
+  const op = setTimeout(() => { if (!lid.classList.contains('on')) lid.onclick(); }, 900); cleanup.push(() => { clearTimeout(op); V.off(); }); // the lid comes off by itself so the growth is clear
 }
 const labStart = (ids, q) => { LAB = { ids: q === false ? ids : shuffle(ids), i: 0, step: 0, ans: {}, ord: {} }; go('#/lab/tour'); };
 
@@ -62,7 +62,7 @@ function vLab(r) {
   if (r.p[0] === 'see' && STI[r.p[1]]) return vSee(STI[r.p[1]]);
   const list = STN.filter(s => LABF === 'all' || s.g === LABF), L = S.lab || {}, done = STN.filter(s => L[s.id]).length;
   const weak = STN.filter(s => L[s.id] && L[s.id].k < L[s.id].n), m = labSet();
-  const el = view(`<div class="ph"><div><span class="eyebrow">Micro lab · ${STN.length} stations</span><h1>معمل المايكرو</h1><p>كل طبق وأنبوبة في ملف العملي قدامك 3D. لفّها، افتح الغطا، شوفها على النور، وجاوب زي ما هتتسأل في المعمل. الأسئلة كلها من الملف بس.</p></div></div>
+  const el = view(`<div class="ph"><div><span class="eyebrow">Micro lab · ${STN.length} stations</span><h1>معمل المايكرو</h1><p>كل طبق في ملف العملي قدامك 3D. لفّها، افتح الغطا، شوفها على النور، وجاوب زي ما هتتسأل في المعمل. الأسئلة كلها من الملف بس.</p></div></div>
   <div class="card lgo" data-s="micro"><div class="lgo-t"><h3>ابدأ جولة في المعمل</h3><p class="li-s">${done ? `عدّيت على ${done} من ${STN.length}` : 'المحطات بترتيب عشوائي كل مرة'}</p></div>
     <div class="seg" id="lm"><button data-m="pick" class="${m === 'pick' ? 'on' : ''}">اختيارات</button><button data-m="say" class="${m === 'say' ? 'on' : ''}">من دماغي</button></div>
     <button class="btn pri" id="l-go">${ic('play')} ابدأ · ${nst(list.length)}</button>${weak.length ? `<button class="btn" id="l-weak">${ic('mist')} اللي غلطت فيها (${weak.length})</button>` : ''}</div>
@@ -85,7 +85,7 @@ function vTour() {
   const s = STI[T.ids[T.i]], mode = labSet();
   const el = view(`<div class="lab" data-s="micro"><div class="ses-top"><button class="btn sm ghost" id="l-quit">${ic('x')} خروج</button><div class="pr"><i style="width:${pct(T.i, T.ids.length)}%"></i></div><span class="n">${T.i + 1} / ${T.ids.length}</span></div><div class="lwrap">${stageHtml(s)}<div class="card lq" id="lq"></div></div></div>`);
   stageOn(el, s); $('#l-quit').onclick = () => go('#/lab');
-  const nx = T.ids[T.i + 1], w = nx && setTimeout(() => { if (GL3 && GL3.begin) GL3.begin(TUBES[nx] ? nx : 'plate'); }, 1500); cleanup.push(() => clearTimeout(w)); // get the next specimen ready while they answer
+  const nx = T.ids[T.i + 1], w = nx && setTimeout(() => { if (gl3()) paintPlate(nx); }, 600); cleanup.push(() => clearTimeout(w)); // get the next specimen ready while they answer
   const A = T.ans[s.id] = T.ans[s.id] || [], box = $('#lq');
   const mark = (ok, pick) => {
     A[T.step] = { ok, pick }; const d = today(); S.days[d] = (S.days[d] || 0) + 1;

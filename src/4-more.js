@@ -96,7 +96,7 @@ function vDash() {
 function vMore() {
   const it = (h, i, c, t, s, id = '') => `<a class="card stat mi" href="${h}" style="--t:${TC[c]}"${id ? ` id="${id}"` : ''}>${tile(i, c)}<div style="flex:1;min-width:0"><h3>${t}</h3><p>${s}</p></div><span class="mi-go">${ic('chevL')}</span></a>`;
   view(`<div class="ph"><div><span class="eyebrow">More</span><h1>المزيد</h1></div></div><div class="grid g2">
-    ${it('#/lab', 'eye', 'violet', 'معمل المايكرو 3D', `${STN.length} محطة`)}${it('#/scope', 'target', 'red', 'المايكروسكوب', 'سلايدات الباثو والبارا')}
+    ${it('#/osce', 'exam', 'orange', 'امتحان العملي', 'محطات وShift ونظري')}${it('#/lab', 'eye', 'violet', 'أطباق المايكرو 3D', `${STN.length} طبق`)}${it('#/scope', 'target', 'red', 'المايكروسكوب', 'سلايدات الباثو والبارا')}
     ${it('#/mistakes', 'mist', 'red', 'غلطاتي', `${nq(mistakes().length)}`)}${it('#/saved', 'bookmark', 'gold', 'المحفوظة', `${Object.keys(S.flag).filter(id => QI[id]).length} محفوظ`)}
     ${it('#/dash', 'dash', 'blue', 'الداشبورد', 'دقتك وأيام مذاكرتك')}${it('#/cards', 'cards', 'violet', 'الكروت', 'راجع بسرعة')}
     ${it('#/duel', 'duel', 'orange', 'تحدّى صاحبك', 'تحلّوا نفس الأسئلة مع بعض')}${it('#/settings', 'gear', 'slate', 'الإعدادات', 'الثيم، اللون، الهدف، ميعاد الامتحان')}

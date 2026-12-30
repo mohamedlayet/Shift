@@ -16,9 +16,9 @@ function scStart(s, list) {
   }
   SC = { s, L: shuffle(list), i: 0, ans: [] }; go('#/scope/run');
 }
-function scOpts(x) {
-  const all = SCP[SC.s], near = shuffle([...new Set(all.filter(y => y.g === x.g).map(y => y.n))]), rest = shuffle([...new Set(all.map(y => y.n))]);
-  return shuffle([x.n, ...[...new Set([...(SC.s === 'para' ? near : []), ...rest])].filter(n => n !== x.n).slice(0, 3)]);
+function scOpts(x, s) {
+  const all = SCP[s], near = shuffle([...new Set(all.filter(y => y.g === x.g).map(y => y.n))]), rest = shuffle([...new Set(all.map(y => y.n))]);
+  return shuffle([x.n, ...[...new Set([...(s === 'para' ? near : []), ...rest])].filter(n => n !== x.n).slice(0, 3)]);
 }
 /* eyepiece: drag the slide, turn the focus, change the power */
 function eyepiece(el, x) {
@@ -44,6 +44,9 @@ function eyepiece(el, x) {
   return { sharp() { V.done = true; V.foc = V.best; knob.value = V.foc; put(); } };
 }
 
+const eyeHtml = x => `<div class="card lstage eye"><div class="eye-f" tabindex="0" role="group" aria-label="مجال الرؤية، حرّك السلايد بالأسهم"><img alt="سلايد تحت المايكروسكوب" draggable="false"></div>
+      <div class="eye-t"><label for="e-foc">الفوكس</label><input type="range" class="range" id="e-foc" min="0" max="100" step="0.5"></div>
+      <div class="ltools"><button data-z="1" class="on">قوة صغرى</button><button data-z="1.9">قوة كبرى</button>${x.pics.length > 1 ? `<button id="e-pic" style="margin-inline-start:auto">${ic('review')} صورة تانية</button>` : ''}</div></div>`;
 function vScope(r) {
   if (r.p[0] === 'run') return SC ? vScRun() : go('#/scope');
   const card = s => { const a = agg(SCP[s].map(x => x.id)), bad = SCP[s].filter(x => ['bad', 'g'].includes(st(x.id))), n = s === 'path' ? new Set(SCP[s].map(x => x.g)).size : SCP[s].length; return `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<div style="flex:1;min-width:0"><h3>${SCN[s]}</h3><p class="li-s">${s === 'path' ? `${SCP[s].length} سلايد · ${n} تشخيص` : `${n} عينة بتيجي تحت المايكروسكوب`}</p></div></div>
@@ -56,11 +59,9 @@ function vScope(r) {
 }
 function vScRun() {
   const T = SC; if (T.i >= T.L.length) return vScEnd();
-  const x = T.L[T.i], mode = labSet(), o = scOpts(x);
+  const x = T.L[T.i], mode = labSet(), o = scOpts(x, T.s);
   const el = view(`<div class="lab" data-s="${T.s}"><div class="ses-top"><button class="btn sm ghost" id="e-quit">${ic('x')} خروج</button><div class="pr"><i style="width:${pct(T.i, T.L.length)}%"></i></div><span class="n">${T.i + 1} / ${T.L.length}</span></div>
-    <div class="lwrap"><div class="card lstage eye"><div class="eye-f" tabindex="0" role="group" aria-label="مجال الرؤية، حرّك السلايد بالأسهم"><img alt="سلايد تحت المايكروسكوب" draggable="false"></div>
-      <div class="eye-t"><label for="e-foc">الفوكس</label><input type="range" class="range" id="e-foc" min="0" max="100" step="0.5"></div>
-      <div class="ltools"><button data-z="1" class="on">قوة صغرى</button><button data-z="1.9">قوة كبرى</button>${x.pics.length > 1 ? `<button id="e-pic" style="margin-inline-start:auto">${ic('review')} صورة تانية</button>` : ''}</div></div>
+    <div class="lwrap">${eyeHtml(x)}
     <div class="card lq" id="lq"></div></div></div>`);
   const E = eyepiece(el, x), box = $('#lq'); $('#e-quit').onclick = () => go('#/scope');
   let a = null, open = false;
