@@ -9,7 +9,6 @@ const PLU = .966; // agar radius; the maps cover this square
 const mkNZ = () => { const R = rnd3(77), a = new Float32Array(65536); for (let i = 0; i < 65536; i++) a[i] = R() * 2 - 1; return a; }, NZ = mkNZ();
 function nz(x, y) { const i = Math.floor(x), j = Math.floor(y); let f = x - i, g = y - j; f = f * f * (3 - 2 * f); g = g * g * (3 - 2 * g); const a = (j & 255) << 8, b = (j + 1 & 255) << 8, k = i & 255, l = i + 1 & 255; return (NZ[a + k] * (1 - f) + NZ[a + l] * f) * (1 - g) + (NZ[b + k] * (1 - f) + NZ[b + l] * f) * g; }
 /* distance to the nearest of many scattered points: what thousands of touching colonies look like */
-function cel(x, y) { const i = Math.floor(x), j = Math.floor(y); let m = 9; for (let b = -1; b < 2; b++) for (let a = -1; a < 2; a++) { const k = ((j + b & 255) << 8) + (i + a & 255), u = i + a + .5 + .42 * NZ[k] - x, v = j + b + .5 + .42 * NZ[k ^ 0x5A5A] - y, d = u * u + v * v; if (d < m) m = d; } return m; }
 const sst = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 
 function plateMap(N, base, seed, plan) { // plan: only work out what lies where, paint nothing
@@ -20,178 +19,29 @@ function plateMap(N, base, seed, plan) { // plan: only work out what lies where,
   }
   const P = {
     N, s, col, hm, R, m, over: [],
-    /* soft areas around growth: list of [x,y,r]; computed small, then laid over the plate */
-    zone(list, c, clear, a = 1, soft = .3, wob = .05, Z = 512) {
-      if (dry) return;
-      const Y6 = Z / 64, q = new Float32Array(Z * Z), k = Z / 2048;
-      for (const [X, Y, r0] of list) { const x = X * k, y = Y * k, r = r0 * k, x0 = Math.max(0, x - r | 0), x1 = Math.min(Z - 1, x + r + 1 | 0), y0 = Math.max(0, y - r | 0), y1 = Math.min(Z - 1, y + r + 1 | 0);
-        for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) { const d = Math.sqrt((i - x) * (i - x) + (j - y) * (j - y)) / r; if (d < 1) { const v = d < 1 - soft ? 1 : sst(1, 1 - soft, d), n = j * Z + i; if (v > q[n]) q[n] = v; } } }
-      const near = new Uint8Array(4096); for (let j = 0; j < Z; j++) for (let i = 0; i < Z; i++) if (q[j * Z + i]) near[(j / Y6 | 0) * 64 + (i / Y6 | 0)] = 1;
-      const nb = new Uint8Array(4096); for (let j = 0; j < 64; j++) for (let i = 0; i < 64; i++) for (let b = -1; b < 2; b++) for (let a = -1; a < 2; a++) if (near[(j + b & 63) * 64 + (i + a & 63)]) nb[j * 64 + i] = 1;
-      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-        if (!nb[(y / N * 64 | 0) * 64 + (x / N * 64 | 0)]) continue;
-        const w = wob * 60 * Z / 512, u = Math.max(0, Math.min(Z - 1.01, x / N * Z + w * .25 * nz(x / s / 26, y / s / 26))), v = Math.max(0, Math.min(Z - 1.01, y / N * Z + w * .25 * nz(x / s / 26 + 90, y / s / 26)));
-        const i = u | 0, j = v | 0, f = u - i, g = v - j, n = j * Z + i, z = (q[n] * (1 - f) + q[n + 1] * f) * (1 - g) + (q[n + Z] * (1 - f) + q[n + Z + 1] * f) * g;
-        if (z < .004) continue; const e = z * a, o = (y * N + x) * 4;
-        const X = x / s, Y = y / s, t = 1 + .05 * nz(X / 34, Y / 34 + 9) + .045 * nz(X / 5, Y / 5) + (z < .97 && clear > .5 ? .07 : 0); col[o] += (c[0] * t - col[o]) * e; col[o + 1] += (c[1] * t - col[o + 1]) * e; col[o + 2] += (c[2] * t - col[o + 2]) * e; const h = (y * N + x) * 2 + 1; if (hm[h] <= 0) hm[h] = Math.min(hm[h], -z * clear);
-      }
-    },
-    /* one colony: a low dome with an uneven outline, a denser middle, faint growth rings and a thin see-through rim */
-    colony(X, Y, r0, c, o = {}) {
-      const u1 = R(), sd = R() * 99; if (dry) return;
-      const { h = .3, k = .62, al = 1, wob = .07, rim = .2, hi = .1, tex = 0, ring = .05 } = o, x = X * s, y = Y * s, r = r0 * s, H = h * r0 / 1060 * (.85 + .3 * u1), B = r * (1.12 + wob) + 1, tone = 1 + (u1 - .5) * .12, wb = wob * (.7 + sd % 1), sx = 1 + .1 * nz(sd, 3.5), sy = 1 / sx;
-      const x0 = Math.max(0, x - B | 0), x1 = Math.min(N - 1, x + B + 1 | 0), y0 = Math.max(0, y - B | 0), y1 = Math.min(N - 1, y + B + 1 | 0), aa = Math.min(.5, 1.6 / r), fine = r0 > 11 ? 1 : 0;
-      for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) {
-        const dx = (i - x) / r * sx, dy = (j - y) / r * sy, d2 = dx * dx + dy * dy; if (d2 > 1.5) continue;
-        const d = Math.sqrt(d2) * (1 - wb * nz(dx * 1.7 + sd, dy * 1.7 + sd) - fine * .03 * nz(dx * 6 + sd, dy * 6)); if (d >= 1) continue;
-        const q = j * N + i, w = q * 2, z = q * 4, e = 1 - d * d, wave = fine ? ring * Math.sin(d * 13 + sd) * d : 0; let hh = H * Math.pow(e, k) * (1 + wave * .5);
-        if (tex) hh *= 1 + tex * (nz(i / s / 5, j / s / 5) + .6 * nz(i / s / 2.2, j / s / 2.2));
-        if (hh > hm[w]) hm[w] = hh;
-        const cv = (d > 1 - aa ? (1 - d) / aa : 1) * al * (1 - (tex ? .2 : .45) * d2 * d2 * d2), t = tone * (1 - rim * d2 * d2 + hi * e + wave + .05 * nz(dx * 4 + sd, dy * 4 + sd) + fine * .035 * nz(i / s / 1.9, j / s / 1.9));
-        col[z] += (c[0] * t - col[z]) * cv; col[z + 1] += (c[1] * t - col[z + 1]) * cv; col[z + 2] += (c[2] * t - col[z + 2]) * cv; if (cv > hm[w + 1]) hm[w + 1] = cv;
-      }
-    },
-    /* walk every pixel within M of the line from (x0,y0): f(index, along, across, X, Y) */
-    band(x0, y0, c, n, L, M, f) {
-      if (dry) return;
-      const g = Math.abs(n) > Math.abs(c), k = g ? n : c, e = L + M, A = g ? y0 : x0, lo = Math.min(A - Math.abs(k) * M - M, A + k * e - M), hi = Math.max(A + Math.abs(k) * M + M, A + k * e + M), hs = M / Math.abs(k) + 1;
-      for (let p = Math.max(0, lo * s | 0), P1 = Math.min(N - 1, hi * s | 0); p <= P1; p++) { const w = p / s, o = g ? x0 + (w - y0) * c / n : y0 + (w - x0) * n / c;
-        for (let r = Math.max(0, (o - hs) * s | 0), R1 = Math.min(N - 1, (o + hs) * s | 0); r <= R1; r++) { const X = g ? r / s : w, Y = g ? w : r / s, u = (X - x0) * c + (Y - y0) * n; if (u < -M || u > L + M) continue; f(g ? p * N + r : r * N + p, u, (Y - y0) * c - (X - x0) * n, X, Y); } }
-    },
-    /* one pass of the loop: a film of merged growth with a ragged, beaded edge that thins out into separate colonies.
-       w half width · r colony size · d0 to d1 how crowded it is from start to end · c film colour · cc colony colour */
-    stroke(x0, y0, x1, y1, o) {
-      const { w = 14, r = 8, d0 = 1, d1 = .3, c, cc = c, h = .02, al = .9, bow = 0, big = 1.7, co = {}, gr = .5, grain = 1, lone = 1 } = o, L = Math.hypot(x1 - x0, y1 - y0), cs = (x1 - x0) / L, sn = (y1 - y0) / L, ph = R() * 90, pts = [];
-      const mid = u => bow * Math.sin(3.14 * Math.max(0, Math.min(1, u / L))) + w * .55 * nz(u / 130 + ph, ph), D = u => d0 + (d1 - d0) * u / L + .2 * nz(u / 60 + ph, ph + 7), at = (u, v) => [x0 + u * cs - v * sn, y0 + u * sn + v * cs];
-      if (gr) for (let k = 0; k < 2; k++) { const v0 = (R() - .5) * w * 1.1, a = gr * (.5 + R() * .7); P.band(x0, y0, cs, sn, L, Math.abs(bow) + w * 2, (q, u, v) => { if (u < 0 || u > L) return; const e = Math.abs(v - mid(u) - v0) / 2.6; if (e < 1 && hm[q * 2] <= 0) { const z = (1 - e * e) * a * (.6 + .4 * nz(u / 50 + ph, k)) * Math.min(1, (L - u) / 60); hm[q * 2] = Math.min(hm[q * 2], -.0007 * z); col[q * 4] *= 1 + .05 * z; col[q * 4 + 1] *= 1 + .05 * z; col[q * 4 + 2] *= 1 + .05 * z; } }); }
-      if (Math.max(d0, d1) > .45) P.band(x0, y0, cs, sn, L, Math.abs(bow) + w * 2.2, (q, u, v0, X, Y) => {
-        const f = sst(.5, .78, D(Math.max(0, Math.min(L, u)))); if (f <= 0) return;
-        const v = v0 - mid(u), W = w * (.55 + .45 * f) * (1 + .2 * nz(u / 41 + ph, 1.5) + .16 * nz(u / (r * 1.3) + ph, v > 0 ? 3.5 : 8.5)), U = u < 0 ? -u : u > L ? u - L : 0, e = Math.sqrt(v * v + U * U) / W; if (e >= 1) return;
-        const m = Math.min(1, cel(X / r / 1.5, Y / r / 1.5) * 2.1), fine = nz(X / 3.1, Y / 3.1), rake = nz(v / 3.4 + ph, u / 170), e4 = e * e * e * e, z = q * 2, i = q * 4;
-        const H = h * Math.sqrt(1 - e4) * (1 + .3 * e * e) * (1 - .3 * grain * m * m) * (1 + .1 * rake + .03 * fine) * (.4 + .6 * f); if (H > hm[z]) hm[z] = H;
-        const A = al * Math.min(1, (1 - e) * W * s / 1.8) * (.72 + .28 * f) * (1 - .3 * grain * m), t = 1 + grain * (.09 - .2 * m) + .07 * rake + .04 * fine - .1 * e4;
-        col[i] += (c[0] * t - col[i]) * A; col[i + 1] += (c[1] * t - col[i + 1]) * A; col[i + 2] += (c[2] * t - col[i + 2]) * A; if (A > hm[z + 1]) hm[z + 1] = A;
-      });
-      for (let u = 0; u < L;) { // colonies: tiny and touching where it is crowded, bigger with room to grow
-        const d = Math.max(.02, Math.min(1, D(u))), film = d > .7, q = R(), rr = r * (film ? .5 + q * .5 : .55 + q * .35 + (1 - d) * (big - .7) * (.6 + R() * .6)), v = film ? (R() < .5 ? -1 : 1) * w * (.72 + R() * .42) : (R() - .5) * w * 1.5 * Math.min(1, d * 1.6), [x, y] = at(u, mid(u) + v);
-        if (Math.hypot(x - m, y - m) < 955 - rr) { P.colony(x, y, rr, cc, Object.assign({ h: .4, al }, co, film ? { al: (co.al || al) * .8, h: (co.h || .4) * .8 } : {})); pts.push([x, y, rr]); }
-        if (film) pts.push([...at(u, mid(u)), w]);
-        u += film ? r * (.55 + R() * .5) : rr * (1.05 + -Math.log(1 - R() * .97) * lone * 3.4 * (.78 - d) / .7);
-      }
-      return pts;
-    },
-    /* a set of strokes side by side. ang direction · offs across the plate · a to b along it (from the centre) */
-    hatch(ang, from, gap, n, a, b, o) {
-      const c = Math.cos(ang), t = Math.sin(ang), all = [];
-      for (let i = 0; i < n; i++) { const f = n > 1 ? i / (n - 1) : 0, q = typeof o === 'function' ? o(f, i) : o, y = from + i * gap + (R() - .5) * Math.abs(gap) * .42, H = Math.sqrt(Math.max(0, 918 * 918 - y * y)), l0 = Math.max(-H, (q.a == null ? a : q.a) + (R() - .5) * 70), l1 = Math.min(H * (.95 + R() * .05), (q.b == null ? b : q.b) + (R() - .5) * 130); if (l1 - l0 < 40) continue;
-        const k = (R() - .5) * .06, p = (l, y) => [m + l * c - y * t, m + l * t + y * c], [x0, y0] = p(l0, y - k * 400), [x1, y1] = p(l1, y + k * 400); all.push(...P.stroke(x0, y0, x1, y1, Object.assign({ bow: (R() - .5) * 46 }, q, { w: (q.w || 14) * (.82 + R() * .4) }))); }
-      return all;
-    },
-    /* where will the growth be? run it without painting, so the medium under it can be changed first */
-    twice(f) { dry = true; keepT = T0; const t = f(); dry = !!plan; return t; }, redo(f) { T0 = keepT; return f(); },
-    singles(l, c, o) { l.forEach(([x, y, r]) => P.colony(x, y, r, c, o)); return l; },
     /* flat things lying on the agar (paper, strips): height only; the print goes on the canvas in `over` */
     slab(cx, cy, w, h, ang, H) { if (dry) return; const c = Math.cos(ang), n = Math.sin(ang), B = Math.hypot(w, h) / 2 + 3; for (let j = Math.max(0, (cy - B) * s | 0); j < Math.min(N, (cy + B) * s); j++) for (let i = Math.max(0, (cx - B) * s | 0); i < Math.min(N, (cx + B) * s); i++) { const x = i / s - cx, y = j / s - cy, u = Math.abs(x * c + y * n) - w / 2, v = Math.abs(-x * n + y * c) - h / 2, d = Math.max(u, v); if (d < 0) { const q = (j * N + i) * 2; hm[q] = H * Math.min(1, -d / 3); hm[q + 1] = 1; } } },
-    coin(cx, cy, r, H) { if (dry) return; for (let j = (cy - r) * s | 0; j < (cy + r) * s; j++) for (let i = (cx - r) * s | 0; i < (cx + r) * s; i++) { const d = r - Math.hypot(i / s - cx, j / s - cy); if (d > 0) { const q = (j * N + i) * 2; hm[q] = H * Math.min(1, d / 3.5) * (1 + .05 * nz(i / s / 3, j / s / 3)); hm[q + 1] = 1; } } },
-    /* even lawn: fine merged growth with the swab's direction showing */
-    /* even lawn of merged growth: the swab's strokes, a fine grain, and tiny separate colonies where a drug thins it out */
-    lawn(c, a, ang, keep, st = .3) {
-      if (dry) return; const u = Math.cos(ang), v = Math.sin(ang);
-      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-        const X = x / s, Y = y / s; let k = keep ? keep(X, Y) : 1; if (k <= 0) continue;
-        const m = Math.min(1, cel(X / 5.2, Y / 5.2) * 2); if (k < 1) { k = sst(m * .9 - .12, m * .9 + .12, k); if (k <= 0) continue; }
-        const p = X * u + Y * v, w = -X * v + Y * u + 9 * nz(p / 260, 4), g = nz(w / 9, p / 520), g2 = nz(w / 34, p / 900), line = sst(.52, .8, nz(w / 15 + 40, p / 1400)), e = Math.max(0, Math.min(1, k * a * (.86 + st * (.3 * g + .35 * g2) - .16 * m - st * .55 * line))), q = y * N + x, o = q * 4, t = 1 + .07 * g + .05 * nz(X / 3, Y / 3) - .07 * m;
-        col[o] += (c[0] * t - col[o]) * e; col[o + 1] += (c[1] * t - col[o + 1]) * e; col[o + 2] += (c[2] * t - col[o + 2]) * e; hm[q * 2] = Math.max(hm[q * 2], k * (.0024 - .0011 * m + .0006 * g - .0004 * line)); hm[q * 2 + 1] = Math.max(hm[q * 2 + 1], e);
-      }
-    },
-    /* foam: clear domes with a bright rim, packed together */
-    foam(list, c) {
-      if (dry) return;
-      list.forEach(([X, Y, r]) => { const x = X * s, y = Y * s, q = r * s; for (let j = Math.max(0, y - q | 0); j <= Math.min(N - 1, y + q); j++) for (let i = Math.max(0, x - q | 0); i <= Math.min(N - 1, x + q); i++) { const d = Math.hypot(i - x, j - y) / q; if (d >= 1) continue; const w = j * N + i, e = Math.sqrt(1 - d * d); hm[w * 2] = r / 1060 * .55 * e + .002; const f = sst(.6, .95, d) * .85 + (r < 20 ? .3 : .02), k = r > 30 ? 1 - .3 * (1 - d) : 1; for (let z = 0; z < 3; z++) { const o = w * 4 + z; col[o] *= k; col[o] += (c[z] - col[o]) * f; } hm[w * 2 + 1] = f * .5; } });
-    },
   };
   return P;
 }
-const fromTo = (d, a, b) => sst(a, b, d);
-/* each plate: [colour, opacity of the medium, growth shine 0 wet to 1 matte, paint] */
+/* each plate: [colour, opacity of the medium, growth shine 0 wet to 1 matte, seed, paint, photo relief]
+   with a relief number the inside is the college photo itself, flattened by tools/plates.py; the number is how tall the growth stands */
 const PLATES = {
-  nutrient: [[214, 188, 116], .5, .1, 1],
-  blood: [[158, 10, 14], .97, .1, 2],
-  choc: [[82, 36, 22], .98, .25, 3],
-  tcbs: [[16, 112, 52], .62, .1, 4],
+  nutrient: [[204, 186, 134], .5, .1, 1],
+  blood: [[196, 8, 12], .97, .1, 2],
+  choc: [[96, 52, 44], .98, .25, 3],
+  tcbs: [[26, 128, 66], .55, .1, 4],
   mac: [[146, 98, 114], .78, .15, 5],
-  // γ, after the photos: pinkish see-through growth, crossed streaks on one side, beads running off, the red untouched
-  gamma: [[176, 8, 20], .97, .1, 6, p => {
-    const c = [214, 134, 142], cc = [234, 184, 184], co = { h: .3, al: .8, rim: .3, hi: .16, k: .62 };
-    p.hatch(1.34, -850, 40, 13, -820, 820, { w: 13, r: 8, d0: 1, d1: .82, c, cc, co, h: .0075, al: .72 });
-    p.hatch(2.72, -600, 72, 14, -760, 720, f => ({ w: 8, r: 8, d0: .95, d1: .1, c, cc, co, h: .0065, al: .68, big: 2.1, b: 740 - 420 * f }));
-    p.hatch(2.35, 250, 74, 4, -120, 560, { w: 9, r: 8, d0: .3, d1: .06, c, cc, co, big: 2.4 });
-  }],
-  // β, after the photos: colonies browner than the wide clear orange band around them, sharp band edges
-  beta: [[150, 12, 6], .95, .14, 7, p => {
-    const c = [186, 92, 28], cc = [160, 78, 30], co = { h: .28, al: .9, rim: .34, hi: .3, k: .62 }, sets = [
-      [1.5, 850, -39, 15, -880, 860, { w: 11, r: 6.5, d0: 1, d1: .9, c, cc, co, h: .008, al: .62 }],
-      [-.24, -800, 82, 10, -180, 830, f => ({ w: 9, r: 7, d0: .9, d1: .55, c, cc, co, h: .009, al: .7, big: 1.6, a: f > .8 ? 40 : -190 })],
-      [1.42, -760, 104, 7, 190, 720, f => ({ w: 6, r: 7.5, d0: .62, d1: .26, c, cc, co, h: .009, al: .7, big: 1.9, b: 640 + 120 * f, lone: .8 })]];
-    const run = () => sets.flatMap(a => p.hatch(...a)), one = [[930, 1290, 15], [905, 1640, 15], [1130, 1360, 14], [1010, 1480, 12]];
-    const t = p.twice(run); p.zone([...t, ...one].map(([x, y, r]) => [x, y, r + 27]), [232, 122, 46], 1, .97, .16, .05, 1024); p.redo(run); p.singles(one, cc, co);
-  }],
-  // α, after the photo: no clearing at all; the blood turns murky olive over the growth and fades out, colonies hardly show
-  alpha: [[166, 22, 12], .95, .1, 8, p => {
-    const c = [78, 74, 14], cc = [58, 60, 20], co = { h: .16, al: .7, k: .6, rim: .1, hi: .1 };
-    const run = () => [...p.hatch(1.57, -880, 38, 15, -860, 860, { w: 13, r: 5, d0: 1, d1: .95, c, cc, co, h: .0028, al: .36, grain: .5 }),
-      ...p.hatch(3.08, 660, -74, 8, -420, 640, f => ({ w: 7, r: 6, d0: .85, d1: .08, c, cc, co, h: .005, al: .5, big: 1.8, b: 660 - 260 * f }))];
-    const t = p.twice(run); p.zone(t.map(([x, y, r]) => [x, y, r + 74]), [92, 90, 16], 0, .95, .92, .14, 256); p.zone(t.map(([x, y, r]) => [x, y, r + 22]), [80, 82, 12], 0, .4, .8, .1); p.redo(run);
-  }],
-  // mannitol fermented: the pink medium itself has gone yellow around the growth, a pink patch is left
-  msa: [[206, 62, 84], .72, .15, 9, p => {
-    const c = [214, 190, 48], cc = [238, 218, 92], co = { h: .3, al: .92, hi: .2 };
-    const A = () => [...p.hatch(.04, -860, 47, 12, -760, 760, { w: 16, r: 8, d0: 1, d1: .92, c, cc, co, h: .009 }), ...p.hatch(.93, -800, 50, 9, -640, 860, { w: 15, r: 8, d0: 1, d1: .85, c, cc, co, h: .009 }),
-      ...p.hatch(1.86, -470, 64, 10, 260, 860, f => ({ w: 12, r: 8, d0: .95 - .4 * f, d1: .5 - .3 * f, c, cc, co, h: .008, a: 240 + 200 * f }))], B = () => p.hatch(3.02, -470, 62, 8, -120, 720, { w: 9, r: 6, d0: .42, d1: .1, c, cc, co, big: 1.7 });
-    const run = () => [A(), B()], t = p.twice(run); p.zone(t[0].filter((x, i) => i % 3 === 0).map(([x, y]) => [x, y, 255]), [206, 188, 40], .12, .97, .95, .3, 256); p.zone(t[1].map(([x, y, r]) => [x, y, r + 26]), [214, 150, 40], .05, .5, .9, .1, 256); p.redo(run);
-  }],
-  // golden pigment: thick opaque ridges with clean agar between them, tight rows, then scattered golden dots
-  gold: [[150, 146, 112], .36, .12, 10, p => {
-    const c = [214, 164, 58], cc = [236, 182, 62], co = { h: .32, al: .98, hi: .18, rim: .26 };
-    p.hatch(2.2, 830, -66, 12, -860, 760, f => ({ w: 23, r: 9, d0: 1, d1: .96, c, cc, co, h: .0125, al: .97, b: 760 - 260 * f }));
-    p.hatch(.12, -770, 48, 12, 130, 860, f => ({ w: 13, r: 9, d0: 1 - .35 * f, d1: .8 - .35 * f, c, cc, co, h: .010, al: .96, a: 60 + 160 * f }));
-    p.hatch(1.8, -760, 84, 15, 130, 860, { w: 22, r: 10, d0: .34, d1: .16, c, cc, co, big: 1.75, gr: .3, a: 150 });
-  }],
-  // Neisseria: glossy, almost colourless drops, so the brown shows through them; the loop's scratches catch the light
-  neiss: [[98, 50, 24], .98, .02, 11, p => {
-    const c = [142, 92, 52], cc = [156, 108, 66], co = { h: .3, al: .42, k: .68, rim: .34, hi: .24, wob: .06 };
-    p.hatch(.1, -850, 37, 11, -720, -60, f => ({ w: 9, r: 9, d0: .95, d1: .5, c, cc, co, h: .007, al: .4, a: -740, b: -60 + 120 * f }));
-    p.hatch(1.5, -850, 44, 11, -640, 800, f => ({ w: 10, r: 10, d0: .9 - .3 * f, d1: .62 - .25 * f, c, cc, co, h: .007, al: .4, gr: .9, big: 1.8 }));
-    p.hatch(3.02, -800, 76, 10, -360, 760, f => ({ w: 11, r: 10, d0: .36, d1: .04, c, cc, co, gr: 1.6, big: 2.5, lone: 1.7 }));
-  }],
-  // Candida: big, soft, opaque cream mounds with a dull surface
-  candida: [[176, 146, 52], .56, .72, 12, p => {
-    const c = [240, 224, 176], cc = [248, 236, 198], co = { h: .4, al: 1, k: .5, rim: .16, tex: .04, wob: .055, hi: .06 }, o = { c, cc, co, al: 1, gr: .25 };
-    p.hatch(1.55, 770, -62, 3, -640, 440, f => Object.assign({ w: 27, r: 19, d0: .96 - .25 * f, d1: 1 - .2 * f, h: .02, big: 1.5 }, o));
-    p.hatch(1.5, 560, 0, 1, -600, 330, Object.assign({ w: 26, r: 20, d0: .4, d1: .3, big: 1.5 }, o)); p.hatch(1.6, 880, 0, 1, -180, 260, Object.assign({ w: 20, r: 18, d0: .45, d1: .4 }, o));
-    p.hatch(.4, 800, -72, 5, -780, 560, f => Object.assign({ w: 28 - 8 * f, r: 18, d0: 1, d1: .92 - .35 * f, h: .02, big: 1.6 }, o));
-    p.hatch(.4, 400, -90, 2, -500, 640, f => Object.assign({ w: 10, r: 21, d0: .5 - .2 * f, d1: .34, big: 1.9, lone: 1.2 }, o));
-    p.hatch(.03, -790, 78, 2, -420, 420, f => Object.assign({ w: 22, r: 24, d0: .9 - .55 * f, d1: .4 - .2 * f, h: .02, big: 1.8 }, o));
-    p.singles([[1165, 760, 44], [1232, 650, 42], [1090, 1330, 30]], cc, co);
-  }],
-  // discs where the college photo has them; two with no clear ring (resistant)
-  disc: [[54, 68, 54], .62, .5, 13, p => {
-    const d = [[30, -640, 236], [480, -468, 122], [670, -12, 0], [498, 432, 150], [24, 624, 0], [-420, 432, 112], [-618, -12, 116], [-432, -462, 128]].map(([x, y, z]) => [1024 + x, 1024 + y, z]);
-    p.lawn([134, 148, 98], .97, 1.53, (x, y) => { let k = 1; for (const [a, b, z] of d) { const e = (x - a) * (x - a) + (y - b) * (y - b); if (z && e < (z + 30) * (z + 30)) k = Math.min(k, fromTo(Math.sqrt(e) + 7 * nz(x / 17, y / 17), z - 12, z + 16)); } return k; }, .24);
-    d.forEach(([x, y], i) => { p.coin(x, y, 62, .022); p.over.push(g => { g.fillStyle = '#F1EFE6'; g.beginPath(); g.arc(x, y, 62, 0, 7); g.fill(); for (let q = 0; q < 260; q++) { const a = p.R() * 6.283, r = Math.sqrt(p.R()) * 58; g.fillStyle = `rgba(${p.R() < .5 ? '110,104,84' : '255,255,255'},.10)`; g.fillRect(x + Math.cos(a) * r, y + Math.sin(a) * r, 5 + p.R() * 9, 1.6); } g.strokeStyle = 'rgba(80,76,60,.35)'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 60.5, 0, 7); g.stroke(); g.fillStyle = '#33323A'; g.font = '700 34px Arial'; g.textAlign = 'center'; g.save(); g.translate(x, y); g.rotate(i * .8); g.fillText([10, 30, 5, 15, 30, 10, 25, 5][i], 0, 12); g.restore(); }); });
-  }],
-  etest: [[142, 12, 18], .96, .5, 14, p => {
-    const S = [[-1.571, 1], [.52, .62], [2.62, .8]].map(([a, w]) => [a, w, Math.cos(a), Math.sin(a)]);
-    p.lawn([236, 204, 190], .97, .62, (x, y) => { let k = 1; for (const [, w, c, n] of S) { const X = x - 1024, Y = y - 1024, u = X * c + Y * n, v = -X * n + Y * c; if (u > 250) { const t = (u - 250) / 690, e = w * 330 * Math.pow(t, .62) * (1.12 - .3 * t); k = Math.min(k, fromTo(Math.abs(v) + 13 * nz(x / 13, y / 13) + 6 * nz(x / 5, y / 5), e - 8, e + 16)); } } return k; }, .3);
-    S.forEach(([a]) => { const L = 800, c = 130 + L / 2; p.slab(1024 + Math.cos(a) * c, 1024 + Math.sin(a) * c, L, 88, a, .009); p.over.push(g => { g.save(); g.translate(1024, 1024); g.rotate(a); g.fillStyle = '#F5F2EA'; g.fillRect(130, -44, L, 88); g.fillStyle = '#231F1E'; g.font = '700 19px Arial'; for (let i = 0; i < 30; i++) { const x = 150 + i * 22; g.fillRect(x, -44, 2.4, i % 2 ? 15 : 24); g.fillRect(x, i % 2 ? 29 : 20, 2.4, i % 2 ? 15 : 24); if (i % 2 === 0) { g.save(); g.translate(x + 5, 0); g.rotate(1.571); g.textAlign = 'center'; g.fillText(['.016', '.03', '.06', '.12', '.25', '.5', '1', '2', '4', '8', '16', '32', '64', '128', '256'][i / 2], 0, 3); g.restore(); } } g.fillRect(836, -44, 16, 88); g.restore(); }); });
-  }],
-  cat: [[62, 78, 68], .55, .2, 15, p => { // a wide smear with finger-like ends, and peroxide foaming on part of it
-    const c = [142, 154, 116];
-    for (let q = 0; q < 13; q++) { const y = 470 + q * 88; p.stroke(330 + p.R() * 190 + (q === 3 || q === 4 ? 90 : 0), y + (p.R() - .5) * 20, 1180 + p.R() * 330 - Math.abs(q - 6) * 20, y - 50 + p.R() * 60, { w: 54, r: 7, d0: 1, d1: .9, c, cc: [160, 170, 128], co: { h: .1, al: .5 }, h: .0042, al: .62, grain: .45, gr: .3, bow: 30 }); }
-    p.zone([[1290, 880, 500]], [120, 146, 128], .3, .75, .25);
-    const B = []; for (let t = 0; t < 6500 && B.length < 760; t++) { const a = p.R() * 6.283, d = Math.sqrt(p.R()) * 440, big = Math.cos(a) > -.2, r = t < 60 ? (big ? 48 : 30) + p.R() * 34 : t < 600 ? 20 + p.R() * 24 : 6 + p.R() * 12, x = 1290 + Math.cos(a) * d, y = 880 + Math.sin(a) * d; if (B.some(b => Math.hypot(b[0] - x, b[1] - y) < (b[2] + r) * .93)) continue; B.push([x, y, r]); }
-    p.foam(B, [220, 240, 232]);
-  }],
+  gamma: [[200, 14, 22], .97, .1, 6, 0, .012],
+  beta: [[170, 28, 6], .95, .2, 7, 0, .010],
+  alpha: [[178, 30, 8], .97, .6, 8, 0, .003],
+  msa: [[150, 120, 20], .95, .45, 9, 0, .003],
+  gold: [[96, 96, 78], .85, .3, 10, 0, .012],
+  neiss: [[112, 58, 24], .98, .06, 11, 0, .008],
+  candida: [[124, 114, 58], .88, .6, 12, 0, .017],
+  disc: [[92, 104, 74], .97, .6, 13, 0, .006],
+  etest: [[110, 14, 14], .96, .5, 14, 0, .006],
+  cat: [[92, 112, 98], .92, .25, 15, 0, .016],
   oxi: [[196, 190, 200], .55, .6, 16, p => {
     p.slab(850, 770, 1260, 210, .72, .012);
     p.over.push(g => { g.save(); g.translate(850, 770); g.rotate(.72); g.fillStyle = '#FAF8F2'; g.fillRect(-630, -105, 1260, 210); for (let i = 0; i < 1600; i++) { g.fillStyle = `rgba(120,110,90,${p.R() * .06})`; g.fillRect(-630 + p.R() * 1240, -105 + p.R() * 206, 3 + p.R() * 16, 1.5); } g.restore();
@@ -358,15 +208,26 @@ const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i
 const PAINT = new Map(); let PW = null;
 const plateN = () => Math.min(innerWidth, innerHeight) < 700 || (navigator.deviceMemory || 8) < 4 ? 1536 : 2048;
 function plateWorker() {
-  if (PW) return PW; const src = `const rnd3=${rnd3},mkNZ=${mkNZ},NZ=mkNZ(),sst=${sst},fromTo=${fromTo};${nz}\n${cel}\n${plateMap}\nconst F={${Object.keys(PLATES).filter(k => PLATES[k][4]).map(k => `${k}:${PLATES[k][4]}`).join(',')}};onmessage=e=>{const {key,N,base,seed}=e.data,p=plateMap(N,base,seed);if(F[key])F[key](p);postMessage({key,col:p.col,hm:p.hm},[p.col.buffer,p.hm.buffer])}`;
+  if (PW) return PW; const src = `const rnd3=${rnd3},mkNZ=${mkNZ},NZ=mkNZ(),sst=${sst};${nz}\n${relief}\n${plateMap}\nconst F={${Object.keys(PLATES).filter(k => PLATES[k][4]).map(k => `${k}:${PLATES[k][4]}`).join(',')}};onmessage=e=>{const {key,N,base,seed,px,H}=e.data;if(px){const hm=relief(px,N,H);postMessage({key,hm},[hm.buffer]);return}const p=plateMap(N,base,seed);if(F[key])F[key](p);postMessage({key,col:p.col,hm:p.hm},[p.col.buffer,p.hm.buffer])}`;
   const w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' }))); PW = { w, wait: {} };
   w.onmessage = e => { const f = PW.wait[e.data.key]; delete PW.wait[e.data.key]; if (f) f[0](e.data); }; w.onerror = () => { const all = Object.values(PW.wait); PW.wait = {}; PW.dead = 1; all.forEach(f => f[1]()); };
   return PW;
 }
+/* photo plates: red is height, green growth, blue cleared agar. Smoothing takes the 8-bit steps out of the slopes */
+function relief(px, N, H) {
+  const n = N * N, hm = new Float32Array(n * 2), a = new Float32Array(n), b = new Float32Array(n), r = N > 1800 ? 2 : 1, w = 1 / (2 * r + 1); for (let i = 0; i < n; i++) a[i] = px[i * 4];
+  for (let t = 0; t < 2; t++) for (const [p, q, st, ln] of [[a, b, 1, N], [b, a, N, 1]]) for (let l = 0; l < N; l++) { const o = l * ln; let v = p[o] * (r + 1); for (let k = 0; k < r; k++) v += p[o + k * st]; for (let k = 0; k < N; k++) { v += p[o + Math.min(N - 1, k + r) * st] - (k ? p[o + Math.max(0, k - r - 1) * st] : p[o]); q[o + k * st] = v * w; } }
+  for (let i = 0; i < n; i++) { const g = px[i * 4 + 1] / 255, c = px[i * 4 + 2] / 255; hm[i * 2] = a[i] / 160 * H; hm[i * 2 + 1] = g > .12 ? g : -c; }
+  return hm;
+}
+const photoPx = async (src, N) => { const i = new Image(); i.src = src; await i.decode(); const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(i, 0, 0, N, N); const d = g.getImageData(0, 0, N, N).data; c.width = c.height = 0; return d; };
 function paintPlate(key) {
   if (PAINT.has(key)) return PAINT.get(key);
-  const [base, , , seed, paint] = PLATES[key], N = plateN(), here = () => { const p = plateMap(N, base, seed); if (paint) paint(p); return { col: p.col, hm: p.hm }; };
-  const job = new Promise((ok, no) => { try { const P = plateWorker(); if (P.dead) return no(); P.wait[key] = [ok, no]; P.w.postMessage({ key, N, base, seed }); } catch (x) { no(); } }).catch(here).then(m => { const p = plateMap(N, base, seed, 1); if (paint) paint(p); return { N, s: p.s, col: m.col, hm: m.hm, over: p.over }; });
+  const [base, , , seed, paint, H] = PLATES[key], N = plateN();
+  const send = (m, move) => new Promise((ok, no) => { try { const P = plateWorker(); if (P.dead) return no(); P.wait[key] = [ok, no]; P.w.postMessage(Object.assign({ key, N, base, seed }, m), move); } catch (x) { no(); } });
+  const job = H ? Promise.all([photoPx(`img/3d/${key}.webp`, N), photoPx(`img/3d/${key}_h.webp`, N)]).then(([col, px]) => send({ px, H }).catch(() => ({ hm: relief(px, N, H) })).then(m => ({ N, s: N / 2048, col, hm: m.hm, over: [] })))
+    : send({}).catch(() => { const p = plateMap(N, base, seed); if (paint) paint(p); return { col: p.col, hm: p.hm }; }).then(m => { const p = plateMap(N, base, seed, 1); if (paint) paint(p); return { N, s: p.s, col: m.col, hm: m.hm, over: p.over }; });
+  job.catch(() => PAINT.delete(key)); // no signal: try again next time
   PAINT.set(key, job); while (PAINT.size > 2) PAINT.delete(PAINT.keys().next().value);
   return job;
 }
@@ -387,7 +248,8 @@ function specimen(box, key) {
     return true;
   };
   const lim = { p: [.16, 1.54], d: [.95, 4.8] };
-  const home = { y: .5, p: .98, d: 2.62 };
+  const home = { y: PLATES[key][5] ? 0 : .5, // photo plates open the same way round as the picture
+    p: .98, d: 2.62 };
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const now3 = Object.assign({ lid: 0, back: 0 }, home, calm ? {} : { y: home.y - .7, p: home.p + .22, d: home.d + .6 }), to = Object.assign({ lid: 0, back: 0 }, home);
   let raf = 0, dead = false, n = 0, last = 0, slow = 16, sc = G.sc || .7; const MAX = 56;

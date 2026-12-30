@@ -40,7 +40,7 @@ const nst = n => n === 1 ? 'محطة واحدة' : n === 2 ? 'محطتين' : n 
 function stageHtml(s, exam) { // exam: nothing that gives the answer away
   return `<div class="card lstage"><div class="lbox" id="l3"></div><div class="lphoto" id="lph" hidden>${s.pics.map(p => `<img src="${p}" alt="صورة العينة من الملف">`).join('')}</div>
     <div class="ltools"><button id="l-lid">${ic('eye')}<span>افتح الغطا</span></button><button id="l-back">${ic('sun')}<span>على النور</span></button><button id="l-in" aria-label="قرّب"><b>+</b></button><button id="l-out" aria-label="بعّد"><b>−</b></button><button id="l-re" aria-label="رجّعها زي الأول">${ic('review')}</button><button id="l-ph" ${exam ? 'hidden' : ''}>${ic('cards')}<span>الصورة الحقيقية</span></button></div>
-    ${exam ? '' : '<p class="lhint">لفّها بإيدك وقرّب عشان تشوف التفاصيل. الـ3D رسم للتعوّد، والصورة الحقيقية هي المرجع.</p>'}</div>`;
+    ${exam ? '' : `<p class="lhint">لفّها بإيدك وقرّب عشان تشوف التفاصيل. ${PLATES[s.id][5] ? 'اللي جوه الطبق هو صورة الملف نفسها.' : 'الصورة الحقيقية هي المرجع.'}</p>`}</div>`;
 }
 function stageOn(el, s, exam) {
   const box = $('#l3', el), ph = $('#lph', el), V = specimen(box, s.id), tg = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); };
