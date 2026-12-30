@@ -47,6 +47,7 @@ function stageOn(el, s) {
   im.forEach(i => i.onclick = () => lightbox(i.src));
   const photo = on => { ph.hidden = !on; box.hidden = on; $('.ltools', el).classList.toggle('ph', on); $('span', pb).textContent = on ? 'ارجع للـ3D' : 'الصورة الحقيقية'; tg(pb, on); };
   if (!V) { photo(true); $('.ltools', el).hidden = true; $('.lhint', el).textContent = 'جهازك مش بيدعم الـ3D، فدي الصورة الحقيقية.'; return; }
+  V.fail = () => { photo(true); $('.ltools', el).hidden = true; };
   if (V.tube) lid.hidden = true;
   lid.onclick = () => { const on = !lid.classList.contains('on'); tg(lid, on); $('span', lid).textContent = on ? 'اقفل الغطا' : 'افتح الغطا'; V.lid(on); };
   bk.onclick = () => { const on = !bk.classList.contains('on'); tg(bk, on); if (on && !V.tube && !lid.classList.contains('on')) lid.onclick(); V.back(on); };
@@ -84,6 +85,7 @@ function vTour() {
   const s = STI[T.ids[T.i]], mode = labSet();
   const el = view(`<div class="lab" data-s="micro"><div class="ses-top"><button class="btn sm ghost" id="l-quit">${ic('x')} خروج</button><div class="pr"><i style="width:${pct(T.i, T.ids.length)}%"></i></div><span class="n">${T.i + 1} / ${T.ids.length}</span></div><div class="lwrap">${stageHtml(s)}<div class="card lq" id="lq"></div></div></div>`);
   stageOn(el, s); $('#l-quit').onclick = () => go('#/lab');
+  const nx = T.ids[T.i + 1], w = nx && setTimeout(() => { if (GL3 && GL3.begin) GL3.begin(TUBES[nx] ? nx : 'plate'); }, 1500); cleanup.push(() => clearTimeout(w)); // get the next specimen ready while they answer
   const A = T.ans[s.id] = T.ans[s.id] || [], box = $('#lq');
   const mark = (ok, pick) => {
     A[T.step] = { ok, pick }; const d = today(); S.days[d] = (S.days[d] || 0) + 1;
