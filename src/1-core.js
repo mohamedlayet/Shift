@@ -121,7 +121,7 @@ function shell() {
 }
 function paintNav() {
   const r = route().v; const dn = due().length, mi = mistakes().length;
-  const on = k => r === k || (k === 'sums' && r === 'sum') || (k === 'bank' && ['bank', 'session', 'results', 'lab'].includes(r)) || (k === 'review' && r === 'cards') || (k === 'more' && ['more', 'settings', 'saved', 'mistakes', 'dash', 'break'].includes(r));
+  const on = k => r === k || (k === 'sums' && r === 'sum') || (k === 'bank' && ['bank', 'session', 'results', 'lab', 'scope'].includes(r)) || (k === 'review' && r === 'cards') || (k === 'more' && ['more', 'settings', 'saved', 'mistakes', 'dash', 'break'].includes(r));
   const cnt = k => k === 'review' && dn ? `<span class="cnt">${dn}</span>` : k === 'mistakes' && mi ? `<span class="cnt">${mi}</span>` : '';
   $('#nav').innerHTML = NAV.map(([k, t, i]) => `<a href="#/${k}" class="${(r === k || (k === 'sums' && r === 'sum') || (k === 'bank' && ['session', 'results'].includes(r)) || (k === 'review' && r === 'cards')) ? 'on' : ''}">${ic(i)}<span>${t}</span>${cnt(k)}</a>`).join('');
   $('#tabbar').innerHTML = TABS.map(([k, t, i]) => `<a href="#/${k}" class="${on(k) ? 'on' : ''}">${ic(i)}<span>${t}</span>${cnt(k)}</a>`).join('');
@@ -135,7 +135,7 @@ const app = () => $('#app');
 function render() {
   cleanup.forEach(f => f()); cleanup = [];
   const r = route();
-  const V = { '': vHome, sums: vSums, sum: vSum, bank: vBank, session: vSession, results: vResults, review: vReview, cards: vCards, mistakes: vMistakes, saved: vSaved, dash: vDash, settings: vSettings, more: vMore, break: vBreak, duel: vDuel, lobby: vLobby, lab: vLab };
+  const V = { '': vHome, sums: vSums, sum: vSum, bank: vBank, session: vSession, results: vResults, review: vReview, cards: vCards, mistakes: vMistakes, saved: vSaved, dash: vDash, settings: vSettings, more: vMore, break: vBreak, duel: vDuel, lobby: vLobby, lab: vLab, scope: vScope };
   if (r.v !== 'session' && SES && !SES.finished && SES.mode !== 'exam') SES = SES; // keep practice resumable
   document.body.classList.toggle('in-session', r.v === 'session' || r.v === 'cards');
   $('#rbar').style.width = '0';
@@ -170,7 +170,7 @@ function vHome() {
     <div class="row" style="flex-wrap:wrap;gap:10px"><span class="hi">${hi}</span></div>
     <h1 class="ttl" aria-label="Mid-Module Revision"><span class="t1">Mid-Module</span><span class="t2">Revision<svg class="sw" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C60 5 140 3 296 8" /><path d="M40 16C110 10 190 9 270 12" /></svg></span><span class="t3">Foundation 2 · ${esc(new Date(examDay()).getFullYear())}</span></h1>
     <p>أسئلة العملي بالصور وأسئلة الفاينال، وملخصات، وسيستم كامل مبني إنه يساعدك تقفل.</p>
-    <div class="acts"><a class="btn w" href="#/bank?g=prac">${ic('play')} أسئلة العملي</a><a class="btn t" href="#/bank?g=final">${ic('qs')} أسئلة الفاينال</a><a class="btn t" href="#/lab">${ic('eye')} معمل المايكرو 3D</a><a class="btn t" href="#/sums">${ic('book')} افتح الملخصات</a>${dn ? `<a class="btn t" href="#/cards?due=1">${ic('review')} راجع ${dn}</a>` : ''}</div>
+    <div class="acts"><a class="btn w" href="#/bank?g=prac">${ic('play')} أسئلة العملي</a><a class="btn t" href="#/bank?g=final">${ic('qs')} أسئلة الفاينال</a><a class="btn t" href="#/lab">${ic('eye')} معمل المايكرو 3D</a><a class="btn t" href="#/scope">${ic('target')} المايكروسكوب</a><a class="btn t" href="#/sums">${ic('book')} افتح الملخصات</a>${dn ? `<a class="btn t" href="#/cards?due=1">${ic('review')} راجع ${dn}</a>` : ''}</div>
     <div class="hcard" aria-label="ملخص تقدمك">
       ${dl >= 0 ? `<div class="hc-top"><div class="hc-cd" style="--cp:${Math.max(4, Math.min(100, 100 - dl / 30 * 100))}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="tr"/><circle cx="50" cy="50" r="44" class="pg" pathLength="100"/></svg><b>${dl}</b><small>${dl === 1 ? 'يوم' : dl === 2 ? 'يومين' : dl <= 10 ? 'أيام' : 'يوم'}</small></div><div class="hc-tx"><span class="hc-k">${dl ? 'باقي على ' + examName() : examName() + ' النهارده'}</span><b>${esc(wdl)}</b><small>${pct(all.done, Q.length)}% من البنك خلصته · ${all.done} من ${Q.length}</small></div></div>` : ''}
       <div class="hc-subs">${D.subjects.map(x => { const ids = idsOfS(x.id), a = agg(ids), p = pct(a.done, ids.length); return `<a class="hc-s" data-s="${x.id}" href="#/bank/${x.id}">${emb(x.id, 'xs')}<span class="hc-n">${esc(x.name)}</span><span class="hc-b"><i style="width:${Math.max(p, 2)}%"></i></span><b>${p}%</b></a>`; }).join('')}</div>

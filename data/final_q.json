@@ -17337,23 +17337,6 @@
 ]
 },
 {
-"id": "f2p-pm-62",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Granulation tissue"
-],
-"x": "Vascular healing tissue rich in new capillaries.",
-"pics": [
-"img/pm_62.webp"
-]
-},
-{
 "id": "f2e-ph-1",
 "lec": "phar-1",
 "src": "final",
