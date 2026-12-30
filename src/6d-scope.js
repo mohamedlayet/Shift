@@ -8,6 +8,8 @@ const SCP = {
   para: Object.keys(SC_PARA).filter(k => QI['f2p-pa-' + k]).map(k => { const q = QI['f2p-pa-' + k]; return { id: q.id, g: q.lec, n: q.ma[0].replace('Identify: ', '').replace(/\s*\([^)]*Cards[^)]*\)/, ''), pics: [...SC_PARA[k]].map(i => `img/pa2_${k}_${i}.webp`), facts: q.ma.slice(1) }; }),
 };
 const SCN = { path: 'Pathology', para: 'Parasitology' };
+// which exam subjects are open. Para and Patho wait until the student knows what will come: set to 1 to open them everywhere
+const READY = { micro: 1, para: 0, path: 0 }, SOON = Object.keys(READY).filter(k => !READY[k]);
 let SC = null;
 
 function scStart(s, list) {
@@ -48,6 +50,7 @@ const eyeHtml = x => `<div class="card lstage eye"><div class="eye-f" tabindex="
       <div class="eye-t"><label for="e-foc">الفوكس</label><input type="range" class="range" id="e-foc" min="0" max="100" step="0.5"></div>
       <div class="ltools"><button data-z="1" class="on">قوة صغرى</button><button data-z="1.9">قوة كبرى</button>${x.pics.length > 1 ? `<button id="e-pic" style="margin-inline-start:auto">${ic('review')} صورة تانية</button>` : ''}</div></div>`;
 function vScope(r) {
+  if (SOON.includes('para') && SOON.includes('path')) return void view(`<div class="ph"><div><span class="eyebrow">Microscope</span><h1>المايكروسكوب</h1><p>هيتفتح لما نعرف إيه اللي هييجي في البارا والباثو.</p></div></div><div class="grid g2">${['path', 'para'].map(s => `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<h3 style="flex:1">${SCN[s]}</h3><i class="soon">قريباً</i></div></div>`).join('')}</div><a class="btn pri" style="margin-top:16px" href="#/lab">${ic('eye')} أطباق المايكرو 3D</a>`);
   if (r.p[0] === 'run') return SC ? vScRun() : go('#/scope');
   const card = s => { const a = agg(SCP[s].map(x => x.id)), bad = SCP[s].filter(x => ['bad', 'g'].includes(st(x.id))), n = s === 'path' ? new Set(SCP[s].map(x => x.g)).size : SCP[s].length; return `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<div style="flex:1;min-width:0"><h3>${SCN[s]}</h3><p class="li-s">${s === 'path' ? `${SCP[s].length} سلايد · ${n} تشخيص` : `${n} عينة بتيجي تحت المايكروسكوب`}</p></div></div>
     <div class="sc-pics">${shuffle(SCP[s]).slice(0, 3).map(x => `<img src="${x.pics[0]}" alt="" loading="lazy">`).join('')}</div>${stack(a)}<small class="li-s">حليت ${a.done} من ${a.n}</small>

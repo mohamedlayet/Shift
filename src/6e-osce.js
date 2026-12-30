@@ -86,7 +86,8 @@ const OT = [ // Pathology
   ['A white-pink cauliflower-like growth with a fibrovascular core covered by benign squamous epithelium is:', 'Squamous cell papilloma', ['Squamous cell carcinoma', 'Adenoma', 'Lipoma']],
 ];
 const OSN = { micro: 'Micro', para: 'Parasitology', path: 'Pathology', phar: 'Pharma' };
-const OC = { n: 15, w: 20, kind: 'mix', s: { micro: 1, para: 1, path: 1 }, phar: 0 };
+const OSA = { micro: 'مايكرو', para: 'بارا', path: 'باثو' };
+const OC = { n: 10, w: 20, kind: 'mix', s: Object.assign({}, READY), phar: 0 };
 let OS = null;
 const mmss = x => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`;
 const osMin = (n, w) => Math.round((n * osT() + w * WR_S) / 60);
@@ -95,7 +96,7 @@ const osMin = (n, w) => Math.round((n * osT() + w * WR_S) / 60);
 function osShare(n, keys, cap) { const g = Object.fromEntries(keys.map(k => [k, 0])); for (let left = n, go = true; left && go;) { go = false; for (const k of shuffle(keys)) if (left && g[k] < cap[k]) { g[k]++; left--; go = true; } } return g; }
 function osMix(by) { const out = [], q = Object.values(by).map(l => l.slice()); while (q.some(l => l.length)) { const c = q.filter(l => l.length && (!out.length || out[out.length - 1].s !== l[0].s)), p = (c.length ? c : q.filter(l => l.length)).sort((a, b) => b.length - a.length)[0]; out.push(p.shift()); } return out; }
 function osBuild() {
-  const ks = Object.keys(OC.s).filter(k => OC.s[k]), slides = { para: shuffle(SCP.para), path: [] }, seen = {}; shuffle(SCP.path).forEach(x => { if (!seen[x.g]) { seen[x.g] = 1; slides.path.push(x); } });
+  const ks = Object.keys(OC.s).filter(k => OC.s[k] && READY[k]), slides = { para: shuffle(SCP.para), path: [] }, seen = {}; shuffle(SCP.path).forEach(x => { if (!seen[x.g]) { seen[x.g] = 1; slides.path.push(x); } });
   const cap = { micro: STN.length, para: slides.para.length, path: slides.path.length }, g = osShare(OC.n, ks, cap), by = {}, used = new Set();
   if (g.micro) by.micro = shuffle(STN).slice(0, g.micro).map(p => { const two = [p.qs[0], shuffle(p.qs.slice(1).filter(q => !/stand for/.test(q[0])))[0]]; two.forEach(q => used.add(p.id + q[0])); return { s: 'micro', p, qs: two.map(q => ({ q: q[0], a: q[1] })) }; }); // name it first, then something else about it
   ['para', 'path'].forEach(s => { if (g[s]) by[s] = slides[s].slice(0, g[s]).map(x => ({ s, x, qs: [{ q: s === 'path' ? 'What is the diagnosis?' : 'Identify this specimen.', a: x.n, id: x.id }, ...shuffle(osMore(s === 'path' ? QI['f2p-path-' + SC_PATH[x.g]].ma : QI[x.id].ma)).slice(0, 1)] })); });
@@ -115,21 +116,21 @@ function osCall() {
 function vOsce(r) {
   if (r.p[0] === 'run') { if (!OS) return go('#/osce'); return OS.at === 'st' ? vOsSt() : OS.at === 'mid' ? vOsMid() : OS.at === 'wr' ? vOsWr() : vOsEnd(); }
   const seg = (id, list, v) => `<div class="seg" id="${id}">${list.map(([k, t]) => `<button data-v="${k}" class="${String(v) === String(k) ? 'on' : ''}">${t}</button>`).join('')}</div>`, run = OS && OS.at !== 'end', h = (S.osce || []).slice(-5).reverse();
-  const el = view(`<div class="ph"><div><span class="eyebrow">Practical exam</span><h1>امتحان العملي</h1><p>زي اليوم نفسه: محطات فيها أطباق مايكرو ومايكروسكوبات بارا وباثو، في كل محطة سؤالين تكتب إجابتهم، ولما الوقت يخلص Shift!. وبعدين الجزء النظري من الملفات.</p></div></div>
+  const el = view(`<div class="ph"><div><span class="eyebrow">Practical exam</span><h1>امتحان العملي</h1><p>زي اليوم نفسه: ${SOON.length ? 'محطات أطباق مايكرو' : 'محطات فيها أطباق مايكرو ومايكروسكوبات بارا وباثو'}، في كل محطة سؤالين تكتب إجابتهم، ولما الوقت يخلص Shift!. وبعدين الجزء النظري من الملفات.</p></div></div>
   ${run ? `<div class="card lgo"><div class="lgo-t"><h3>عندك امتحان شغال</h3><p class="li-s">${OS.at === 'st' ? `واقف عند محطة ${OS.i + 1}` : 'خلصت المحطات'}</p></div><a class="btn pri" href="#/osce/run">${ic('play')} كمّل</a></div>` : ''}
-  <div class="card osf"><div><b>عدد المحطات</b><small>العدد الحقيقي لسه مش معروف، فاختار اللي يريحك</small>${seg('o-n', [[9, 9], [15, 15], [21, 21], [30, 30], [0, 'من غير']], OC.n)}</div>
+  <div class="card osf"><div><b>عدد المحطات</b><small>العدد الحقيقي لسه مش معروف، فاختار اللي يريحك</small>${seg('o-n', [...(SOON.length ? [5, 10, 16] : [9, 15, 21, 30]).map(n => [n, n]), [0, 'من غير']], OC.n)}</div>
     <div><b>أسئلة النظري</b><small>بعد المحطات على طول</small>${seg('o-w', [[0, 'من غير'], [10, 10], [20, 20], [40, 40]], OC.w)}</div>
     <div><b>نوع النظري</b><small>في الامتحان ممكن ييجي ده أو ده</small>${seg('o-k', [['mix', 'الاتنين'], ['mcq', 'اختيارات'], ['open', 'مقالي']], OC.kind)}</div>
     <div><b>وقت المحطة</b><small>للسؤالين مع بعض، وغيّره زي ما تحب</small><div class="ostep"><button id="o-dn" aria-label="قلل 5 ثواني">−</button><b id="o-t2" role="status">${mmss(osT())}</b><button id="o-up" aria-label="زوّد 5 ثواني">+</button></div></div>
-    <div><b>المواد</b><small>الفارما بتيجي في النظري بس</small><div class="seg multi" id="o-s">${['micro', 'para', 'path', 'phar'].map(k => `<button data-v="${k}" aria-pressed="${!!(k === 'phar' ? OC.phar : OC.s[k])}" class="${(k === 'phar' ? OC.phar : OC.s[k]) ? 'on' : ''}">${{ micro: 'مايكرو', para: 'بارا', path: 'باثو', phar: 'فارما' }[k]}</button>`).join('')}</div></div>
+    <div><b>المواد</b><small>${SOON.length ? 'البارا والباثو هيتفتحوا لما نعرف هييجي إيه' : 'اختار اللي عايزه'}</small><div class="seg multi" id="o-s">${['micro', 'para', 'path'].map(k => READY[k] ? `<button data-v="${k}" aria-pressed="${!!OC.s[k]}" class="${OC.s[k] ? 'on' : ''}">${OSA[k]}</button>` : `<button disabled>${OSA[k]} <i class="soon">قريباً</i></button>`).join('')}</div></div>
     <div><b>صوت الجرس</b><small>جرس وصوت بيقول Shift</small>${seg('o-b', [[1, 'شغال'], [0, 'مقفول']], S.set.bell === 0 ? 0 : 1)}</div>
     <button class="btn pri" id="o-go">${ic('play')} <span></span></button></div>
-  <div class="grid g2" style="margin-top:16px"><a class="card stat" href="#/lab"><div class="bigico" style="background:var(--violet-soft);color:var(--violet)">${ic('eye')}</div><div><h3>أطباق المايكرو 3D</h3><p>اتدرب عليها براحتك من غير وقت</p></div></a><a class="card stat" href="#/scope"><div class="bigico" style="background:var(--guess-soft);color:var(--guess)">${ic('target')}</div><div><h3>المايكروسكوب</h3><p>سلايدات الباثو والبارا من غير وقت</p></div></a></div>
+  <div class="grid g2" style="margin-top:16px"><a class="card stat" href="#/lab"><div class="bigico" style="background:var(--violet-soft);color:var(--violet)">${ic('eye')}</div><div><h3>أطباق المايكرو 3D</h3><p>اتدرب عليها براحتك من غير وقت</p></div></a><a class="card stat" href="#/scope"><div class="bigico" style="background:var(--guess-soft);color:var(--guess)">${ic('target')}</div><div><h3>المايكروسكوب</h3><p>${SOON.length ? 'الباثو والبارا، قريباً' : 'سلايدات الباثو والبارا من غير وقت'}</p></div></a></div>
   ${h.length ? `<div class="card" style="margin-top:16px"><h3 style="font-size:16px;margin-bottom:8px">آخر امتحاناتك</h3>${h.map(x => `<div class="acc-row"><span>${new Date(x.t).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' })}</span><div class="bar"><i style="width:${pct(x.k, x.n)}%;background:var(--crimson)"></i></div><span>${x.k}/${x.n}</span></div>`).join('')}</div>` : ''}`);
   const lab = () => { const any = Object.values(OC.s).some(Boolean) || OC.phar; $('#o-go span').textContent = `ابدأ · ${osMin(OC.n, OC.w)} دقيقة`; $('#o-go').disabled = !(OC.n + OC.w) || !any || (!Object.values(OC.s).some(Boolean) && !OC.w); };
   const on = (id, f) => $$(`#${id} button`, el).forEach(b => b.onclick = () => { f(b.dataset.v); $$(`#${id} button`, el).forEach(x => x.classList.toggle('on', x === b)); lab(); });
   on('o-n', v => OC.n = +v); on('o-w', v => OC.w = +v); on('o-k', v => OC.kind = v); [['#o-dn', -5], ['#o-up', 5]].forEach(([b, d]) => $(b).onclick = () => { S.set.osT = Math.max(30, Math.min(300, osT() + d)); save(); $('#o-t2').textContent = mmss(osT()); lab(); }); on('o-b', v => { S.set.bell = +v; save(); });
-  $$('#o-s button', el).forEach(b => b.onclick = () => { const k = b.dataset.v, v = k === 'phar' ? (OC.phar = OC.phar ? 0 : 1) : (OC.s[k] = OC.s[k] ? 0 : 1); b.classList.toggle('on', !!v); b.setAttribute('aria-pressed', !!v); lab(); });
+  $$('#o-s button', el).forEach(b => b.onclick = () => { const k = b.dataset.v; if (!k) return; if (OC.s[k] && Object.values(OC.s).filter(Boolean).length === 1) return toast('لازم مادة واحدة على الأقل'); const v = OC.s[k] = OC.s[k] ? 0 : 1; b.classList.toggle('on', !!v); b.setAttribute('aria-pressed', !!v); lab(); });
   lab(); $('#o-go').onclick = () => { OS = osBuild(); if (!OS.st.length) OS.at = 'wr'; if (OS.at === 'st' && !OS.wr.length && !OS.st.length) return toast('مفيش أسئلة بالاختيارات دي'); go('#/osce/run'); };
 }
 const osPrep = x => { if (x && x.p && gl3()) paintPlate(x.p.id); }; // the next plate is painted while they answer

@@ -1621,6 +1621,7 @@ a.card{transition:transform .35s var(--out),box-shadow .35s var(--out),border-co
 @media (max-width:820px){.osf{grid-template-columns:minmax(0,1fr);padding:18px}.osr-b{flex-direction:column}}
 .osq{display:block;margin-top:14px}.osq .qtext{display:block;margin:0 0 8px;font-size:17px}.osq .wrin{min-height:74px;width:100%}
 .ostep{display:flex;align-items:center;gap:6px;direction:ltr;background:var(--paper-2);border-radius:14px;padding:4px}.ostep button{width:44px;height:40px;border-radius:11px;background:var(--card);font-size:22px;font-weight:700}.ostep b{min-width:74px;text-align:center;font:700 19px var(--f-en);font-variant-numeric:tabular-nums}
+.soon{font-style:normal;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--guess-soft);color:var(--guess);white-space:nowrap}.seg button:disabled{cursor:default;color:var(--muted)}
 
 </style>
 </head>
@@ -1805,7 +1806,7 @@ function vHome() {
     <div class="row" style="flex-wrap:wrap;gap:10px"><span class="hi">${hi}</span></div>
     <h1 class="ttl" aria-label="Mid-Module Revision"><span class="t1">Mid-Module</span><span class="t2">Revision<svg class="sw" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C60 5 140 3 296 8" /><path d="M40 16C110 10 190 9 270 12" /></svg></span><span class="t3">Foundation 2 · ${esc(new Date(examDay()).getFullYear())}</span></h1>
     <p>أسئلة العملي بالصور وأسئلة الفاينال، وملخصات، وسيستم كامل مبني إنه يساعدك تقفل.</p>
-    <div class="acts"><a class="btn w" href="#/osce">${ic('play')} امتحان العملي</a><a class="btn t" href="#/bank?g=prac">${ic('qs')} أسئلة العملي</a><a class="btn t" href="#/bank?g=final">${ic('qs')} أسئلة الفاينال</a><a class="btn t" href="#/lab">${ic('eye')} أطباق المايكرو 3D</a><a class="btn t" href="#/scope">${ic('target')} المايكروسكوب</a><a class="btn t" href="#/sums">${ic('book')} افتح الملخصات</a>${dn ? `<a class="btn t" href="#/cards?due=1">${ic('review')} راجع ${dn}</a>` : ''}</div>
+    <div class="acts"><a class="btn w" href="#/osce">${ic('play')} امتحان العملي</a><a class="btn t" href="#/bank?g=prac">${ic('qs')} أسئلة العملي</a><a class="btn t" href="#/bank?g=final">${ic('qs')} أسئلة الفاينال</a><a class="btn t" href="#/lab">${ic('eye')} أطباق المايكرو 3D</a><a class="btn t" href="#/scope">${ic('target')} المايكروسكوب${SOON.length ? ' <i class="soon">قريباً</i>' : ''}</a><a class="btn t" href="#/sums">${ic('book')} افتح الملخصات</a>${dn ? `<a class="btn t" href="#/cards?due=1">${ic('review')} راجع ${dn}</a>` : ''}</div>
     <div class="hcard" aria-label="ملخص تقدمك">
       ${dl >= 0 ? `<div class="hc-top"><div class="hc-cd" style="--cp:${Math.max(4, Math.min(100, 100 - dl / 30 * 100))}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="tr"/><circle cx="50" cy="50" r="44" class="pg" pathLength="100"/></svg><b>${dl}</b><small>${dl === 1 ? 'يوم' : dl === 2 ? 'يومين' : dl <= 10 ? 'أيام' : 'يوم'}</small></div><div class="hc-tx"><span class="hc-k">${dl ? 'باقي على ' + examName() : examName() + ' النهارده'}</span><b>${esc(wdl)}</b><small>${pct(all.done, Q.length)}% من البنك خلصته · ${all.done} من ${Q.length}</small></div></div>` : ''}
       <div class="hc-subs">${D.subjects.map(x => { const ids = idsOfS(x.id), a = agg(ids), p = pct(a.done, ids.length); return `<a class="hc-s" data-s="${x.id}" href="#/bank/${x.id}">${emb(x.id, 'xs')}<span class="hc-n">${esc(x.name)}</span><span class="hc-b"><i style="width:${Math.max(p, 2)}%"></i></span><b>${p}%</b></a>`; }).join('')}</div>
@@ -2581,7 +2582,7 @@ function vDash() {
 function vMore() {
   const it = (h, i, c, t, s, id = '') => `<a class="card stat mi" href="${h}" style="--t:${TC[c]}"${id ? ` id="${id}"` : ''}>${tile(i, c)}<div style="flex:1;min-width:0"><h3>${t}</h3><p>${s}</p></div><span class="mi-go">${ic('chevL')}</span></a>`;
   view(`<div class="ph"><div><span class="eyebrow">More</span><h1>المزيد</h1></div></div><div class="grid g2">
-    ${it('#/osce', 'exam', 'orange', 'امتحان العملي', 'محطات وShift ونظري')}${it('#/lab', 'eye', 'violet', 'أطباق المايكرو 3D', `${STN.length} طبق`)}${it('#/scope', 'target', 'red', 'المايكروسكوب', 'سلايدات الباثو والبارا')}
+    ${it('#/osce', 'exam', 'orange', 'امتحان العملي', 'محطات وShift ونظري')}${it('#/lab', 'eye', 'violet', 'أطباق المايكرو 3D', `${STN.length} طبق`)}${it('#/scope', 'target', 'red', 'المايكروسكوب', SOON.length ? 'الباثو والبارا، قريباً' : 'سلايدات الباثو والبارا')}
     ${it('#/mistakes', 'mist', 'red', 'غلطاتي', `${nq(mistakes().length)}`)}${it('#/saved', 'bookmark', 'gold', 'المحفوظة', `${Object.keys(S.flag).filter(id => QI[id]).length} محفوظ`)}
     ${it('#/dash', 'dash', 'blue', 'الداشبورد', 'دقتك وأيام مذاكرتك')}${it('#/cards', 'cards', 'violet', 'الكروت', 'راجع بسرعة')}
     ${it('#/duel', 'duel', 'orange', 'تحدّى صاحبك', 'تحلّوا نفس الأسئلة مع بعض')}${it('#/settings', 'gear', 'slate', 'الإعدادات', 'الثيم، اللون، الهدف، ميعاد الامتحان')}
@@ -3558,6 +3559,8 @@ const SCP = {
   para: Object.keys(SC_PARA).filter(k => QI['f2p-pa-' + k]).map(k => { const q = QI['f2p-pa-' + k]; return { id: q.id, g: q.lec, n: q.ma[0].replace('Identify: ', '').replace(/\s*\([^)]*Cards[^)]*\)/, ''), pics: [...SC_PARA[k]].map(i => `img/pa2_${k}_${i}.webp`), facts: q.ma.slice(1) }; }),
 };
 const SCN = { path: 'Pathology', para: 'Parasitology' };
+// which exam subjects are open. Para and Patho wait until the student knows what will come: set to 1 to open them everywhere
+const READY = { micro: 1, para: 0, path: 0 }, SOON = Object.keys(READY).filter(k => !READY[k]);
 let SC = null;
 
 function scStart(s, list) {
@@ -3598,6 +3601,7 @@ const eyeHtml = x => `<div class="card lstage eye"><div class="eye-f" tabindex="
       <div class="eye-t"><label for="e-foc">الفوكس</label><input type="range" class="range" id="e-foc" min="0" max="100" step="0.5"></div>
       <div class="ltools"><button data-z="1" class="on">قوة صغرى</button><button data-z="1.9">قوة كبرى</button>${x.pics.length > 1 ? `<button id="e-pic" style="margin-inline-start:auto">${ic('review')} صورة تانية</button>` : ''}</div></div>`;
 function vScope(r) {
+  if (SOON.includes('para') && SOON.includes('path')) return void view(`<div class="ph"><div><span class="eyebrow">Microscope</span><h1>المايكروسكوب</h1><p>هيتفتح لما نعرف إيه اللي هييجي في البارا والباثو.</p></div></div><div class="grid g2">${['path', 'para'].map(s => `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<h3 style="flex:1">${SCN[s]}</h3><i class="soon">قريباً</i></div></div>`).join('')}</div><a class="btn pri" style="margin-top:16px" href="#/lab">${ic('eye')} أطباق المايكرو 3D</a>`);
   if (r.p[0] === 'run') return SC ? vScRun() : go('#/scope');
   const card = s => { const a = agg(SCP[s].map(x => x.id)), bad = SCP[s].filter(x => ['bad', 'g'].includes(st(x.id))), n = s === 'path' ? new Set(SCP[s].map(x => x.g)).size : SCP[s].length; return `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<div style="flex:1;min-width:0"><h3>${SCN[s]}</h3><p class="li-s">${s === 'path' ? `${SCP[s].length} سلايد · ${n} تشخيص` : `${n} عينة بتيجي تحت المايكروسكوب`}</p></div></div>
     <div class="sc-pics">${shuffle(SCP[s]).slice(0, 3).map(x => `<img src="${x.pics[0]}" alt="" loading="lazy">`).join('')}</div>${stack(a)}<small class="li-s">حليت ${a.done} من ${a.n}</small>
@@ -3725,7 +3729,8 @@ const OT = [ // Pathology
   ['A white-pink cauliflower-like growth with a fibrovascular core covered by benign squamous epithelium is:', 'Squamous cell papilloma', ['Squamous cell carcinoma', 'Adenoma', 'Lipoma']],
 ];
 const OSN = { micro: 'Micro', para: 'Parasitology', path: 'Pathology', phar: 'Pharma' };
-const OC = { n: 15, w: 20, kind: 'mix', s: { micro: 1, para: 1, path: 1 }, phar: 0 };
+const OSA = { micro: 'مايكرو', para: 'بارا', path: 'باثو' };
+const OC = { n: 10, w: 20, kind: 'mix', s: Object.assign({}, READY), phar: 0 };
 let OS = null;
 const mmss = x => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`;
 const osMin = (n, w) => Math.round((n * osT() + w * WR_S) / 60);
@@ -3734,7 +3739,7 @@ const osMin = (n, w) => Math.round((n * osT() + w * WR_S) / 60);
 function osShare(n, keys, cap) { const g = Object.fromEntries(keys.map(k => [k, 0])); for (let left = n, go = true; left && go;) { go = false; for (const k of shuffle(keys)) if (left && g[k] < cap[k]) { g[k]++; left--; go = true; } } return g; }
 function osMix(by) { const out = [], q = Object.values(by).map(l => l.slice()); while (q.some(l => l.length)) { const c = q.filter(l => l.length && (!out.length || out[out.length - 1].s !== l[0].s)), p = (c.length ? c : q.filter(l => l.length)).sort((a, b) => b.length - a.length)[0]; out.push(p.shift()); } return out; }
 function osBuild() {
-  const ks = Object.keys(OC.s).filter(k => OC.s[k]), slides = { para: shuffle(SCP.para), path: [] }, seen = {}; shuffle(SCP.path).forEach(x => { if (!seen[x.g]) { seen[x.g] = 1; slides.path.push(x); } });
+  const ks = Object.keys(OC.s).filter(k => OC.s[k] && READY[k]), slides = { para: shuffle(SCP.para), path: [] }, seen = {}; shuffle(SCP.path).forEach(x => { if (!seen[x.g]) { seen[x.g] = 1; slides.path.push(x); } });
   const cap = { micro: STN.length, para: slides.para.length, path: slides.path.length }, g = osShare(OC.n, ks, cap), by = {}, used = new Set();
   if (g.micro) by.micro = shuffle(STN).slice(0, g.micro).map(p => { const two = [p.qs[0], shuffle(p.qs.slice(1).filter(q => !/stand for/.test(q[0])))[0]]; two.forEach(q => used.add(p.id + q[0])); return { s: 'micro', p, qs: two.map(q => ({ q: q[0], a: q[1] })) }; }); // name it first, then something else about it
   ['para', 'path'].forEach(s => { if (g[s]) by[s] = slides[s].slice(0, g[s]).map(x => ({ s, x, qs: [{ q: s === 'path' ? 'What is the diagnosis?' : 'Identify this specimen.', a: x.n, id: x.id }, ...shuffle(osMore(s === 'path' ? QI['f2p-path-' + SC_PATH[x.g]].ma : QI[x.id].ma)).slice(0, 1)] })); });
@@ -3754,21 +3759,21 @@ function osCall() {
 function vOsce(r) {
   if (r.p[0] === 'run') { if (!OS) return go('#/osce'); return OS.at === 'st' ? vOsSt() : OS.at === 'mid' ? vOsMid() : OS.at === 'wr' ? vOsWr() : vOsEnd(); }
   const seg = (id, list, v) => `<div class="seg" id="${id}">${list.map(([k, t]) => `<button data-v="${k}" class="${String(v) === String(k) ? 'on' : ''}">${t}</button>`).join('')}</div>`, run = OS && OS.at !== 'end', h = (S.osce || []).slice(-5).reverse();
-  const el = view(`<div class="ph"><div><span class="eyebrow">Practical exam</span><h1>امتحان العملي</h1><p>زي اليوم نفسه: محطات فيها أطباق مايكرو ومايكروسكوبات بارا وباثو، في كل محطة سؤالين تكتب إجابتهم، ولما الوقت يخلص Shift!. وبعدين الجزء النظري من الملفات.</p></div></div>
+  const el = view(`<div class="ph"><div><span class="eyebrow">Practical exam</span><h1>امتحان العملي</h1><p>زي اليوم نفسه: ${SOON.length ? 'محطات أطباق مايكرو' : 'محطات فيها أطباق مايكرو ومايكروسكوبات بارا وباثو'}، في كل محطة سؤالين تكتب إجابتهم، ولما الوقت يخلص Shift!. وبعدين الجزء النظري من الملفات.</p></div></div>
   ${run ? `<div class="card lgo"><div class="lgo-t"><h3>عندك امتحان شغال</h3><p class="li-s">${OS.at === 'st' ? `واقف عند محطة ${OS.i + 1}` : 'خلصت المحطات'}</p></div><a class="btn pri" href="#/osce/run">${ic('play')} كمّل</a></div>` : ''}
-  <div class="card osf"><div><b>عدد المحطات</b><small>العدد الحقيقي لسه مش معروف، فاختار اللي يريحك</small>${seg('o-n', [[9, 9], [15, 15], [21, 21], [30, 30], [0, 'من غير']], OC.n)}</div>
+  <div class="card osf"><div><b>عدد المحطات</b><small>العدد الحقيقي لسه مش معروف، فاختار اللي يريحك</small>${seg('o-n', [...(SOON.length ? [5, 10, 16] : [9, 15, 21, 30]).map(n => [n, n]), [0, 'من غير']], OC.n)}</div>
     <div><b>أسئلة النظري</b><small>بعد المحطات على طول</small>${seg('o-w', [[0, 'من غير'], [10, 10], [20, 20], [40, 40]], OC.w)}</div>
     <div><b>نوع النظري</b><small>في الامتحان ممكن ييجي ده أو ده</small>${seg('o-k', [['mix', 'الاتنين'], ['mcq', 'اختيارات'], ['open', 'مقالي']], OC.kind)}</div>
     <div><b>وقت المحطة</b><small>للسؤالين مع بعض، وغيّره زي ما تحب</small><div class="ostep"><button id="o-dn" aria-label="قلل 5 ثواني">−</button><b id="o-t2" role="status">${mmss(osT())}</b><button id="o-up" aria-label="زوّد 5 ثواني">+</button></div></div>
-    <div><b>المواد</b><small>الفارما بتيجي في النظري بس</small><div class="seg multi" id="o-s">${['micro', 'para', 'path', 'phar'].map(k => `<button data-v="${k}" aria-pressed="${!!(k === 'phar' ? OC.phar : OC.s[k])}" class="${(k === 'phar' ? OC.phar : OC.s[k]) ? 'on' : ''}">${{ micro: 'مايكرو', para: 'بارا', path: 'باثو', phar: 'فارما' }[k]}</button>`).join('')}</div></div>
+    <div><b>المواد</b><small>${SOON.length ? 'البارا والباثو هيتفتحوا لما نعرف هييجي إيه' : 'اختار اللي عايزه'}</small><div class="seg multi" id="o-s">${['micro', 'para', 'path'].map(k => READY[k] ? `<button data-v="${k}" aria-pressed="${!!OC.s[k]}" class="${OC.s[k] ? 'on' : ''}">${OSA[k]}</button>` : `<button disabled>${OSA[k]} <i class="soon">قريباً</i></button>`).join('')}</div></div>
     <div><b>صوت الجرس</b><small>جرس وصوت بيقول Shift</small>${seg('o-b', [[1, 'شغال'], [0, 'مقفول']], S.set.bell === 0 ? 0 : 1)}</div>
     <button class="btn pri" id="o-go">${ic('play')} <span></span></button></div>
-  <div class="grid g2" style="margin-top:16px"><a class="card stat" href="#/lab"><div class="bigico" style="background:var(--violet-soft);color:var(--violet)">${ic('eye')}</div><div><h3>أطباق المايكرو 3D</h3><p>اتدرب عليها براحتك من غير وقت</p></div></a><a class="card stat" href="#/scope"><div class="bigico" style="background:var(--guess-soft);color:var(--guess)">${ic('target')}</div><div><h3>المايكروسكوب</h3><p>سلايدات الباثو والبارا من غير وقت</p></div></a></div>
+  <div class="grid g2" style="margin-top:16px"><a class="card stat" href="#/lab"><div class="bigico" style="background:var(--violet-soft);color:var(--violet)">${ic('eye')}</div><div><h3>أطباق المايكرو 3D</h3><p>اتدرب عليها براحتك من غير وقت</p></div></a><a class="card stat" href="#/scope"><div class="bigico" style="background:var(--guess-soft);color:var(--guess)">${ic('target')}</div><div><h3>المايكروسكوب</h3><p>${SOON.length ? 'الباثو والبارا، قريباً' : 'سلايدات الباثو والبارا من غير وقت'}</p></div></a></div>
   ${h.length ? `<div class="card" style="margin-top:16px"><h3 style="font-size:16px;margin-bottom:8px">آخر امتحاناتك</h3>${h.map(x => `<div class="acc-row"><span>${new Date(x.t).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' })}</span><div class="bar"><i style="width:${pct(x.k, x.n)}%;background:var(--crimson)"></i></div><span>${x.k}/${x.n}</span></div>`).join('')}</div>` : ''}`);
   const lab = () => { const any = Object.values(OC.s).some(Boolean) || OC.phar; $('#o-go span').textContent = `ابدأ · ${osMin(OC.n, OC.w)} دقيقة`; $('#o-go').disabled = !(OC.n + OC.w) || !any || (!Object.values(OC.s).some(Boolean) && !OC.w); };
   const on = (id, f) => $$(`#${id} button`, el).forEach(b => b.onclick = () => { f(b.dataset.v); $$(`#${id} button`, el).forEach(x => x.classList.toggle('on', x === b)); lab(); });
   on('o-n', v => OC.n = +v); on('o-w', v => OC.w = +v); on('o-k', v => OC.kind = v); [['#o-dn', -5], ['#o-up', 5]].forEach(([b, d]) => $(b).onclick = () => { S.set.osT = Math.max(30, Math.min(300, osT() + d)); save(); $('#o-t2').textContent = mmss(osT()); lab(); }); on('o-b', v => { S.set.bell = +v; save(); });
-  $$('#o-s button', el).forEach(b => b.onclick = () => { const k = b.dataset.v, v = k === 'phar' ? (OC.phar = OC.phar ? 0 : 1) : (OC.s[k] = OC.s[k] ? 0 : 1); b.classList.toggle('on', !!v); b.setAttribute('aria-pressed', !!v); lab(); });
+  $$('#o-s button', el).forEach(b => b.onclick = () => { const k = b.dataset.v; if (!k) return; if (OC.s[k] && Object.values(OC.s).filter(Boolean).length === 1) return toast('لازم مادة واحدة على الأقل'); const v = OC.s[k] = OC.s[k] ? 0 : 1; b.classList.toggle('on', !!v); b.setAttribute('aria-pressed', !!v); lab(); });
   lab(); $('#o-go').onclick = () => { OS = osBuild(); if (!OS.st.length) OS.at = 'wr'; if (OS.at === 'st' && !OS.wr.length && !OS.st.length) return toast('مفيش أسئلة بالاختيارات دي'); go('#/osce/run'); };
 }
 const osPrep = x => { if (x && x.p && gl3()) paintPlate(x.p.id); }; // the next plate is painted while they answer
