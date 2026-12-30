@@ -32,8 +32,8 @@ function readCode(txt) {
   } catch (e) {}
   return null;
 }
-const inviteMsg = d => `تعالى نتحدّى في Mid-Module Revision 🔥 ${DUEL_N} أسئلة${d.scope ? ` (${d.scope})` : ''}، يلا نحلهم سوا!\nافتح الموقع ← تحدّى صاحبك ← الصق الرسالة دي وابدأ على طول:\n${inviteCode(d)}`;
-const resultMsg = d => `خلّصت التحدي في Mid-Module Revision: جبت ${nOk(d.me.m)}/${d.me.m.length} في ${fmtT(d.me.t)} 🔥\nالصق الرسالة دي في صفحة "تحدّى صاحبك" وشوف مين كسب:\n${resultCode(d)}`;
+const inviteMsg = d => `تعالى نتحدّى في Shift!‎ 🔥 ${DUEL_N} أسئلة${d.scope ? ` (${d.scope})` : ''}، يلا نحلهم سوا!\nافتح الموقع ← تحدّى صاحبك ← الصق الرسالة دي وابدأ على طول:\n${inviteCode(d)}`;
+const resultMsg = d => `خلّصت التحدي في Shift!‎: جبت ${nOk(d.me.m)}/${d.me.m.length} في ${fmtT(d.me.t)} 🔥\nالصق الرسالة دي في صفحة "تحدّى صاحبك" وشوف مين كسب:\n${resultCode(d)}`;
 
 function copyTxt(t) {
   const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); toast(ok ? 'اتنسخت ✓ ابعتها لصاحبك' : 'حدد الكود وانسخه بإيدك'); };

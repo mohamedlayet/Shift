@@ -120,7 +120,7 @@ function vSettings() {
     <div class="set-row"><div style="flex:1"><h4>نسخة احتياطية يدوية</h4><p>انسخ تقدّمك كله كنص واحتفظ بيه عندك.</p></div><button class="btn sm" id="st-exp">${ic('download')} انسخ الكود</button><button class="btn sm" id="st-imp">حط كود</button></div>
     <div class="set-row"><div style="flex:1"><h4 style="color:var(--bad)">امسح كل تقدّمي</h4><p>مفيش رجوع بعدها</p></div><button class="btn sm" id="st-rst" style="color:var(--bad)">${ic('trash')} امسح</button></div>
   </div>
-  <p class="muted" style="margin-top:18px;font-size:13px">Mid-Module Revision · Foundation 2 · Made by Mohamed Ellayet</p>`);
+  <p class="muted" style="margin-top:18px;font-size:13px">Shift!‎ · Foundation 2 · Made by Mohamed Ellayet</p>`);
   $('#st-sy').onclick = syncUI;
   $('#st-th').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.set.theme = b.dataset.v; save(); applyTheme(); render(); };
   $('#st-ac').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.set.accent = b.dataset.v; save(); applyTheme(); render(); };

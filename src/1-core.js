@@ -1,5 +1,5 @@
 'use strict';
-/* Mid-Module Revision · v3 · made by Mohamed Ellayet */
+/* Shift!‎ · v3 · made by Mohamed Ellayet */
 const D = window.MMR;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -103,18 +103,18 @@ const isDark = () => document.documentElement.dataset.theme === 'dark';
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (S.set.theme === 'auto') applyTheme(); });
 
 /* ---------- shell ---------- */
-const LOGO = '<svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><path d="M7.5 26.5h4.2l3.6-13 4.7 12.5 4.7-12.5 3.6 13h4.2"/></svg>';
+const LOGO = '<svg class="lg" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 21.5h5.6l3.2-9 5 15.5 3.1-6.5H33M28.4 16.9 33 21.5l-4.6 4.6"/></svg>';
 const NAV = [['', 'الرئيسية', 'home'], ['sums', 'الملخصات والتأكيدات', 'book'], ['bank', 'بنك الأسئلة', 'qs'], ['review', 'المراجعة', 'review'], ['mistakes', 'غلطاتي', 'mist'], ['dash', 'الداشبورد', 'dash']];
 const TABS = [['', 'الرئيسية', 'home'], ['sums', 'الملخصات', 'book'], ['bank', 'الأسئلة', 'qs'], ['review', 'المراجعة', 'review'], ['more', 'المزيد', 'more']];
 function shell() {
   document.body.insertAdjacentHTML('afterbegin', `
   <header class="top"><div class="top-in">
-    <a class="brand" href="#/" aria-label="Mid-Module Revision"><span class="mark">${LOGO}</span><span><b>Mid-Module Revision</b><small>Foundation 2 · العملي والفاينال</small></span></a>
+    <a class="brand" href="#/" aria-label="Shift!‎"><span class="mark">${LOGO}</span><span><b>Shift!‎</b><small>Foundation 2 · العملي والفاينال</small></span></a>
     <nav class="nav" id="nav"></nav>
     <div class="tools"><button class="tbtn" id="b-sync" aria-label="زامن أجهزتك">${ic('cloud')}</button><button class="tbtn" id="b-brk" title="استراحة استغفار">${ic('leaf')}</button><button class="tbtn" id="b-search" title="بحث (Ctrl K)">${ic('search')}</button><button class="tbtn" id="b-theme" title="الثيم">${ic('moon')}</button></div>
   </div><div class="readbar"><i id="rbar"></i></div></header>
   <main id="app"></main>
-  <footer class="foot"><span class="mark sm">${LOGO}</span><span class="disp">Mid-Module Revision</span><span>Foundation 2 · ${Q.length} سؤال · ${D.sums.length} ملخص</span><span class="by">Made with <i class="hrt">♥</i> by <b>Mohamed Ellayet</b></span></footer>
+  <footer class="foot"><span class="mark sm">${LOGO}</span><span class="disp">Shift!‎</span><span>Foundation 2 · ${Q.length} سؤال · ${D.sums.length} ملخص</span><span class="by">Made with <i class="hrt">♥</i> by <b>Mohamed Ellayet</b></span></footer>
   <nav class="tabbar" id="tabbar"></nav>`);
   $('#b-search').onclick = palette; $('#b-sync').onclick = syncUI; $('#b-brk').onclick = () => go('#/break');
   $('#b-theme').onclick = () => themeFlip(() => { S.set.theme = isDark() ? 'light' : 'dark'; save(); applyTheme(); paintNav(); $('#b-theme').classList.remove('spin'); void $('#b-theme').offsetWidth; $('#b-theme').classList.add('spin'); });
@@ -168,7 +168,7 @@ function vHome() {
   view(`
   <section class="hero h3">
     <div class="row" style="flex-wrap:wrap;gap:10px"><span class="hi">${hi}</span></div>
-    <h1 class="ttl" aria-label="Mid-Module Revision"><span class="t1">Mid-Module</span><span class="t2">Revision<svg class="sw" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C60 5 140 3 296 8" /><path d="M40 16C110 10 190 9 270 12" /></svg></span><span class="t3">Foundation 2 · ${esc(new Date(examDay()).getFullYear())}</span></h1>
+    <h1 class="ttl" aria-label="Shift!‎"><span class="t2">Shift!‎<svg class="sw" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C60 5 140 3 296 8" /><path d="M40 16C110 10 190 9 270 12" /></svg></span><span class="t3">Foundation 2 · ${esc(new Date(examDay()).getFullYear())}</span></h1>
     <p>أسئلة العملي بالصور وأسئلة الفاينال، وملخصات، وسيستم كامل مبني إنه يساعدك تقفل.</p>
     <div class="acts"><a class="btn w" href="#/osce">${ic('play')} امتحان العملي</a><a class="btn t" href="#/bank?g=prac">${ic('qs')} أسئلة العملي</a><a class="btn t" href="#/bank?g=final">${ic('qs')} أسئلة الفاينال</a><a class="btn t" href="#/lab">${ic('eye')} أطباق المايكرو 3D</a><a class="btn t" href="#/scope">${ic('target')} المايكروسكوب${SOON.length ? ' <i class="soon">قريباً</i>' : ''}</a><a class="btn t" href="#/sums">${ic('book')} افتح الملخصات</a>${dn ? `<a class="btn t" href="#/cards?due=1">${ic('review')} راجع ${dn}</a>` : ''}</div>
     <div class="hcard" aria-label="ملخص تقدمك">

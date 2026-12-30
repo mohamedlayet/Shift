@@ -1,8 +1,8 @@
-# Mid-Module Revision
+# Shift!
 
 Foundation 2 study site for the practical and final exams: lecture summaries, a question bank, mock exams, flashcards, spaced review and a challenge-a-friend mode.
 
-Live at https://mohamedlayet.github.io/Mid-Module-Revision/
+Live at https://mohamedlayet.github.io/Shift/
 
 Made by Mohamed Ellayet.
 

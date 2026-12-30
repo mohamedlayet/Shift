@@ -15,7 +15,7 @@ async function lockHash(code) {
 }
 function lockPage() {
   applyTheme();
-  document.body.insertAdjacentHTML('afterbegin', `<main class="lockp"><form class="card"><span class="mark">M</span><h1>Mid-Module Revision</h1><p id="lk-l">الموقع مقفول دلوقتي. اكتب كود الدخول.</p>
+  document.body.insertAdjacentHTML('afterbegin', `<main class="lockp"><form class="card"><span class="mark">S</span><h1 dir="ltr">Shift!</h1><p id="lk-l">الموقع مقفول دلوقتي. اكتب كود الدخول.</p>
     <input id="lk" type="password" autocomplete="current-password" aria-labelledby="lk-l" aria-describedby="lk-e" dir="ltr"><p class="lk-e" id="lk-e" role="alert"></p><button class="btn pri">دخول</button></form></main>`);
   const f = $('.lockp form'), i = $('#lk'), e = $('#lk-e'), b = $('button', f); i.focus();
   f.onsubmit = async ev => {

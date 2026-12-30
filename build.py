@@ -89,15 +89,15 @@ ff = ''.join(f"@font-face{{font-family:'{n}';font-weight:{w};font-style:{st};fon
 css = ff + open(os.path.join(SRC, 'app.css'), encoding='utf-8').read()
 js = '\n'.join(open(f, encoding='utf-8').read() for f in sorted(glob.glob(os.path.join(SRC, '*.js'))))
 data_js = 'window.MMR=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';'
-icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23D8304C'/%3E%3Cstop offset='1' stop-color='%238E1430'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='12' fill='url(%23g)'/%3E%3Cpath d='M7.5 26.5h4.2l3.6-13 4.7 12.5 4.7-12.5 3.6 13h4.2' fill='none' stroke='white' stroke-width='3.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23D8304C'/%3E%3Cstop offset='1' stop-color='%238E1430'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='12' fill='url(%23g)'/%3E%3Cpath d='M7 21.5h5.6l3.2-9 5 15.5 3.1-6.5H33M28.4 16.9 33 21.5l-4.6 4.6' fill='none' stroke='white' stroke-width='3.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
 html = f"""<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mid-Module Revision</title>
+<title>Shift!</title>
 <meta name="claude:search" content="A study app for medical students revising for the practical and final exams in microbiology, parasitology, pathology and pharmacology. Students read lecture summaries, answer a multiple-choice question bank, take timed mock exams, flip flashcards and review their mistakes. Mixed Arabic and English interface with a crimson header, subject emblems and an istighfar break page where a tree grows as you tap. Similar to a question bank or revision app.">
-<meta name="description" content="Mid-Module Revision · Foundation 2: {len(qs)} practical and final exam questions, lecture summaries, mock exams, flashcards and spaced review. Made by Mohamed Ellayet.">
+<meta name="description" content="Shift! · Foundation 2: {len(qs)} practical and final exam questions, lecture summaries, mock exams, flashcards and spaced review. Made by Mohamed Ellayet.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#C41E3A">
 <link rel="icon" href="{icon}">
@@ -107,7 +107,7 @@ html = f"""<!doctype html>
 </style>
 </head>
 <body>
-<noscript>Mid-Module Revision محتاج JavaScript يكون شغال.</noscript>
+<noscript><bdi>Shift!</bdi> محتاج JavaScript يكون شغال.</noscript>
 <script>
 {data_js}
 </script>

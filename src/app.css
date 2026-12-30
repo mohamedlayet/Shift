@@ -1,4 +1,4 @@
-/* Mid-Module Revision · v3 */
+/* Shift! · v3 */
 :root{
   --paper:#F4F1EC; --paper-2:#EAE5DD; --card:#FFFFFF; --card-2:#FBFAF7; --ink:#14110F; --ink-2:#3B3632; --muted:#6F6862; --line:#E4DED5; --line-2:#D3CBBF;
   --crimson:#C41E3A; --crimson-2:#A3172F; --crimson-soft:#FBE7EA; --on-accent:#fff;
@@ -1602,3 +1602,4 @@ a.card{transition:transform .35s var(--out),box-shadow .35s var(--out),border-co
 .osq{display:block;margin-top:14px}.osq .qtext{display:block;margin:0 0 8px;font-size:17px}.osq .wrin{min-height:74px;width:100%}
 .ostep{display:flex;align-items:center;gap:6px;direction:ltr;background:var(--paper-2);border-radius:14px;padding:4px}.ostep button{width:44px;height:40px;border-radius:11px;background:var(--card);font-size:22px;font-weight:700}.ostep b{min-width:74px;text-align:center;font:700 19px var(--f-en);font-variant-numeric:tabular-nums}
 .soon{font-style:normal;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--guess-soft);color:var(--guess);white-space:nowrap}.seg button:disabled{cursor:default;color:var(--muted)}
+@media (min-width:901px){.hero.h3 .acts,.hero.h3>p{margin-inline-end:calc(var(--hcw,380px) + 28px)}}
