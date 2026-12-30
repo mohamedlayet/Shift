@@ -1560,6 +1560,38 @@ a.card{transition:transform .35s var(--out),box-shadow .35s var(--out),border-co
 .matb th,.matb td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 @media (max-width:760px){.matb table{font-size:13px}.matb th,.matb td{padding:7px 8px}.matb th{letter-spacing:0;font-size:11.5px}.selfg{grid-template-columns:repeat(3,minmax(0,1fr))}.selfg .btn{padding-inline:4px;gap:4px;font-size:12.5px}}
 
+/* ---------- micro lab ---------- */
+.lgo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}.lgo-t{flex:1 1 200px}.lgo h3{margin:0;font-size:18px}.lgo p{margin:2px 0 0}
+.lfil{margin-bottom:14px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ltile{padding:0;overflow:hidden;display:block;transition:transform .2s var(--ease),box-shadow .2s}.ltile:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
+.ltile img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--paper-2)}
+.ltile span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 13px}.ltile small{color:var(--muted);font-weight:700}.ltile small.ok{color:var(--ok)}.ltile small.bad{color:var(--bad)}
+.labc{margin-bottom:12px}
+.lab .ses-top{margin-bottom:14px}
+.lwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.lstage{padding:10px;position:sticky;top:84px}
+.lbox{position:relative;aspect-ratio:1/.86;border-radius:14px;overflow:hidden;background:#C3CACF}
+.lbox[hidden],.lphoto[hidden],.ltools[hidden],.ltools [hidden]{display:none}
+.lbox canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}.lbox.grab canvas{cursor:grabbing}
+.lphoto{display:flex;gap:8px;justify-content:center;align-items:center;aspect-ratio:1/.86;border-radius:14px;background:#fff;overflow:hidden;padding:8px}.lphoto img{min-width:0;max-width:100%;max-height:100%;flex:0 1 auto;object-fit:contain;border-radius:8px;cursor:zoom-in}
+.ltools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ltools button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:42px;height:42px;padding:0 12px;border-radius:12px;background:var(--paper-2);font-weight:700;font-size:13.5px}
+.ltools button .ic{width:18px;height:18px}.ltools button b{font-size:20px;line-height:1}
+.ltools button.on{background:var(--crimson);color:var(--on-accent)}#l-ph{margin-inline-start:auto}
+.ltools.ph button:not(#l-ph){display:none}
+.lhint{margin:9px 4px 2px;font-size:12.5px;color:var(--muted)}
+.lq{padding:20px}.lq h3{margin:0 0 4px}.lq h4,.lbad h4{margin:14px 0 8px;font:700 18px var(--f-en)}
+.lacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ldots{display:flex;gap:5px;margin-bottom:14px}.ldots i{flex:1;height:5px;border-radius:9px;background:var(--paper-2)}.ldots .cur{background:var(--ink-2)}.ldots .ok{background:var(--ok)}.ldots .bad{background:var(--bad)}
+.lnext{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
+.lprev{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}.lprev summary{cursor:pointer;font-weight:700;font-size:13.5px;color:var(--muted)}
+.lfacts{margin:10px 0 0;direction:ltr;text-align:left;font-family:var(--f-en)}.lfacts dt{font-size:13px;color:var(--muted)}.lfacts dd{margin:1px 0 11px;font-weight:600;font-size:15.5px}
+.lend{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.lend h2{margin:0}.lend p{margin:2px 0 0}
+.lbad{display:flex;gap:16px;margin-top:12px;align-items:flex-start}.lbad img{width:110px;height:110px;object-fit:cover;border-radius:12px;flex:none}.lbad>div{flex:1;min-width:0}.lbad h4{margin-top:0}
+@media (max-width:820px){.lwrap{grid-template-columns:minmax(0,1fr);gap:12px}.lstage{position:static}.lbox,.lphoto{aspect-ratio:1/.8}.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.lbad{flex-direction:column}}
+@media (max-width:820px){.lbox,.lphoto{aspect-ratio:1/.7}.ltools{flex-wrap:nowrap}.ltools button{height:40px;padding:0 9px;font-size:12.5px;gap:5px;min-width:38px;white-space:nowrap}.ltools button .ic{width:16px;height:16px}#l-in,#l-out{display:none}#lq~*,.lstage:has(~#lq) .lhint{display:none}}
+
 </style>
 </head>
 <body>
@@ -1593,7 +1625,7 @@ const GRP = { final: 'الفاينال', prac: 'العملي' }; // lecture grou
 
 /* ---------- state ---------- */
 const KEY = 'mmr-v3';
-const blank = () => ({ a: {}, srs: {}, flag: {}, note: {}, days: {}, time: {}, read: {}, chk: {}, last: null, lastSum: null, duels: {}, istg: { total: 0, cur: 0, trees: 0, days: {}, phr: 0 },
+const blank = () => ({ a: {}, srs: {}, flag: {}, note: {}, days: {}, time: {}, read: {}, chk: {}, lab: {}, last: null, lastSum: null, duels: {}, istg: { total: 0, cur: 0, trees: 0, days: {}, phr: 0 },
   set: { theme: 'auto', goal: 40, shuffle: true, exam: '', fs: 1, conf: true } });
 let S = blank();
 try { const raw = localStorage.getItem(KEY) || localStorage.getItem('mmr-v1'); if (raw) { const o = JSON.parse(raw); S = Object.assign(blank(), o); S.set = Object.assign(blank().set, o.set || {}); S.istg = Object.assign(blank().istg, o.istg || {}); } } catch (e) {}
@@ -1691,7 +1723,7 @@ function shell() {
 }
 function paintNav() {
   const r = route().v; const dn = due().length, mi = mistakes().length;
-  const on = k => r === k || (k === 'sums' && r === 'sum') || (k === 'bank' && ['bank', 'session', 'results'].includes(r)) || (k === 'review' && r === 'cards') || (k === 'more' && ['more', 'settings', 'saved', 'mistakes', 'dash', 'break'].includes(r));
+  const on = k => r === k || (k === 'sums' && r === 'sum') || (k === 'bank' && ['bank', 'session', 'results', 'lab'].includes(r)) || (k === 'review' && r === 'cards') || (k === 'more' && ['more', 'settings', 'saved', 'mistakes', 'dash', 'break'].includes(r));
   const cnt = k => k === 'review' && dn ? `<span class="cnt">${dn}</span>` : k === 'mistakes' && mi ? `<span class="cnt">${mi}</span>` : '';
   $('#nav').innerHTML = NAV.map(([k, t, i]) => `<a href="#/${k}" class="${(r === k || (k === 'sums' && r === 'sum') || (k === 'bank' && ['session', 'results'].includes(r)) || (k === 'review' && r === 'cards')) ? 'on' : ''}">${ic(i)}<span>${t}</span>${cnt(k)}</a>`).join('');
   $('#tabbar').innerHTML = TABS.map(([k, t, i]) => `<a href="#/${k}" class="${on(k) ? 'on' : ''}">${ic(i)}<span>${t}</span>${cnt(k)}</a>`).join('');
@@ -1705,7 +1737,7 @@ const app = () => $('#app');
 function render() {
   cleanup.forEach(f => f()); cleanup = [];
   const r = route();
-  const V = { '': vHome, sums: vSums, sum: vSum, bank: vBank, session: vSession, results: vResults, review: vReview, cards: vCards, mistakes: vMistakes, saved: vSaved, dash: vDash, settings: vSettings, more: vMore, break: vBreak, duel: vDuel, lobby: vLobby };
+  const V = { '': vHome, sums: vSums, sum: vSum, bank: vBank, session: vSession, results: vResults, review: vReview, cards: vCards, mistakes: vMistakes, saved: vSaved, dash: vDash, settings: vSettings, more: vMore, break: vBreak, duel: vDuel, lobby: vLobby, lab: vLab };
   if (r.v !== 'session' && SES && !SES.finished && SES.mode !== 'exam') SES = SES; // keep practice resumable
   document.body.classList.toggle('in-session', r.v === 'session' || r.v === 'cards');
   $('#rbar').style.width = '0';
@@ -1740,7 +1772,7 @@ function vHome() {
     <div class="row" style="flex-wrap:wrap;gap:10px"><span class="hi">${hi}</span></div>
     <h1 class="ttl" aria-label="Mid-Module Revision"><span class="t1">Mid-Module</span><span class="t2">Revision<svg class="sw" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C60 5 140 3 296 8" /><path d="M40 16C110 10 190 9 270 12" /></svg></span><span class="t3">Foundation 2 · ${esc(new Date(examDay()).getFullYear())}</span></h1>
     <p>أسئلة العملي بالصور وأسئلة الفاينال، وملخصات، وسيستم كامل مبني إنه يساعدك تقفل.</p>
-    <div class="acts"><a class="btn w" href="#/bank?g=prac">${ic('play')} أسئلة العملي</a><a class="btn t" href="#/bank?g=final">${ic('qs')} أسئلة الفاينال</a><a class="btn t" href="#/sums">${ic('book')} افتح الملخصات</a>${dn ? `<a class="btn t" href="#/cards?due=1">${ic('review')} راجع ${dn}</a>` : ''}</div>
+    <div class="acts"><a class="btn w" href="#/bank?g=prac">${ic('play')} أسئلة العملي</a><a class="btn t" href="#/bank?g=final">${ic('qs')} أسئلة الفاينال</a><a class="btn t" href="#/lab">${ic('eye')} معمل المايكرو 3D</a><a class="btn t" href="#/sums">${ic('book')} افتح الملخصات</a>${dn ? `<a class="btn t" href="#/cards?due=1">${ic('review')} راجع ${dn}</a>` : ''}</div>
     <div class="hcard" aria-label="ملخص تقدمك">
       ${dl >= 0 ? `<div class="hc-top"><div class="hc-cd" style="--cp:${Math.max(4, Math.min(100, 100 - dl / 30 * 100))}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="tr"/><circle cx="50" cy="50" r="44" class="pg" pathLength="100"/></svg><b>${dl}</b><small>${dl === 1 ? 'يوم' : dl === 2 ? 'يومين' : dl <= 10 ? 'أيام' : 'يوم'}</small></div><div class="hc-tx"><span class="hc-k">${dl ? 'باقي على ' + examName() : examName() + ' النهارده'}</span><b>${esc(wdl)}</b><small>${pct(all.done, Q.length)}% من البنك خلصته · ${all.done} من ${Q.length}</small></div></div>` : ''}
       <div class="hc-subs">${D.subjects.map(x => { const ids = idsOfS(x.id), a = agg(ids), p = pct(a.done, ids.length); return `<a class="hc-s" data-s="${x.id}" href="#/bank/${x.id}">${emb(x.id, 'xs')}<span class="hc-n">${esc(x.name)}</span><span class="hc-b"><i style="width:${Math.max(p, 2)}%"></i></span><b>${p}%</b></a>`; }).join('')}</div>
@@ -1820,6 +1852,7 @@ function mergeState(base, L, R, wipe, treeN) {
   M.srs = map(b0.srs, L.srs, R.srs, (b, l, r, k) => same(l, b) ? r : same(r, b) ? l : at(L, k) !== at(R, k) ? (at(L, k) > at(R, k) ? l : r) : l.d < r.d ? l : r);
   M.flag = map(b0.flag, L.flag, R.flag, (b, l, r) => l || r, true);
   M.note = map(b0.note, L.note, R.note, (b, l, r) => same(l, b) ? r : same(r, b) ? l : l.includes(r) ? l : r.includes(l) ? r : r + '\n' + l, true);
+  M.lab = map(b0.lab, L.lab, R.lab, (b, l, r) => later(l, r));
   M.days = cmap(b0.days, L.days, R.days); M.time = cmap(b0.time, L.time, R.time);
   M.read = map(b0.read, L.read, R.read, flags); M.chk = map(b0.chk, L.chk, R.chk, flags);
   M.duels = map(b0.duels, L.duels, R.duels, (b, l, r) => { const w = later(l, r, 'at'), x = w === l ? r : l; return Object.assign({}, x, w, { me: w.me && w.me.m ? w.me : x.me && x.me.m ? x.me : w.me || x.me, opp: w.opp || x.opp || null }); });
@@ -2246,7 +2279,7 @@ function vBank(r) {
   <div class="subtabs">${D.subjects.map(x => `<a href="#/bank/${x.id}" data-s="${x.id}" class="${x.id === sid ? 'on' : ''}">${emb(x.id, 'xs')}<span class="disp">${esc(x.code)}</span>${esc(x.name)}<span class="li-s" style="color:inherit;opacity:.75">${idsOfS(x.id).length}</span></a>`).join('')}</div>
   <div class="bq">
     <div><div class="bq-h" data-s="${sid}">${emb(sid)}<div style="flex:1;min-width:0"><h2>${esc(s.name)}</h2><small>${GRP[B.g]} · ${gl.length} ${B.g === 'prac' ? 'أجزاء' : 'محاضرات'} · ${nq(gids.length)}</small></div>${legend()}</div>
-      <div class="gsw">${Object.keys(GRP).map(g => `<button data-g="${g}" class="${B.g === g ? 'on' : ''}">${ic(g === 'prac' ? 'eye' : 'exam')}<span><b>${GRP[g]}</b><small>${nq(lecsOf(sid).filter(l => l.g === g).reduce((n, l) => n + byLec[l.id].length, 0))}</small></span></button>`).join('')}</div><div class="lecs">${rows}</div></div>
+      <div class="gsw">${Object.keys(GRP).map(g => `<button data-g="${g}" class="${B.g === g ? 'on' : ''}">${ic(g === 'prac' ? 'eye' : 'exam')}<span><b>${GRP[g]}</b><small>${nq(lecsOf(sid).filter(l => l.g === g).reduce((n, l) => n + byLec[l.id].length, 0))}</small></span></button>`).join('')}</div>${sid === 'micro' && B.g === 'prac' ? `<a class="card stat labc" href="#/lab"><div class="bigico" style="background:var(--micro-soft);color:var(--micro)">${ic('eye')}</div><div style="flex:1;min-width:0"><h3>معمل المايكرو 3D</h3><p>الأطباق والأنابيب قدامك، لفّها وجاوب عليها</p></div>${ic('chevL')}</a>` : ''}<div class="lecs">${rows}</div></div>
     <aside class="card builder bd2" id="bld">
       <div class="bd-h">${tile('sparkle', 'var(--crimson)')}<div><h3>اعمل جلسة على مزاجك</h3><div class="li-s">اختار المحاضرات والإعدادات وابدأ</div></div></div>
       <div class="field"><div class="row" style="flex-wrap:wrap;gap:6px"><span class="lb bd-l">${ic('book')} المحاضرات</span><span class="sp"></span><button class="btn xs ghost" id="b-all">الكل</button>${Object.keys(GRP).map(g => `<button class="btn xs ghost" data-bg="${g}">${GRP[g]}</button>`).join('')}<button class="btn xs ghost" id="b-none">ولا حاجة</button></div>
@@ -2930,6 +2963,369 @@ function vDuel() {
   };
   $('#d-in').onclick = () => handleCode($('#d-code').value);
   $$('.dp', el).forEach(b => b.onclick = () => duelModal(S.duels[b.dataset.k]));
+}
+
+/* ---------- 3D specimens ----------
+   One small WebGL shader (no library) ray-traces a petri dish, or tubes in a rack.
+   Growth is painted on a canvas from what the college photos show: colour, colonies, hemolysis zones. */
+const rnd3 = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const PLN = 1024;
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+function painter(base, trans, seed) {
+  const mk = () => { const c = document.createElement('canvas'); c.width = c.height = PLN; return c.getContext('2d'); };
+  const C = mk(), H = mk(), R = rnd3(seed);
+  C.fillStyle = rgba(base, 1); C.fillRect(0, 0, PLN, PLN); H.fillStyle = `rgb(0,${trans},0)`; H.fillRect(0, 0, PLN, PLN);
+  const blob = (g, x, y, r, stops) => { const d = g.createRadialGradient(x, y, 0, x, y, r); stops.forEach(([o, c]) => d.addColorStop(o, c)); g.fillStyle = d; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  const P = {
+    C, H, R, blob,
+    zone(x, y, r, col, tr, a = 1) { blob(C, x, y, r, [[0, rgba(col, a)], [.72, rgba(col, a)], [1, rgba(col, 0)]]); blob(H, x, y, r, [[0, `rgba(0,${tr},0,${a})`], [.72, `rgba(0,${tr},0,${a})`], [1, `rgba(0,${tr},0,0)`]]); },
+    col(x, y, r, col, h, tr = 40) {
+      const lo = col.map(v => v * .8 | 0), hi = col.map(v => Math.min(255, v * 1.08 + 8) | 0);
+      blob(C, x, y, r, [[0, rgba(hi, 1)], [.6, rgba(col, 1)], [.88, rgba(lo, 1)], [1, rgba(lo, 0)]]);
+      blob(H, x, y, r, [[0, `rgba(${h},${tr},0,1)`], [.45, `rgba(${h * .9 | 0},${tr},0,1)`], [.8, `rgba(${h * .5 | 0},${tr},0,.95)`], [1, `rgba(0,${tr},0,0)`]]);
+    },
+    // four-quadrant streak: heavy growth first, single colonies at the end
+    streak(size = 1) {
+      const pts = [], rad = PLN * .44, m = PLN / 2;
+      [[9, 7, 9, 0], [6, 13, 8, 1.45], [5, 20, 8, 2.9], [4, 34, 9, 4.3]].forEach(([n, gap, r, rot], k) => {
+        for (let i = 0; i < n; i++) {
+          const off = rad * (.9 - i * (k ? .085 : .062)), half = Math.sqrt(Math.max(0, rad * rad - off * off)) * (k ? .8 : .96);
+          for (let t = -half; t < half; t += gap * (.75 + R() * .5)) {
+            if (k > 1 && R() < .22 * k) continue;
+            const x = off + (R() - .5) * 5, y = t, c = Math.cos(rot), s = Math.sin(rot);
+            pts.push([m + x * c - y * s, m + x * s + y * c, r * size * (.75 + R() * .45)]);
+          }
+        }
+      });
+      for (let i = 0; i < 26; i++) { const a = R() * 6.28, d = Math.sqrt(R()) * PLN * .2; pts.push([m + Math.cos(a) * d - 30, m + Math.sin(a) * d + 30, size * (10 + R() * 5)]); }
+      return pts;
+    },
+    grain(n, a) { for (let i = 0; i < n; i++) { C.fillStyle = R() < .5 ? `rgba(255,255,255,${a})` : `rgba(0,0,0,${a})`; C.fillRect(R() * PLN, R() * PLN, 2 + R() * 3, 2 + R() * 3); } },
+  };
+  return P;
+}
+const RED = [168, 22, 26], AMB = [214, 190, 128];
+const PAINT = {
+  nutrient: () => { const p = painter([206, 186, 132], 225, 1); p.grain(400, .02); return p; },
+  blood: () => { const p = painter(RED, 105, 2); p.grain(900, .025); return p; },
+  choc: () => { const p = painter([84, 40, 27], 40, 3); p.grain(2600, .035); return p; },
+  tcbs: () => { const p = painter([26, 122, 66], 170, 4); return p; },
+  mac: () => { const p = painter([158, 92, 104], 170, 5); return p; },
+  gamma: () => { const p = painter(RED, 105, 6); p.streak(.85).forEach(([x, y, r]) => p.col(x, y, r, [226, 206, 204], 120)); return p; },
+  beta: () => { const p = painter([176, 34, 22], 100, 7), s = p.streak(.9); s.forEach(([x, y, r]) => p.zone(x, y, r * 2.5 + 6, [222, 132, 66], 250, .85)); s.forEach(([x, y, r]) => p.col(x, y, r, [240, 208, 158], 130)); return p; },
+  alpha: () => { const p = painter([162, 30, 22], 100, 8), s = p.streak(.62); s.forEach(([x, y, r]) => p.zone(x, y, r * 3 + 8, [104, 96, 34], 150, .8)); s.forEach(([x, y, r]) => p.col(x, y, r, [150, 146, 84], 85, 90)); return p; },
+  msa: () => { const p = painter([222, 92, 104], 200, 9), s = p.streak(1); s.forEach(([x, y, r]) => p.zone(x, y, r * 7 + 40, [226, 196, 38], 215, .5)); s.forEach(([x, y, r]) => p.col(x, y, r, [240, 218, 84], 130)); return p; },
+  gold: () => { const p = painter([190, 176, 134], 225, 10); p.streak(1.05).forEach(([x, y, r]) => p.col(x, y, r, [232, 178, 58], 145)); return p; },
+  neiss: () => { const p = painter([92, 46, 30], 40, 11); p.streak(.95).forEach(([x, y, r]) => p.col(x, y, r, [204, 186, 156], 95, 70)); return p; },
+  candida: () => { const p = painter([204, 172, 84], 220, 12); p.streak(1.35).forEach(([x, y, r]) => p.col(x, y, r, [250, 240, 208], 190)); return p; },
+  disc: () => { // lawn of growth, antibiotic discs, clear zones where the drug works
+    const p = painter([186, 190, 150], 120, 13), m = PLN / 2; p.grain(5000, .035);
+    const d = [[0, 0, 0]].slice(1); for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283 - 1.57; d.push([m + Math.cos(a) * 320, m + Math.sin(a) * 320, [120, 0, 62, 46, 0, 78, 0][i]]); } d.push([m, m, 54]);
+    d.forEach(([x, y, z]) => z && p.zone(x, y, z, [92, 98, 72], 235));
+    d.forEach(([x, y]) => { p.C.fillStyle = '#F4F2EA'; p.H.fillStyle = 'rgb(150,30,0)'; [p.C, p.H].forEach(g => { g.beginPath(); g.arc(x, y, 27, 0, 7); g.fill(); }); });
+    return p;
+  },
+  etest: () => {
+    const p = painter([214, 176, 160], 110, 14), m = PLN / 2; p.grain(4000, .03);
+    [[-1.57, 1], [.52, .6], [2.62, .78]].forEach(([a, k]) => {
+      [p.C, p.H].forEach((g, i) => { g.save(); g.translate(m, m); g.rotate(a);
+        g.fillStyle = i ? 'rgb(0,120,0)' : '#7E1216'; g.beginPath(); g.moveTo(150, 0); g.quadraticCurveTo(330, -210 * k, 520, -190 * k); g.lineTo(520, 190 * k); g.quadraticCurveTo(330, 210 * k, 150, 0); g.fill();
+        g.fillStyle = i ? 'rgb(110,30,0)' : '#F6F3EC'; g.fillRect(70, -22, 400, 44);
+        if (!i) { g.fillStyle = '#2A2420'; for (let j = 0; j < 24; j++) g.fillRect(92 + j * 15.5, -18, 2.5, j % 4 ? 14 : 24); }
+        g.restore(); });
+    });
+    return p;
+  },
+  cat: () => { // growth with bubbles where the reagent was added
+    const p = painter([104, 122, 108], 190, 15);
+    for (let k = 0; k < 9; k++) for (let x = 190; x < 640; x += 7) p.col(x + p.R() * 4, 300 + k * 46 + Math.sin(x / 40 + k) * 9, 19, [186, 190, 160], 90, 80);
+    p.zone(640, 440, 235, [150, 172, 158], 200, .75);
+    for (let i = 0; i < 300; i++) { const a = p.R() * 6.28, d = Math.sqrt(p.R()) * 205, r = 6 + p.R() * p.R() * 30, x = 640 + Math.cos(a) * d, y = 440 + Math.sin(a) * d;
+      p.blob(p.H, x, y, r, [[0, 'rgba(190,210,0,1)'], [.7, 'rgba(120,210,0,1)'], [1, 'rgba(0,210,0,0)']]);
+      p.C.strokeStyle = 'rgba(238,248,242,.8)'; p.C.lineWidth = 2.4; p.C.fillStyle = 'rgba(120,150,134,.35)'; p.C.beginPath(); p.C.arc(x, y, r * .85, 0, 7); p.C.fill(); p.C.stroke(); }
+    return p;
+  },
+  oxi: () => {
+    const p = painter([188, 184, 192], 215, 16);
+    [p.C, p.H].forEach((g, i) => { g.save(); g.translate(420, 380); g.rotate(.72); g.fillStyle = i ? 'rgb(120,40,0)' : '#FAF9F5'; g.fillRect(-330, -58, 640, 116); g.restore(); });
+    for (let i = 0; i < 60; i++) { const a = p.R() * 6.28, d = Math.sqrt(p.R()) * 40; p.blob(p.C, 590 + Math.cos(a) * d, 530 + Math.sin(a) * d, 10 + p.R() * 14, [[0, 'rgba(74,40,150,.8)'], [1, 'rgba(74,40,150,0)']]); }
+    return p;
+  },
+};
+/* tubes: t 0 liquid · 1 slope · 2 meat + broth · 3 clot · 5 empty jar */
+const TUBES = {
+  peptone: { r: .24, x: .42, a: [0, [236, 238, 230], .12, 1.45], b: [0, [214, 222, 222], 3.2, 1.45], cap: null },
+  broth: { r: .24, x: .42, a: [0, [214, 186, 96], .7, 1.5], b: [0, [198, 164, 74], 1, 1.5], cap: null },
+  loffler: { r: .46, x: 0, n: 1, a: [1, [226, 186, 64], 0, .95], cap: [120, 44, 30], h: 1.5 },
+  lj: { r: .25, x: .42, a: [1, [92, 168, 128], 0, 1.15], b: [1, [92, 168, 128], 1, 1.15], cap: [42, 42, 44] },
+  rcm: { r: .25, x: .42, a: [2, [206, 170, 116], .8, 1.5], b: [2, [206, 170, 116], .8, 1.42], cap: null },
+  coag: { r: .24, x: .42, a: [3, [226, 218, 176], .5, 1.0], b: [0, [206, 190, 112], .5, 1.0], cap: null },
+  jar: { r: .78, x: 0, n: 1, a: [5, [255, 255, 255], 0, 0], cap: [232, 214, 150], h: 1.75 },
+};
+
+const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FS = `precision highp float;
+uniform vec2 uRes;uniform vec3 uCam;uniform float uKind,uLid,uBack,uR,uX,uN,uTop,uHasCap;uniform vec3 uBase,uCap,uCA,uCB;uniform vec4 uTA,uTB;uniform sampler2D uC,uH;
+float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+float bx(vec2 p,vec2 s,float e){vec2 d=abs(p)-s;return smoothstep(e,-e,max(d.x,d.y));}
+vec3 env(vec3 d){
+  vec3 c=mix(vec3(.80,.83,.85),vec3(.93,.95,.97),smoothstep(-.1,.7,d.y));
+  if(d.y>.02){vec2 p=d.xz/d.y;c+=vec3(1.,.98,.94)*(bx(p-vec2(-.2,-.9),vec2(1.1,.16),.05)+.8*bx(p-vec2(-.2,.7),vec2(1.1,.16),.05));}
+  float a=atan(d.x,d.z);float s=smoothstep(.02,.08,d.y)*smoothstep(.42,.34,d.y);
+  c=mix(c,mix(vec3(.55,.63,.70),vec3(.86,.78,.68),ns(vec2(a*7.,d.y*5.))),s*.55);
+  return c;}
+vec3 bench(vec3 p){float l=length(p.xz);
+  vec3 c=vec3(.87,.885,.895)*(.975+.03*ns(p.xz*60.)+.02*ns(p.xz*7.));c*=1.06-.045*l;
+  return c;}
+bool cyl(vec3 ro,vec3 rd,vec2 c,float r,out float a,out float b){vec2 o=ro.xz-c;float A=dot(rd.xz,rd.xz),B=dot(o,rd.xz),C=dot(o,o)-r*r,D=B*B-A*C;if(D<0.||A<1e-6)return false;D=sqrt(D);a=(-B-D)/A;b=(-B+D)/A;return true;}
+void gl1(inout vec3 col,vec3 ro,vec3 rd,vec2 c,float r,float y0,float y1,float t,float tm){if(t<0.||t>tm)return;vec3 p=ro+rd*t;if(p.y<y0||p.y>y1)return;
+  vec3 n=vec3(p.xz-c,0.).xzy/r;float f=.05+.75*pow(1.-abs(dot(rd,n)),3.);vec3 rf=reflect(rd,n);if(dot(n,rd)>0.)rf=reflect(rd,-n);
+  col=mix(col,env(rf),f);col+=.5*pow(max(dot(rf,normalize(vec3(-.4,.7,.6))),0.),60.);}
+void glass(inout vec3 col,vec3 ro,vec3 rd,vec2 c,float r,float y0,float y1,float tm){float a,b;if(!cyl(ro,rd,c,r,a,b))return;gl1(col,ro,rd,c,r,y0,y1,b,tm);gl1(col,ro,rd,c,r,y0,y1,a,tm);}
+void rim(inout vec3 col,vec3 ro,vec3 rd,vec2 c,float r,float y,float w,float tm){float t=(y-ro.y)/rd.y;if(t<0.||t>tm)return;float l=length((ro+rd*t).xz-c);col=mix(col,vec3(.96,.98,1.),.6*smoothstep(r-w-.008,r-w,l)*smoothstep(r+.008,r,l));}
+vec3 agar(vec3 p,vec3 rd){
+  vec2 u=p.xz/.965*.5+.5;vec3 c=texture2D(uC,u).rgb;vec2 h=texture2D(uH,u).rg;float e=2./1024.;
+  float dx=texture2D(uH,u+vec2(e,0.)).r-texture2D(uH,u-vec2(e,0.)).r,dz=texture2D(uH,u+vec2(0.,e)).r-texture2D(uH,u-vec2(0.,e)).r;
+  vec3 n=normalize(vec3(-dx*2.2,1.,-dz*2.2));vec3 L=normalize(vec3(-.45,1.,-.35));
+  float df=.52+.5*max(dot(n,L),0.);vec3 rf=reflect(rd,n);float fr=.03+.5*pow(1.-max(dot(-rd,n),0.),4.);
+  vec3 a=c*c*.25+c*.78;a=a*df+env(rf)*fr;a+=.4*pow(max(dot(rf,L),0.),90.);
+  a*=1.-.25*smoothstep(.86,.965,length(p.xz));
+  vec3 t=pow(c,vec3(.72))*h.g*1.55+.02;return mix(a,t,uBack);}
+vec3 plate(vec3 ro,vec3 rd){
+  vec3 col=env(rd);float tm=1e5;vec2 lc=mix(vec2(0.),vec2(1.35,-1.75),smoothstep(0.,1.,uLid));float ly=sin(3.1416*uLid)*.9-.08*uLid;
+  if(rd.y<0.){float t=-ro.y/rd.y;vec3 p=ro+rd*t;float l=length(p.xz);col=bench(p);
+    col*=1.-.42*smoothstep(1.32,.93,l);col=mix(col,uBase*.9,.22*smoothstep(1.5,.98,l));
+    col*=1.-.22*smoothstep(1.3,.95,length(p.xz-lc))*(1.-smoothstep(0.,.5,ly))*uLid;
+    vec3 w=vec3(1.,.985,.95)*(1.08-.10*l);col=mix(col,w,uBack);
+    col=mix(col,env(vec3(rd.x,.0,rd.z)),smoothstep(5.,13.,length(p.xz))*(1.-uBack));tm=t;}
+  float A=.155,a,b;
+  if(cyl(ro,rd,vec2(0.),.965,a,b)&&a>0.){float y=ro.y+rd.y*a;if(y>.03&&y<A){col=mix(uBase*(.62+.3*(y/A)),uBase*1.15,uBack);tm=a;}}
+  float t=(A-ro.y)/rd.y;if(t>0.&&t<tm+.4){vec3 p=ro+rd*t;float l=length(p.xz);if(l<.966){col=mix(agar(p,rd),col,smoothstep(.958,.966,l));tm=t;}}
+  glass(col,ro,rd,vec2(0.),1.,.0,.3,tm);rim(col,ro,rd,vec2(0.),1.,.3,.03,tm);
+  float y0=.09+ly,y1=.345+ly;
+  glass(col,ro,rd,lc,1.05,y0,y1,tm);
+  t=(y1-ro.y)/rd.y;if(t>0.&&t<tm){vec3 p=ro+rd*t;float l=length(p.xz-lc);if(l<1.05){vec3 rf=reflect(rd,vec3(0.,1.,0.));float f=.05+.6*pow(1.-abs(rd.y),3.);
+    float fog=(.13+.07*ns(p.xz*5.))*(1.-.6*uBack);col=mix(col,vec3(.93,.95,.96),fog);col=mix(col,env(rf),f);}}
+  rim(col,ro,rd,lc,1.05,y1,.035,tm);rim(col,ro,rd,lc,.9,y1,.012,tm);
+  return col;}
+void tube(inout vec3 col,inout float tm,vec3 ro,vec3 rd,float x,vec3 cc,vec4 T,float seed){
+  float a,b,y0=.3;vec2 c=vec2(x,0.);float r=uR;float o,q;if(!cyl(ro,rd,c,r,o,q))return;if(o>tm)return;
+  if(cyl(ro,rd,c,r*.92,a,b)){float top=T.w+y0*0.;
+    // clip to the filled height
+    float yl=T.x==1.?uTop:top;float ta=(y0-ro.y)/rd.y,tb=(yl-ro.y)/rd.y;float n=max(a,min(ta,tb)),f=min(b,max(ta,tb));
+    if(f>n&&n<tm&&T.x<4.5){
+      vec3 p=ro+rd*n;float len=f-n;
+      if(T.x==1.){ // solid slope
+        float st=len/28.;bool hit=false;vec3 s=p;for(int i=0;i<29;i++){s=p+rd*st*float(i);float ed=top-1.1*(s.x-x+.15*(s.z))/r*.42;if(s.y<ed){hit=true;if(i==0)st=0.;break;}}
+        if(hit){vec3 g=cc;float gr=.5*ns(s.xy*vec2(38.,34.)+seed*9.)+.5*ns(s.yx*vec2(74.,80.));bool onS=st>0.;
+          if(T.z>.5&&(onS||s.x>x-r*.3)){g=mix(g,vec3(.86,.74,.48),smoothstep(.36,.54,gr));}
+          g*=onS?1.08:.78+.25*(1.-abs(s.x-x)/r);col=mix(col,g,.93);}
+      }else{
+        float ab=T.z;vec3 tr=exp(-(1.-cc)*len*2.6);col=col*tr;col=mix(cc*(.72+.3*(1.-abs(p.x-x)/r)),col,exp(-ab*len*1.3));
+        if(T.x==2.){float mh=.78+.10*ns(vec2(p.x*9.+seed*7.,3.));if(p.y<mh){float m=ns(p.xy*vec2(17.,19.)+seed*5.),m2=ns(p.xy*vec2(48.,44.));vec3 g=mix(vec3(.27,.13,.08),vec3(.58,.36,.22),m*.8+m2*.25);g*=.55+.6*smoothstep(.25,.5,m);col=g;}}
+        if(T.x==3.&&p.y<.66+.03*ns(p.xx*20.)){float m=ns(p.xy*14.);col=mix(col,vec3(.93,.92,.86)*(.82+.2*m),.88);}
+        float d=abs(p.y-top);col+=.16*smoothstep(.02,.0,d);
+      }}
+  }
+  if(T.x>4.5){ // sachet lying inside the jar
+    float t=(.36-ro.y)/rd.y;vec3 p=ro+rd*t;if(t>0.&&t<tm&&bx(p.xz-c-vec2(.1,.1),vec2(.3,.2),.01)>.5){col=vec3(.94,.93,.89)*(.8+.2*step(.12,abs(p.z-.1)));}}
+  gl1(col,ro,rd,c,r,y0,uTop,q,tm);gl1(col,ro,rd,c,r,y0,uTop,o,tm);
+  if(uHasCap>.5){float k=r*1.1,y1=uTop+.24,u,v;if(cyl(ro,rd,c,k,u,v)&&u>0.&&u<tm){float y=ro.y+rd.y*u;vec3 n=vec3((ro+rd*u).xz-c,0.).xzy/k;if(y>uTop-.06&&y<y1){float g=.9+.1*step(.5,fract(atan(n.x,n.z)*9.));col=uCap*(.5+.6*max(dot(n,normalize(vec3(-.5,.4,.7))),0.))*g+.06;tm=u;return;}
+      float t=(y1-ro.y)/rd.y;vec3 p=ro+rd*t;if(t>0.&&t<tm&&length(p.xz-c)<k){col=uCap*1.02+.05;tm=t;return;}}}
+  else rim(col,ro,rd,c,r,uTop,.03,tm);
+}
+vec3 rack(vec3 ro,vec3 rd){
+  vec3 col=env(rd);float tm=1e5;vec3 S=vec3(uN<1.5?uR+.22:.86,.15,uN<1.5?uR+.22:.42);
+  if(rd.y<0.){float t=-ro.y/rd.y;vec3 p=ro+rd*t;vec2 d=max(abs(p.xz)-S.xz,0.);col=bench(p)*(1.-.4*smoothstep(.5,0.,length(d)));col=mix(col,env(vec3(rd.x,0.,rd.z)),smoothstep(5.,13.,length(p.xz)));tm=t;}
+  col=mix(col,vec3(1.,.985,.95),uBack*.92);
+  vec3 m=1./rd,n=m*(ro-vec3(0.,S.y,0.)),k=abs(m)*S,t1=-n-k,t2=-n+k;float tn=max(max(t1.x,t1.y),t1.z),tf=min(min(t2.x,t2.y),t2.z);
+  if(tn<tf&&tf>0.&&tn<tm){vec3 p=ro+rd*tn;vec3 nn=-sign(rd)*step(t1.yzx,t1.xyz)*step(t1.zxy,t1.xyz);vec3 w=vec3(.90,.91,.92);col=w*(.62+.4*max(dot(nn,normalize(vec3(-.4,.9,.5))),0.));
+    if(nn.y>.5){float d=min(length(p.xz-vec2(uX,0.)),length(p.xz+vec2(uX,0.)));col*=1.-.35*smoothstep(uR+.14,uR,d);}tm=tn;}
+  vec3 f=normalize(vec3(uCam.x,0.,uCam.z));float s=dot(f,vec3(1.,0.,0.));
+  if(uN<1.5){tube(col,tm,ro,rd,0.,uCA,uTA,1.);}
+  else if(s>0.){tube(col,tm,ro,rd,-uX,uCA,uTA,1.);tube(col,tm,ro,rd,uX,uCB,uTB,2.);}
+  else{tube(col,tm,ro,rd,uX,uCB,uTB,2.);tube(col,tm,ro,rd,-uX,uCA,uTA,1.);}
+  return col;}
+void main(){
+  vec2 uv=(gl_FragCoord.xy-.5*uRes)/min(uRes.x,uRes.y);
+  vec3 tg=uKind<.5?vec3(0.,.1,0.):vec3(0.,uTop*.5+.1,0.);vec3 ro=tg+uCam;vec3 f=normalize(-uCam),r=normalize(cross(f,vec3(0.,1.,0.))),u=cross(r,f);
+  vec3 rd=normalize(f+.86*(uv.x*r+uv.y*u));if(abs(rd.y)<1e-4)rd.y=1e-4;
+  vec3 c=uKind<.5?plate(ro,rd):rack(ro,rd);
+  c*=1.-.16*dot(uv,uv)*(1.-uBack);gl_FragColor=vec4(pow(clamp(c,0.,1.),vec3(.96)),1.);}`;
+
+let GL3 = null; // one canvas and one context, moved between stations
+function gl3() {
+  if (GL3) return GL3.bad ? null : GL3;
+  const cv = document.createElement('canvas'), gl = cv.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: false });
+  if (!gl) { GL3 = { bad: 1 }; return null; }
+  const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(x)); return x; };
+  const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { GL3 = { bad: 1 }; return null; }
+  gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  const U = {}; 'uRes uCam uKind uLid uBack uR uX uN uTop uHasCap uBase uCap uCA uCB uTA uTB uC uH'.split(' ').forEach(n => U[n] = gl.getUniformLocation(p, n));
+  const tex = [0, 1].map(i => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); return t; });
+  gl.uniform1i(U.uC, 0); gl.uniform1i(U.uH, 1);
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); GL3 = null; });
+  return GL3 = { cv, gl, U, tex };
+}
+/* mount a specimen in `box`; returns controls, or null when the device has no WebGL */
+function specimen(box, key) {
+  const G = gl3(); if (!G) return null;
+  const { cv, gl, U } = G, tb = TUBES[key], v3 = c => c.map(x => x / 255);
+  if (tb) {
+    const n = tb.n || 2, b = tb.b || tb.a; gl.uniform1f(U.uKind, 1); gl.uniform1f(U.uR, tb.r); gl.uniform1f(U.uX, tb.x); gl.uniform1f(U.uN, n); gl.uniform1f(U.uTop, tb.h || 2);
+    gl.uniform1f(U.uHasCap, tb.cap ? 1 : 0); gl.uniform3fv(U.uCap, v3(tb.cap || [0, 0, 0])); gl.uniform3fv(U.uCA, v3(tb.a[1])); gl.uniform3fv(U.uCB, v3(b[1]));
+    gl.uniform4f(U.uTA, tb.a[0], 0, tb.a[2], tb.a[3]); gl.uniform4f(U.uTB, b[0], 0, b[2], b[3]);
+  } else {
+    const p = PAINT[key](); gl.uniform1f(U.uKind, 0); const d = p.C.getImageData(8, 8, 1, 1).data; gl.uniform3f(U.uBase, d[0] / 255, d[1] / 255, d[2] / 255);
+    [p.C, p.H].forEach((c, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, G.tex[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c.canvas); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); });
+  }
+  const lim = tb ? { p: [.04, 1.1], d: [2.2, 5.6] } : { p: [.16, 1.54], d: [1.35, 4.8] };
+  const home = tb ? { y: .35, p: .24, d: 4.1 } : { y: .5, p: .82, d: 3.35 };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const now3 = Object.assign({ lid: 0, back: 0 }, home, calm ? {} : { y: home.y - 1.1, p: home.p + .3, d: home.d + .9 }), to = Object.assign({ lid: 0, back: 0 }, home);
+  let raf = 0, dead = false;
+  const draw = () => {
+    const w = Math.max(1, Math.round(box.clientWidth * Math.min(2, (devicePixelRatio || 1) * 1.3))), h = Math.max(1, Math.round(w * box.clientHeight / Math.max(1, box.clientWidth)));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h);
+    gl.uniform2f(U.uRes, w, h); gl.uniform3f(U.uCam, now3.d * Math.cos(now3.p) * Math.sin(now3.y), now3.d * Math.sin(now3.p), now3.d * Math.cos(now3.p) * Math.cos(now3.y));
+    gl.uniform1f(U.uLid, now3.lid); gl.uniform1f(U.uBack, now3.back); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const tick = () => { raf = 0; if (dead) return; let mv = 0; for (const k in to) { const e = to[k] - now3[k]; if (Math.abs(e) > .0015) { now3[k] += calm ? e : e * (k === 'lid' ? .085 : .16); mv = 1; } else now3[k] = to[k]; } draw(); if (mv) raf = requestAnimationFrame(tick); };
+  const kick = () => { if (!raf && !dead) raf = requestAnimationFrame(tick); };
+  const cl = (v, [a, b]) => Math.max(a, Math.min(b, v)), move = o => { for (const k in o) to[k] = o[k]; to.p = cl(to.p, lim.p); to.d = cl(to.d, lim.d); kick(); };
+  const pts = new Map(); let gap = 0;
+  const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+  cv.onpointerdown = e => { try { cv.setPointerCapture(e.pointerId); } catch (x) {} pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) gap = dist(); box.classList.add('grab'); };
+  cv.onpointermove = e => { const o = pts.get(e.pointerId); if (!o) return; const dx = e.clientX - o[0], dy = e.clientY - o[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 2) { const g = dist(); if (gap) move({ d: to.d * gap / g }); gap = g; } else if (pts.size === 1) move({ y: to.y - dx * .009, p: to.p + dy * .007 }); };
+  cv.onpointerup = cv.onpointercancel = e => { pts.delete(e.pointerId); gap = 0; if (!pts.size) box.classList.remove('grab'); };
+  cv.onwheel = e => { e.preventDefault(); move({ d: to.d * Math.exp(e.deltaY * .0012) }); };
+  cv.tabIndex = 0; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'عينة 3D، لفّها بالأسهم');
+  cv.onkeydown = e => { const m = { ArrowLeft: { y: to.y + .25 }, ArrowRight: { y: to.y - .25 }, ArrowUp: { p: to.p + .15 }, ArrowDown: { p: to.p - .15 }, '+': { d: to.d * .88 }, '=': { d: to.d * .88 }, '-': { d: to.d * 1.13 } }[e.key]; if (m) { e.preventDefault(); e.stopPropagation(); move(m); } };
+  box.prepend(cv); const ro = new ResizeObserver(kick); ro.observe(box); kick();
+  return { tube: !!tb, move, to, home, zoom: k => move({ d: to.d * k }), lid: on => move({ lid: on ? 1 : 0 }), back: on => move(on ? (tb ? { back: 1 } : { back: 1, p: 1.5, d: 2.7 }) : Object.assign({ back: 0 }, tb ? {} : { p: home.p, d: home.d })), reset: () => move(Object.assign({}, home)), off: () => { dead = true; cancelAnimationFrame(raf); ro.disconnect(); cv.remove(); } };
+}
+
+/* ---------- Micro lab: stations with a specimen and its questions ----------
+   Every question and answer here is from the college Micro practical revision. Nothing else goes in. */
+const MT = ['Simple medium', 'Enriched medium', 'Selective medium', 'Selective & differential medium', 'Anaerobic medium'];
+const tyQ = i => ['What type of medium is it?', MT[i], MT.filter((x, k) => k !== i)];
+const nmQ = (n, ...w) => ['Name this medium.', n, w];
+const AUT = ['How is it sterilized?', 'Autoclaving', ['Flaming', 'Dry heat (hot air oven)', 'Filtration']];
+const LABG = { media: 'الميديا', growth: 'نمو البكتيريا', test: 'الاختبارات' };
+const STN = [
+  ['peptone', 'media', 'Peptone water', ['ml2_1_p15_peptone'], [nmQ('Peptone water', 'Nutrient broth', 'Robertson cooked meat', 'Löffler’s serum'), tyQ(0), ['What is it used for?', 'As a base for other media', ['To show the type of hemolysis', 'Isolation of diphtheria', 'Isolation of Vibrio cholerae']], AUT]],
+  ['broth', 'media', 'Nutrient broth', ['ml2_1_p16_nut_broth'], [nmQ('Nutrient broth', 'Peptone water', 'Robertson cooked meat', 'Löffler’s serum'), tyQ(0), ['What is it used for?', 'Culture of bacteria', ['To show the type of hemolysis', 'Isolation of Vibrio cholerae', 'Isolation of diphtheria']], AUT]],
+  ['nutrient', 'media', 'Nutrient agar', ['ml2_1_p17_nut_agar'], [nmQ('Nutrient agar', 'Blood agar', 'MacConkey’s agar', 'Chocolate agar'), tyQ(0), ['What are its uses?', 'Base for other media, and it can show pigment production', ['Shows the type of hemolysis', 'Isolation of the Enterobacteriaceae family', 'Culture of M. tuberculosis']], AUT]],
+  ['blood', 'media', 'Blood agar', ['ml2_1_p18_blood_agar'], [nmQ('Blood agar', 'Chocolate agar', 'MacConkey’s agar', 'Mannitol salt agar'), tyQ(1), ['What is its composition?', 'Nutrient agar, then add blood', ['Heated blood agar', '3 parts serum + 1 part glucose broth']], ['What is it used for?', 'To show the type of bacterial hemolysis', ['Isolation of Vibrio cholerae', 'Isolation of diphtheria', 'Culture of M. tuberculosis']], ['How is it sterilized?', 'Autoclave the nutrient agar, then add the blood', ['Add the blood, then autoclave everything', 'Flaming', 'Filtration']]]],
+  ['choc', 'media', 'Chocolate agar', ['ml2_1_p20_choc_agar'], [nmQ('Chocolate agar', 'Blood agar', 'Nutrient agar', 'MacConkey’s agar'), tyQ(1), ['What is its composition?', 'Heated blood agar', ['Nutrient agar, then add blood (not heated)', '3 parts serum + 1 part glucose broth']], ['What is it used for?', 'Growth of organisms that need more nutrition', ['Isolation of the Enterobacteriaceae family', 'Isolation of Vibrio cholerae', 'Culture of M. tuberculosis']], AUT]],
+  ['loffler', 'media', 'Löffler’s serum', ['ml2_1_p21_loffler'], [nmQ('Löffler’s serum', 'Lowenstein-Jensen (L-J)', 'Nutrient broth', 'Robertson cooked meat'), tyQ(1), ['Which organism is it used to isolate?', 'Diphtheria', ['Vibrio cholerae', 'M. tuberculosis', 'Enterobacteriaceae family']], ['Why this medium for that organism?', 'It needs serum in the medium', ['It needs an alkaline pH', 'It needs bile salts', 'It needs malachite green']], ['What is its composition?', '3 parts serum + 1 part glucose broth', ['1 part serum + 3 parts glucose broth', 'Heated blood agar', 'Nutrient agar, then add blood']]]],
+  ['lj', 'media', 'Lowenstein-Jensen (L-J)', ['ml2_1_p22_lj1', 'ml2_1_p22_lj2'], [nmQ('Lowenstein-Jensen (L-J)', 'TCBS', 'Löffler’s serum', 'Robertson cooked meat'), tyQ(2), ['Which organism is cultured on it?', 'M. tuberculosis', ['Vibrio cholerae', 'Diphtheria', 'Neisseria']], ['Why is it selective?', 'Malachite green', ['Bile salts', 'Alkaline pH', 'Neutral red']], ['What does that substance do?', 'Inhibits all bacteria except M. tuberculosis', ['Shows sugar fermentation', 'Shows the type of hemolysis', 'Inhibits M. tuberculosis only']]]],
+  ['tcbs', 'media', 'TCBS', ['ml2_1_p23_tcbs'], [nmQ('TCBS', 'MacConkey’s agar', 'Lowenstein-Jensen (L-J)', 'Mannitol salt agar'), ['What does TCBS stand for?', 'Thiosulfate Citrate Bile Salt', ['Tetanus Culture Blood Serum', 'Thiosulfate Catalase Blood Sucrose']], tyQ(3), ['Which organism is it used to isolate?', 'Vibrio cholerae', ['Diphtheria', 'M. tuberculosis', 'Neisseria']], ['According to the file, why is it selective?', 'Alkaline pH', ['Malachite green', 'Mannitol', 'Neutral red']], ['What is the test sugar?', 'Sucrose', ['Lactose', 'Mannitol', 'Glucose']], ['What is the indicator?', 'Bromothymol', ['Neutral red', 'Crystal violet', 'Malachite green']], AUT]],
+  ['mac', 'media', 'MacConkey’s agar', ['ml2_1_p24_macconkey'], [nmQ('MacConkey’s agar', 'Blood agar', 'TCBS', 'Chocolate agar'), tyQ(3), ['What is it used to isolate?', 'Enterobacteriaceae family', ['Vibrio cholerae', 'Diphtheria', 'M. tuberculosis']], ['Why is it selective?', 'Bile salts', ['Alkaline pH', 'Malachite green', 'Blood']], ['What is the test sugar?', 'Lactose', ['Sucrose', 'Mannitol', 'Glucose']], ['What is the indicator?', 'Neutral red', ['Bromothymol', 'Malachite green', 'Crystal violet']], AUT]],
+  ['rcm', 'media', 'Robertson cooked meat', ['ml2_1_p26_rcm'], [nmQ('Robertson cooked meat', 'Nutrient broth', 'Peptone water', 'Löffler’s serum'), tyQ(4), ['Which organism from your file is cultured on it?', 'Cl. tetani', ['Neisseria', 'Candida albicans', 'M. tuberculosis']], AUT]],
+  ['jar', 'media', 'Anaerobic gas pak jar', ['ml2_1_p27_gasjar'], [['Name this apparatus.', 'Anaerobic gas pak jar', ['Autoclave', 'Hot air oven', 'Plasma sterilizer']], ['What is it used for?', 'Anaerobic culture and microaerophilic bacteria', ['Sterilization by dry heat', 'Sterilization by steam above 100', 'Culture of obligate aerobes']]]],
+  ['gamma', 'growth', 'Blood agar · γ-hemolysis', ['ml2_1_p32_gamma1', 'ml2_1_p32_gamma2'], [nmQ('Blood agar', 'Chocolate agar', 'MacConkey’s agar', 'Mannitol salt agar'), ['Which type of hemolysis is this?', 'Gamma (γ)', ['Alpha (α)', 'Beta (β)']], ['What does this reaction mean?', 'No hemolysis', ['Complete hemolysis', 'Incomplete (green) hemolysis']], ['Which organisms give this reaction?', 'Staph. epidermidis and S. saprophyticus', ['Staph. aureus and Str. pyogenes', 'Pneumococci and Strept. viridans']]]],
+  ['beta', 'growth', 'Blood agar · β-hemolysis', ['ml2_1_p33_beta1', 'ml2_1_p33_beta2'], [nmQ('Blood agar', 'Chocolate agar', 'MacConkey’s agar', 'Nutrient agar'), ['Which type of hemolysis is this?', 'Beta (β)', ['Alpha (α)', 'Gamma (γ)']], ['What does this reaction mean?', 'Complete hemolysis', ['No hemolysis', 'Incomplete (green) hemolysis']], ['Which organisms give this reaction?', 'Staph. aureus, Str. pyogenes and Str. agalactiae', ['Staph. epidermidis and S. saprophyticus', 'Pneumococci and Strept. viridans']]]],
+  ['alpha', 'growth', 'Blood agar · α-hemolysis', ['ml2_2_p04_alpha_hem'], [nmQ('Blood agar', 'Chocolate agar', 'MacConkey’s agar', 'TCBS'), ['Which type of hemolysis is this?', 'Alpha (α)', ['Beta (β)', 'Gamma (γ)']], ['What does this reaction mean?', 'Incomplete (green) hemolysis around the colonies', ['Complete hemolysis', 'No hemolysis']], ['Which organisms give this reaction?', 'Pneumococci and Strept. viridans', ['Staph. epidermidis and S. saprophyticus', 'Staph. aureus and Str. pyogenes']]]],
+  ['msa', 'growth', 'Mannitol salt agar · Staph. aureus', ['ml2_1_p34_msa_pos1', 'ml2_1_p34_msa_pos2'], [nmQ('Mannitol salt agar', 'MacConkey’s agar', 'Nutrient agar', 'TCBS'), tyQ(3), ['Which organism is this?', 'Staph. aureus', ['Neisseria', 'Candida albicans', 'Str. pyogenes']], ['Describe the reaction and its cause.', 'Yellow colonies due to mannitol fermentation', ['Golden yellow colonies due to endopigment', 'Yellow colonies due to sucrose fermentation', 'Green zones due to incomplete hemolysis']]]],
+  ['gold', 'growth', 'Nutrient agar · endopigment', ['ml2_1_p35_endopigment'], [nmQ('Nutrient agar', 'Mannitol salt agar', 'Blood agar', 'Chocolate agar'), ['Which organism is this?', 'Staph. aureus', ['Staph. epidermidis', 'Neisseria', 'Str. pyogenes']], ['Describe the reaction.', 'Golden yellow colonies (endopigment)', ['Yellow colonies due to mannitol fermentation', 'Complete hemolysis', 'Large soft cream-colored colonies']], tyQ(0)]],
+  ['neiss', 'growth', 'Chocolate agar · Neisseria', ['ml2_2_p06_neisseria_choc'], [nmQ('Chocolate agar', 'Blood agar', 'Nutrient agar', 'MacConkey’s agar'), ['Which organism from your file is cultured on it?', 'Neisseria', ['Vibrio cholerae', 'M. tuberculosis', 'Cl. tetani']], ['Why this medium for that organism?', 'It is fastidious and needs nutrition', ['It needs an alkaline pH', 'It ferments lactose', 'It is an obligate anaerobe']], ['Which test is the key for detecting this organism?', 'Oxidase test (positive)', ['Coagulase test (positive)', 'Catalase test (negative)', 'Disc diffusion test']]]],
+  ['candida', 'growth', 'Sabouraud dextrose agar · Candida', ['ml2_2_p19_candida_sda'], [nmQ('Sabouraud dextrose agar (SDA)', 'Nutrient agar', 'Mannitol salt agar', 'TCBS'), ['Which organism is this?', 'Candida albicans', ['Staph. aureus', 'Neisseria', 'Cl. tetani']], ['Describe the colonies.', 'Large, soft, cream-colored with a yeasty odor', ['Golden yellow (endopigment)', 'Yellow due to mannitol fermentation', 'Green zones around the colonies']], ['Is this organism bacteria or fungi?', 'Fungi', ['Bacteria']], ['Which type of cell is it?', 'Eukaryotes', ['Prokaryotes']]]],
+  ['cat', 'test', 'Catalase test', ['ml2_1_p36_cat2', 'ml2_1_p36_cat1'], [['Name this test.', 'Catalase test', ['Coagulase test', 'Oxidase test', 'E test']], ['Which organism is positive?', 'Staphylococci', ['Streptococci']], ['Which organism is negative?', 'Streptococci', ['Staphylococci']]]],
+  ['coag', 'test', 'Coagulase test', ['ml2_1_p37_coagulase'], [['Name this test.', 'Coagulase test', ['Catalase test', 'Oxidase test', 'Disc diffusion test']], ['Which organism is positive?', 'S. aureus', ['S. epidermidis']], ['Which organism is negative?', 'S. epidermidis', ['S. aureus']]]],
+  ['oxi', 'test', 'Oxidase test', ['ml2_2_p07_oxidase'], [['Name this test.', 'Oxidase test', ['Catalase test', 'Coagulase test', 'E test']], ['What does it detect?', 'Oxidase enzyme', ['Catalase enzyme', 'Coagulase enzyme', 'Superoxide dismutase']], ['What is the result shown?', 'Positive', ['Negative']], ['It is the key test for detecting which organism?', 'Neisseria', ['Staphylococci', 'Streptococci', 'Candida']]]],
+  ['disc', 'test', 'Disc diffusion test', ['ml2_1_p38_disc_diff'], [['Name this test.', 'Disc diffusion test', ['E test', 'Oxidase test', 'Catalase test']], ['What is it used for?', 'Measuring antibiotic sensitivity', ['Detecting the oxidase enzyme', 'Showing the type of hemolysis', 'Showing pigment production']]]],
+  ['etest', 'test', 'E test', ['ml2_1_p39_etest'], [['Name this test.', 'E test', ['Disc diffusion test', 'Oxidase test', 'Catalase test']], ['What is it used for?', 'Measuring antibiotic sensitivity', ['Detecting the coagulase enzyme', 'Showing the type of hemolysis', 'Showing pigment production']]]],
+].map(([id, g, n, pics, qs]) => ({ id, g, n, pics: pics.map(p => `img/${p}.webp`), qs }));
+const STI = Object.fromEntries(STN.map(s => [s.id, s]));
+let LAB = null, LABF = 'all';
+const labSet = () => S.set.labm || 'pick'; // pick = choices · say = answer aloud like the real lab
+const nst = n => n === 1 ? 'محطة واحدة' : n === 2 ? 'محطتين' : n <= 10 ? `${n} محطات` : `${n} محطة`;
+
+/* the specimen with its tools, shared by the tour and the open view */
+function stageHtml(s) {
+  return `<div class="card lstage"><div class="lbox" id="l3"></div><div class="lphoto" id="lph" hidden>${s.pics.map(p => `<img src="${p}" alt="صورة العينة من الملف">`).join('')}</div>
+    <div class="ltools"><button id="l-lid">${ic('eye')}<span>افتح الغطا</span></button><button id="l-back">${ic('sun')}<span>على النور</span></button><button id="l-in" aria-label="قرّب"><b>+</b></button><button id="l-out" aria-label="بعّد"><b>−</b></button><button id="l-re" aria-label="رجّعها زي الأول">${ic('review')}</button><button id="l-ph">${ic('cards')}<span>الصورة الحقيقية</span></button></div>
+    <p class="lhint">لفّها بإيدك وقرّب عشان تشوف التفاصيل. الـ3D رسم للتعوّد، والصورة الحقيقية هي المرجع.</p></div>`;
+}
+function stageOn(el, s) {
+  const box = $('#l3', el), ph = $('#lph', el), V = specimen(box, s.id), tg = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); };
+  const lid = $('#l-lid', el), bk = $('#l-back', el), pb = $('#l-ph', el), im = $$('img', ph);
+  im.forEach(i => i.onclick = () => lightbox(i.src));
+  const photo = on => { ph.hidden = !on; box.hidden = on; $('.ltools', el).classList.toggle('ph', on); $('span', pb).textContent = on ? 'ارجع للـ3D' : 'الصورة الحقيقية'; tg(pb, on); };
+  if (!V) { photo(true); $('.ltools', el).hidden = true; $('.lhint', el).textContent = 'جهازك مش بيدعم الـ3D، فدي الصورة الحقيقية.'; return; }
+  if (V.tube) lid.hidden = true;
+  lid.onclick = () => { const on = !lid.classList.contains('on'); tg(lid, on); $('span', lid).textContent = on ? 'اقفل الغطا' : 'افتح الغطا'; V.lid(on); };
+  bk.onclick = () => { const on = !bk.classList.contains('on'); tg(bk, on); if (on && !V.tube && !lid.classList.contains('on')) lid.onclick(); V.back(on); };
+  $('#l-in', el).onclick = () => V.zoom(.8); $('#l-out', el).onclick = () => V.zoom(1.25); $('#l-re', el).onclick = () => V.reset();
+  pb.onclick = () => photo(!pb.classList.contains('on'));
+  cleanup.push(() => V.off());
+}
+const labStart = (ids, q) => { LAB = { ids: q === false ? ids : shuffle(ids), i: 0, step: 0, ans: {}, ord: {} }; go('#/lab/tour'); };
+
+function vLab(r) {
+  if (r.p[0] === 'tour') return LAB ? vTour() : go('#/lab');
+  if (r.p[0] === 'see' && STI[r.p[1]]) return vSee(STI[r.p[1]]);
+  const list = STN.filter(s => LABF === 'all' || s.g === LABF), L = S.lab || {}, done = STN.filter(s => L[s.id]).length;
+  const weak = STN.filter(s => L[s.id] && L[s.id].k < L[s.id].n), m = labSet();
+  const el = view(`<div class="ph"><div><span class="eyebrow">Micro lab · ${STN.length} stations</span><h1>معمل المايكرو</h1><p>كل طبق وأنبوبة في ملف العملي قدامك 3D. لفّها، افتح الغطا، شوفها على النور، وجاوب زي ما هتتسأل في المعمل. الأسئلة كلها من الملف بس.</p></div></div>
+  <div class="card lgo" data-s="micro"><div class="lgo-t"><h3>ابدأ جولة في المعمل</h3><p class="li-s">${done ? `عدّيت على ${done} من ${STN.length}` : 'المحطات بترتيب عشوائي كل مرة'}</p></div>
+    <div class="seg" id="lm"><button data-m="pick" class="${m === 'pick' ? 'on' : ''}">اختيارات</button><button data-m="say" class="${m === 'say' ? 'on' : ''}">من دماغي</button></div>
+    <button class="btn pri" id="l-go">${ic('play')} ابدأ · ${nst(list.length)}</button>${weak.length ? `<button class="btn" id="l-weak">${ic('mist')} اللي غلطت فيها (${weak.length})</button>` : ''}</div>
+  <div class="seg lfil" id="lf">${[['all', 'الكل'], ...Object.entries(LABG)].map(([k, t]) => `<button data-f="${k}" class="${LABF === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+  <div class="lgrid">${list.map(s => { const a = L[s.id]; return `<a class="card ltile" href="#/lab/see/${s.id}"><img src="${s.pics[0]}" alt="محطة ${STN.indexOf(s) + 1}" loading="lazy"><span><b>محطة ${STN.indexOf(s) + 1}</b><small class="${a ? a.k === a.n ? 'ok' : 'bad' : ''}">${a ? `${a.k} من ${a.n}` : 'لسه'}</small></span></a>`; }).join('')}</div>`);
+  $$('#lm button', el).forEach(b => b.onclick = () => { S.set.labm = b.dataset.m; save(); $$('#lm button', el).forEach(x => x.classList.toggle('on', x === b)); });
+  $$('#lf button', el).forEach(b => b.onclick = () => { LABF = b.dataset.f; const y = scrollY; render(); scrollTo(0, y); });
+  $('#l-go').onclick = () => labStart(list.map(s => s.id)); if (weak.length) $('#l-weak').onclick = () => labStart(weak.map(s => s.id));
+}
+function vSee(s) { // free look: guess first, then open the answers
+  const el = view(`<div class="lab" data-s="micro"><div class="ses-top"><a class="btn sm ghost" href="#/lab">${ic('chevR')} المعمل</a><span class="sp"></span><span class="n">محطة ${STN.indexOf(s) + 1}</span></div>
+    <div class="lwrap">${stageHtml(s)}<div class="card lq"><h3>عرفتها؟</h3><p class="li-s">بص عليها كويس وقول اسمها وكل اللي تعرفه عنها، وبعدين افتح الإجابات أو خلّي المعمل يسألك.</p>
+      <div class="lacts"><button class="btn pri" id="l-ask">${ic('play')} اسألني فيها</button><button class="btn" id="l-show">${ic('eye')} وريني كل حاجة عنها</button></div><div id="l-all"></div></div></div></div>`);
+  stageOn(el, s); $('#l-ask').onclick = () => labStart([s.id]);
+  $('#l-show').onclick = e => { e.currentTarget.remove(); $('#l-all').innerHTML = `<h4 class="ltr">${esc(s.n)}</h4><dl class="lfacts">${s.qs.map(q => `<dt>${esc(q[0])}</dt><dd>${esc(q[1])}</dd>`).join('')}</dl>`; };
+}
+function vTour() {
+  const T = LAB;
+  if (T.i >= T.ids.length) return vLabEnd();
+  const s = STI[T.ids[T.i]], mode = labSet();
+  const el = view(`<div class="lab" data-s="micro"><div class="ses-top"><button class="btn sm ghost" id="l-quit">${ic('x')} خروج</button><div class="pr"><i style="width:${pct(T.i, T.ids.length)}%"></i></div><span class="n">${T.i + 1} / ${T.ids.length}</span></div><div class="lwrap">${stageHtml(s)}<div class="card lq" id="lq"></div></div></div>`);
+  stageOn(el, s); $('#l-quit').onclick = () => go('#/lab');
+  const A = T.ans[s.id] = T.ans[s.id] || [], box = $('#lq');
+  const mark = (ok, pick) => {
+    A[T.step] = { ok, pick }; const d = today(); S.days[d] = (S.days[d] || 0) + 1;
+    if (A.filter(Boolean).length === s.qs.length) { S.lab = S.lab || {}; S.lab[s.id] = { k: A.filter(a => a.ok).length, n: s.qs.length, t: now() }; }
+    save(); paint();
+  };
+  const next = () => { if (T.step < s.qs.length - 1) { T.step++; paint(); } else { T.i++; T.step = 0; render(); } };
+  const paint = () => {
+    const q = s.qs[T.step], a = A[T.step], k = s.id + T.step, last = T.step === s.qs.length - 1, o = T.ord[k] = T.ord[k] || shuffle([q[1], ...shuffle(q[2]).slice(0, 3)]);
+    box.innerHTML = `<div class="ldots" aria-label="سؤال ${T.step + 1} من ${s.qs.length}">${s.qs.map((x, i) => `<i class="${A[i] ? A[i].ok ? 'ok' : 'bad' : i === T.step ? 'cur' : ''}"></i>`).join('')}</div>
+      <p class="qtext">${esc(q[0])}</p>
+      ${mode === 'pick' ? `<div class="opts">${o.map((t, i) => `<button class="opt ${a ? t === q[1] ? 'ok' : t === a.pick ? 'bad' : 'dim' : ''}" data-i="${i}" ${a ? 'disabled' : ''}><span class="L">${'ABCD'[i]}</span><span class="tx">${esc(t)}</span></button>`).join('')}</div>`
+        : a || T.show === k ? `<div class="model">${esc(q[1])}</div>${a ? '' : `<div class="lacts"><button class="btn" id="l-y" style="color:var(--ok)">${ic('check')} عرفتها</button><button class="btn" id="l-n" style="color:var(--bad)">${ic('x')} معرفتهاش</button></div>`}`
+        : `<p class="li-s">قول الإجابة بصوتك كأن الدكتور واقف قدامك.</p><button class="btn pri" id="l-rev">${ic('eye')} شوف الإجابة</button>`}
+      ${a ? `<div class="lnext"><b style="color:var(--${a.ok ? 'ok' : 'bad'})">${a.ok ? 'صح!' : 'مش دي، بص على الإجابة'}</b><button class="btn pri" id="l-nx">${last ? T.i === T.ids.length - 1 ? 'خلصت' : 'المحطة الجاية' : 'السؤال اللي بعده'} ${ic('chevL')}</button></div>` : ''}
+      ${T.step ? `<details class="lprev"><summary>إجابات المحطة دي لحد دلوقتي</summary><dl class="lfacts">${s.qs.slice(0, T.step).map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl></details>` : ''}`;
+    $$('.opt', box).forEach(b => b.onclick = () => mark(o[b.dataset.i] === q[1], o[b.dataset.i]));
+    const on = (id, f) => { const b = $(id, box); if (b) b.onclick = f; };
+    on('#l-rev', () => { T.show = k; paint(); }); on('#l-y', () => mark(true)); on('#l-n', () => mark(false)); on('#l-nx', next);
+  };
+  const key = e => { if (e.ctrlKey || e.metaKey || e.altKey || $('.ov')) return; const b = /^[1-4]$/.test(e.key) ? $$('.opt', box)[e.key - 1] : e.key === 'Enter' && !/BUTTON|A|SUMMARY/.test(document.activeElement.tagName) ? $('#l-nx', box) || $('#l-rev', box) : null; if (b) { e.preventDefault(); b.click(); } };
+  addEventListener('keydown', key); cleanup.push(() => removeEventListener('keydown', key));
+  paint();
+}
+function vLabEnd() {
+  const T = LAB, rows = T.ids.map(id => ({ s: STI[id], a: T.ans[id] || [] })), k = rows.reduce((n, x) => n + x.a.filter(a => a.ok).length, 0), n = rows.reduce((t, x) => t + x.s.qs.length, 0), bad = rows.filter(x => x.a.some(a => !a.ok));
+  view(`<div class="lab" data-s="micro"><div class="card lend">${ring(pct(k, n), 'var(--crimson)')}<div><h2>${bad.length ? 'خلصت الجولة' : 'قفلت المعمل! 🎉'}</h2><p class="li-s">جاوبت ${k} من ${n} صح في ${nst(rows.length)}</p></div><span class="sp"></span>${bad.length ? `<button class="btn pri" id="l-ag">${ic('review')} عيد اللي غلطت فيها (${bad.length})</button>` : ''}<a class="btn" href="#/lab">المعمل</a></div>
+    ${bad.map(({ s, a }) => `<div class="card lbad"><img src="${s.pics[0]}" alt=""><div><h4 class="ltr">${esc(s.n)}</h4><dl class="lfacts">${s.qs.map((q, i) => a[i] && !a[i].ok ? `<dt>${esc(q[0])}</dt><dd>${esc(q[1])}</dd>` : '').join('')}</dl></div></div>`).join('')}</div>`);
+  if (bad.length) $('#l-ag').onclick = () => { const ids = bad.map(x => x.s.id); LAB = null; LAB = { ids: shuffle(ids), i: 0, step: 0, ans: {}, ord: {} }; render(); }; else if (n > 8) confetti(60);
 }
 
 /* ---------- microbiology diagrams (replace the guide's ASCII drawings) ---------- */

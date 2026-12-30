@@ -35,6 +35,7 @@ function mergeState(base, L, R, wipe, treeN) {
   M.srs = map(b0.srs, L.srs, R.srs, (b, l, r, k) => same(l, b) ? r : same(r, b) ? l : at(L, k) !== at(R, k) ? (at(L, k) > at(R, k) ? l : r) : l.d < r.d ? l : r);
   M.flag = map(b0.flag, L.flag, R.flag, (b, l, r) => l || r, true);
   M.note = map(b0.note, L.note, R.note, (b, l, r) => same(l, b) ? r : same(r, b) ? l : l.includes(r) ? l : r.includes(l) ? r : r + '\n' + l, true);
+  M.lab = map(b0.lab, L.lab, R.lab, (b, l, r) => later(l, r));
   M.days = cmap(b0.days, L.days, R.days); M.time = cmap(b0.time, L.time, R.time);
   M.read = map(b0.read, L.read, R.read, flags); M.chk = map(b0.chk, L.chk, R.chk, flags);
   M.duels = map(b0.duels, L.duels, R.duels, (b, l, r) => { const w = later(l, r, 'at'), x = w === l ? r : l; return Object.assign({}, x, w, { me: w.me && w.me.m ? w.me : x.me && x.me.m ? x.me : w.me || x.me, opp: w.opp || x.opp || null }); });

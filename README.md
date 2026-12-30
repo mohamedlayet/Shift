@@ -19,3 +19,6 @@ python build.py
 - `tools/`: the scripts that originally turned the PDF study guides and quiz into the JSON in `data/`. They are kept for reference and point at the original PDFs, so they won't run as-is.
 
 Progress is saved in the browser's localStorage (`mmr-v3`), so it stays on each device.
+
+## Micro lab
+`src/6b-plates.js` draws the 3D plates and tubes (WebGL, no library). `src/6c-lab.js` holds the 23 stations and their questions, all from the college Micro practical revision.
