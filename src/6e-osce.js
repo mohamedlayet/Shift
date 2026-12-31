@@ -144,7 +144,6 @@ const osKeys = () => Object.keys(OC.s).filter(k => OC.s[k]), osN = () => { const
 /* mix the subjects so the same bench never comes twice in a row where possible */
 function osMix(by) { const out = [], q = Object.values(by).map(l => l.slice()); while (q.some(l => l.length)) { const c = q.filter(l => l.length && (!out.length || out[out.length - 1].s !== l[0].s)), p = (c.length ? c : q.filter(l => l.length)).sort((a, b) => b.length - a.length)[0]; out.push(p.shift()); } return out; }
 function osBuild() {
-  SCP.path.forEach(x => { new Image().src = x.pics[0]; }); // so no station waits for its photo
   const ks = osKeys(), lab = OC.part === 'el' ? [] : ks.filter(osLab), el = OC.part === 'lab' ? [] : ks, by = {}, used = new Set(), slide = new Set(), per = ([n, m]) => m / n;
   if (lab.includes('micro')) by.micro = shuffle(STN).slice(0, FMT.micro.lab[0]).map(p => { const two = [p.qs[0], shuffle(p.qs.slice(1).filter(q => !/stand for/.test(q[0])))[0]]; two.forEach(q => used.add(p.id + q[0])); return { s: 'micro', p, qs: two.map(q => ({ q: q[0], a: q[1], mk: per(FMT.micro.lab) / 2 })) }; }); // name it first, then something else about it
   ['path', 'para'].forEach(s => { if (lab.includes(s)) by[s] = shuffle(SCP[s]).slice(0, FMT[s].lab[0]).map(y => Object.assign({}, y, { pics: y.pics.slice(0, 1) })).map(x => { slide.add(x.n.split(',')[0]); return { s, x, qs: [{ q: s === 'path' ? 'What is the diagnosis?' : 'Identify this specimen.', a: x.n, id: x.id }, ...shuffle(osMore(x.facts)).slice(0, 1)].map(q => Object.assign(q, { mk: per(FMT[s].lab) / 2 })) }; }); });
@@ -164,6 +163,7 @@ function osCall() {
   try { const u = new SpeechSynthesisUtterance('Shift!'); u.lang = 'en-US'; u.rate = 1.05; speechSynthesis.speak(u); } catch (x) {}
 }
 function vOsce(r) {
+  if (!CALM()) micPre();
   if (r.p[0] === 'run') { if (!OS) return go('#/osce'); return OS.at === 'st' ? vOsSt() : OS.at === 'mid' ? vOsMid() : OS.at === 'wr' ? vOsWr() : vOsEnd(); }
   const seg = (id, list, v) => `<div class="seg" id="${id}">${list.map(([k, t]) => `<button data-v="${k}" class="${String(v) === String(k) ? 'on' : ''}">${t}</button>`).join('')}</div>`, run = OS && OS.at !== 'end', h = (S.osce || []).slice(-5).reverse();
   const row = k => { const f = FMT[k], m = (f.lab ? f.lab[1] : 0) + f.mcq[1] + (f.ess ? f.ess[1] : 0), c = x => x ? `<b>${x[0]}</b><small>${x[1]} درجة</small>` : '<i>-</i>'; return `<tr><th>${OSA[k]}</th><td>${c(f.mcq)}${f.ess ? `<span>+ <b>${f.ess[0]}</b> مقالي<small>${f.ess[1]} درجة</small></span>` : ''}</td><td>${c(f.lab)}${f.lab && osLab(k) < f.lab[0] ? `<i class="soon">${osLab(k) ? `${osLab(k)} جاهزين، والباقي قريباً` : 'قريباً'}</i>` : ''}</td><td><b>${m}</b></td></tr>`; };

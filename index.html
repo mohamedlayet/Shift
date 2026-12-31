@@ -1624,14 +1624,13 @@ a.card{transition:transform .35s var(--out),box-shadow .35s var(--out),border-co
 #o-by .acc-row{grid-template-columns:104px minmax(0,1fr) 84px}#o-by .acc-row>span:last-child{white-space:nowrap;direction:ltr;text-align:left}
 .fmt td .soon{display:inline-block;margin-top:4px;white-space:normal}
 .sc-me{margin:4px 0 6px;color:var(--muted);text-align:left}
-.mic{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#1a1d20;touch-action:none;cursor:grab;outline-offset:3px}.mic:active{cursor:grabbing}.mic>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mic{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#7d8387;touch-action:none;cursor:grab;outline-offset:3px}.mic:active{cursor:grabbing}.mic>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .mic-v{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#14110f 40%,#050505 75%);opacity:0;transition:opacity .3s}.mic.in .mic-v{opacity:1}
 .mic-f{position:relative;width:88%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#d9d2dd;transform:scale(.8);filter:blur(14px) brightness(1.25);transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .9s ease-out .05s}.mic.in .mic-f{transform:none;filter:none}
 .mic-f img{position:absolute;left:50%;top:50%;width:140%;height:140%;max-width:none;object-fit:cover;user-select:none;-webkit-user-drag:none;will-change:transform}
 .mic-f::after{content:"";position:absolute;inset:-1px;border-radius:50%;pointer-events:none;box-shadow:inset 0 0 3px 1.5px rgba(38,30,190,.75),inset 0 0 26px 4px rgba(0,0,0,.42)}
 .mic-f.turn::before{content:"";position:absolute;inset:0;z-index:1;background:#060505;border-radius:50%;animation:turret .52s ease-in-out both}@keyframes turret{0%{transform:translateX(-101%)}40%,52%{transform:none}100%{transform:translateX(101%)}}.mic-f.turn img{animation:settle .75s ease-out .2s both}@keyframes settle{0%{filter:blur(7px)}100%{filter:none}}
 .sc-file{margin-top:14px}.sc-file img{display:block;width:100%;max-height:220px;object-fit:contain;margin-top:6px;border-radius:12px;background:var(--paper-2);cursor:zoom-in}.sc-card h3{margin:0}
-@media (max-width:820px){.mic{aspect-ratio:1/.92}.mic-f{width:auto;height:92%}}
 
 </style>
 </head>
@@ -3421,78 +3420,6 @@ function vLabEnd() {
   if (bad.length) $('#l-ag').onclick = () => { const ids = bad.map(x => x.s.id); LAB = null; LAB = { ids: shuffle(ids), i: 0, step: 0, ans: {}, ord: {} }; render(); }; else if (n > 8) confetti(60);
 }
 
-/* ---------- the microscope itself: a ray-marched bench microscope and the flight into its eyepiece ----------
-   micGL() is one shared canvas (null without WebGL2); micDraw() draws one frame. */
-const MIC_FS = `#version 300 es
-precision highp float; uniform vec2 R; uniform vec3 O, T, tint; uniform float F, lamp; uniform vec2 J; out vec4 o;
-float bx(vec3 p, vec3 b, float r){ vec3 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.) - r; }
-float cy(vec3 p, float r, float h, float e){ vec2 d = abs(vec2(length(p.xz), p.y)) - vec2(r, h) + e; return min(max(d.x, d.y), 0.) + length(max(d, 0.)) - e; }
-float sm(float a, float b, float k){ float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h * h * k * .25; }
-const vec3 D = vec3(0., .622, .783);
-vec3 tube(vec3 p){ return vec3(p.x, dot(p, D), dot(p, vec3(0., -.783, .622))); }
-float obj(vec3 q, vec3 d){ float t = dot(q, d), r = length(q - d * t); vec2 a = abs(vec2(r, t - .2)) - vec2(.083, .15), b = abs(vec2(r, t - .4)) - vec2(.048, .06);
-  float x = min(max(a.x, a.y), 0.) + length(max(a, 0.)), y = min(max(b.x, b.y), 0.) + length(max(b, 0.)); return sm(x, y, .05); }
-int M;
-float map(vec3 p){
-  vec3 s = vec3(abs(p.x), p.yz); float d = bx(p - vec3(0., .13, -.05), vec3(.56, .13, .86), .1);
-  d = sm(d, bx(p - vec3(0., 1., -.74), vec3(.17, .95, .17), .11), .22); d = sm(d, bx(p - vec3(0., 2., -.3), vec3(.2, .16, .58), .12), .2);
-  vec3 h = tube(p - vec3(0., 2.2, .14)); d = sm(d, bx(p - vec3(0., 2.12, .1), vec3(.25, .16, .25), .1), .14); d = sm(d, bx(h - vec3(0., .08, 0.), vec3(.29, .15, .14), .07), .1);
-  vec3 q = tube(s - vec3(.17, 2.28, .22)); d = sm(d, cy(q - vec3(0., .3, 0.), .1, .3, .02), .04); M = 1; float e;
-  e = min(cy(q - vec3(0., .7, 0.), .118, .13, .03), cy(q - vec3(0., .5, 0.), .108, .025, .01)); e = max(e, -cy(q - vec3(0., .86, 0.), .085, .06, .01)); if (e < d) { d = e; M = 2; }
-  e = cy(q - vec3(0., .8, 0.), .09, .006, .002); if (e < d) { d = e; M = 9; }
-  e = min(bx(p - vec3(0., 1.04, .12), vec3(.58, .035, .46), .02), bx(p - vec3(0., .92, -.35), vec3(.13, .13, .3), .04)); e = min(e, cy(p - vec3(0., .88, .12), .17, .12, .02)); e = min(e, cy(p - vec3(0., .29, .12), .21, .06, .02)); if (e < d) { d = e; M = 2; }
-  vec3 k = vec3(s.y - .6, s.x, s.z + .74); e = min(cy(k - vec3(0., .25, 0.), .17, .07, .02), cy(k - vec3(0., .37, 0.), .085, .06, .015)); if (e < d) { d = e; M = 2; }
-  e = cy(p - vec3(0., .35, .12), .155, .012, .006); if (e < d) { d = e; M = 5; }
-  vec3 n = p - vec3(0., 1.76, .12); if (length(n) < .75) { vec3 a = vec3(0., -.906, -.423); float t = dot(n, a); vec2 w = abs(vec2(length(n - a * t), t - .03)) - vec2(.24, .05) + .03; e = min(max(w.x, w.y), 0.) + length(max(w, 0.)) - .03; if (e < d) { d = e; M = 3; }
-    vec3 m = vec3(abs(n.x), n.yz); e = min(obj(n, vec3(0., -1., 0.)), min(obj(m, vec3(.423, -.821, -.383)), obj(n, vec3(0., -.642, -.766)))); if (e < d) { d = e; M = 8; } } else { e = length(n) - .6; if (e < d) { d = e; M = 3; } }
-  e = bx(p - vec3(.05, 1.084, .12), vec3(.4, .009, .125), .004); if (e < d) { d = e; M = 4; }
-  e = bx(s - vec3(.3, 1.1, .0), vec3(.018, .008, .17), .006); if (e < d) { d = e; M = 3; }
-  return d; }
-vec3 nrm(vec3 p){ vec2 e = vec2(.0012, -.0012); return normalize(e.xyy * map(p + e.xyy) + e.yyx * map(p + e.yyx) + e.yxy * map(p + e.yxy) + e.xxx * map(p + e.xxx)); }
-vec3 env(vec3 d){ vec3 c = mix(vec3(.16, .17, .19), vec3(.52, .56, .6), smoothstep(-.3, 1., d.y)); // a lab: a big window on one side, ceiling panels above
-  vec3 w = vec3(d.x - .72, d.y - .35, d.z - .55); float a = smoothstep(.34, .26, abs(d.x * .6 - d.z * .8 + .02)) * smoothstep(.36, .28, abs(d.y - .42)) * step(0., d.x + d.z); c += vec3(1.7, 1.75, 1.85) * a * (.75 + .25 * smoothstep(.015, .03, abs(d.x * .6 - d.z * .8 + .02)));
-  float b = smoothstep(.75, .85, d.y) * smoothstep(.2, .12, abs(d.x + .15)); return c + vec3(1.5) * b; }
-float shade(vec3 p, vec3 l){ float r = 1., t = .03; for (int i = 0; i < 26; i++) { float h = map(p + l * t); r = min(r, 9. * h / t); t += clamp(h, .03, .25); if (r < .01 || t > 3.) break; } return clamp(r, 0., 1.); }
-float occ(vec3 p, vec3 n){ float a = 0., k = 1.; for (int i = 1; i < 5; i++) { float h = .055 * float(i); a += (h - map(p + n * h)) * k; k *= .7; } return clamp(1. - 2.2 * a, 0., 1.); }
-float hs(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); } float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hs(i), hs(i + vec2(1, 0)), f.x), mix(hs(i + vec2(0, 1)), hs(i + 1.), f.x), f.y); }
-vec3 ray(vec3 ro, vec3 rd){
-  vec3 L = normalize(vec3(.55, .85, .6)), iv = 1. / rd, a = (vec3(-.95, 0., -1.15) - ro) * iv, b = (vec3(.95, 3.1, 1.15) - ro) * iv, lo = min(a, b), hi = max(a, b); float n = max(max(lo.x, lo.y), max(lo.z, 0.)), f = min(hi.x, min(hi.y, hi.z)), t = n; bool hit = false;
-  if (n < f) for (int i = 0; i < 110; i++) { float h = map(ro + rd * t); if (h < .0009 * (1. + t)) { hit = true; break; } t += h * .93; if (t > f) break; }
-  if (!hit) { float g = -ro.y / rd.y; vec3 bg = mix(vec3(.30, .33, .36), vec3(.10, .115, .13), smoothstep(-.12, .55, rd.y)); if (rd.y > -.001) return bg; vec3 p = ro + rd * g; float r = length(p.xz); vec3 c = vec3(.205, .22, .235) * (1. + .05 * (ns(p.xz * 60.) - .5)); float sh = r < 3.2 ? mix(.35, 1., shade(p + vec3(0, .004, 0), L)) * mix(.45, 1., smoothstep(0., .5, bx(p - vec3(0., .0, -.05), vec3(.56, .2, .86), .1))) : 1.;
-    c = c * (.55 + .9 * sh) + env(reflect(rd, vec3(0, 1, 0))) * .05; c += vec3(1., .85, .6) * lamp * .05 / (1. + 3. * r * r); return mix(c, bg, smoothstep(3., 9., r)); }
-  vec3 p = ro + rd * t; map(p); int m = M; vec3 N = nrm(p), rf = reflect(rd, N), V = -rd; float fr = pow(1. - max(dot(N, V), 0.), 5.), ao = occ(p, N), sh = shade(p + N * .004, L), df = max(dot(N, L), 0.) * sh, sk = .5 + .5 * N.y; vec3 H = normalize(L + V), c; float sp = max(dot(N, H), 0.);
-  if (m == 9) return tint * (1.15 + .5 * max(dot(N, V), 0.)) * lamp;
-  if (m == 5) return vec3(1.5, 1.32, 1.02) * lamp;
-  vec3 alb = m == 1 ? vec3(.80, .81, .80) : m == 2 ? vec3(.026, .027, .03) : m == 3 ? vec3(.42, .43, .45) : m == 4 ? vec3(.5, .56, .58) : vec3(.62, .63, .65); float k0 = m == 3 || m == 8 ? .5 : m == 4 ? .12 : .04;
-  if (m == 8) { vec3 q = p - vec3(0., 1.76, .12); float r = length(q); if (r > .29 && r < .315) alb = q.x < -.08 ? vec3(.75, .05, .05) : q.x > .08 ? vec3(.05, .22, .7) : vec3(.85, .62, .05); if (r > .12 && r < .17) alb *= .55 + .45 * step(.5, fract(atan(q.x, q.z) * 7.)); }
-  if (m == 2 && abs(p.y - .6) < .2 && p.z < -.5) alb *= .6 + .8 * step(.5, fract(atan(p.y - .6, p.z + .74) * 6.));
-  c = alb * (df * vec3(1.5, 1.46, 1.38) + sk * ao * vec3(.52, .56, .62) + .06 * ao);
-  if (m == 4) { vec2 q = (p.xz - vec2(.0, .12)); float e = length(q * vec2(1., 1.5)) + .05 * ns(q * 34.) - .03; float ti = smoothstep(.085, .075, e) * (.55 + .6 * ns(q * 120.)); c = mix(c, tint * (.75 + .6 * lamp), ti); if (p.x > .3) c = vec3(.86) * (.4 + .7 * df + .2 * ao); c += vec3(1., .9, .75) * lamp * .5 * exp(-90. * dot(q, q)) * (1. - ti); }
-  c += env(rf) * (k0 + (1. - k0) * fr) * mix(.35, 1., ao) * (m == 3 || m == 8 ? alb * 1.6 + .1 : vec3(1.)) + pow(sp, m == 1 ? 60. : 160.) * sh * (m == 1 ? .35 : .8);
-  c += vec3(1., .85, .6) * lamp * .35 * alb * max(dot(N, normalize(vec3(0., .36, .12) - p)), 0.) / (1. + 14. * dot(p - vec3(0., .36, .12), p - vec3(0., .36, .12))); return c; }
-void main(){ vec3 w = normalize(T - O), u = normalize(cross(w, vec3(0., 1., 0.))), v = cross(u, w), s; vec2 g = (gl_FragCoord.xy + J - R * .5) / R.y; s = ray(O, normalize(g.x * u + g.y * v + F * w)); s = s / (1. + s * .35);
-  vec2 q = gl_FragCoord.xy / R - .5; s *= 1. - .5 * dot(q, q); o = vec4(pow(s * 1.12, vec3(1. / 2.2)), 1.); }`;
-function micGL() {
-  if (micGL.G !== undefined) return micGL.G;
-  try {
-    const cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); if (!gl) return micGL.G = null;
-    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; }, p = gl.createProgram();
-    gl.attachShader(p, sh(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}')); const f = sh(gl.FRAGMENT_SHADER, MIC_FS); gl.attachShader(p, f); gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.error('microscope', gl.getShaderInfoLog(f)); return micGL.G = null; }
-    gl.useProgram(p); const U = {}; ['R', 'O', 'T', 'tint', 'F', 'lamp', 'J'].forEach(k => U[k] = gl.getUniformLocation(p, k)); cv.addEventListener('webglcontextlost', () => { micGL.G = null; });
-    return micGL.G = { cv, gl, U, q: 1 };
-  } catch (e) { return micGL.G = null; }
-}
-const MIC_E = [.17, 2.78, .85], MIC_D = [0, .622, .783]; // the right eyepiece and the way it points
-/* k: 0 = standing at the bench, 1 = eye on the lens */
-function micDraw(G, w, h, k, yaw, pit, tint, n) { // n: how many still frames are already averaged in
-  const { gl, U, cv } = G, s = G.q * Math.min(devicePixelRatio || 1, 1.5), W = Math.max(2, Math.round(w * s)), H = Math.max(2, Math.round(h * s)); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-  const e = k * k * (3 - 2 * k), r = 5.9, a = [Math.sin(yaw) * Math.cos(pit) * r, 1.42 + Math.sin(pit) * r, Math.cos(yaw) * Math.cos(pit) * r], end = MIC_E.map((v, i) => v + MIC_D[i] * .13), mid = MIC_E.map((v, i) => v + MIC_D[i] * 1.5), O = a.map((v, i) => (1 - e) * (1 - e) * v + 2 * e * (1 - e) * mid[i] + e * e * end[i]), t1 = MIC_E.map((v, i) => v - MIC_D[i] * .6), q = Math.min(1, e * 1.5), T = [0, 1.47, 0].map((v, i) => v + (t1[i] - v) * q);
-  gl.viewport(0, 0, W, H); gl.uniform2f(U.R, W, H); gl.uniform3fv(U.O, O); gl.uniform3fv(U.T, T); gl.uniform3fv(U.tint, tint); gl.uniform1f(U.F, 1.62 * Math.min(1, w / h * 1.05)); gl.uniform1f(U.lamp, 1); const jx = (n * .7549 + .5) % 1 - .5, jy = (n * .5698 + .5) % 1 - .5; gl.uniform2f(U.J, n ? jx : 0, n ? jy : 0);
-  if (n) { gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, 1 / (n + 1)); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); } else gl.disable(gl.BLEND);
-  gl.drawArrays(gl.TRIANGLES, 0, 3);
-}
-
 /* ---------- microscope: real slide photos behind an eyepiece ----------
    Patho and Para practical slides. Answers count in the same bank questions, so mistakes come back in review. */
 // Patho: only the slides known to be in the exam. Each has the student's own microscope photo, then the picture in the college file; the answers are the file's own words.
@@ -3517,38 +3444,44 @@ function scStart(s, list) {
   }
   SC = { s, L: shuffle(list), i: 0, ans: [] }; go('#/scope/run');
 }
-/* at the microscope: it stands on the bench, you lean in, then the slide fills the round field. Drag moves the slide, the two buttons turn the lens. */
+/* at the microscope: it stands on the bench, you lean in, then the slide fills the round field. Drag moves the slide, the two buttons turn the lens.
+   img/mic: l00-l23 = leaning in, s00-s59 = once around it (drawn with tools/micro3d.js) */
+const MICF = {}, micF = n => { if (!MICF[n]) { const i = MICF[n] = new Image(); i.src = `img/mic/${n}.webp`; i.onerror = () => { delete MICF[n]; }; } return MICF[n]; };
+const micN = n => String(n).padStart(2, '0'), micPre = () => { SCP.path.forEach(x => { const u = x.pics[0]; if (!MICF[u]) { MICF[u] = new Image(); MICF[u].src = u; } }); for (let i = 0; i < 24; i++) micF('l' + micN(i)); }, nap = ms => new Promise(f => setTimeout(f, ms));
 function eyepiece(el, x, ready) {
-  const box = $('.mic', el), f = $('.mic-f', el), im = $('.mic-f img', el), lean = $('#m-lean', el), G = CALM() ? null : micGL(), tint = SC_TINT[x.g] || [.9, .55, .8];
-  let k = G ? 0 : 1, to = k, yaw = .62, pit = .2, raf = 0, last = 0, still = 0, told = false, z = 1, tx = 0, ty = 0, px = 0, py = 0, pz = 1, slow = 0, held = false;
+  const box = $('.mic', el), f = $('.mic-f', el), im = $('.mic-f img', el), lean = $('#m-lean', el), cx = $('.mic canvas', el).getContext('2d'), calm = CALM(), t0 = performance.now();
+  let k = calm ? 1 : 0, to = k, turn = 0, raf = 0, last = 0, told = false, open = false, z = 1, tx = 0, ty = 0, px = 0, py = 0, pz = 1, held = false, gone = false, auto = 0, late = 0, shown = '';
   const lim = () => { const R = f.clientWidth * (.7 * z - .5), d = Math.hypot(tx, ty); if (d > R) { tx *= R / d; ty *= R / d; } }; // never past the edge of the photo
   const put = () => { im.style.transform = `translate(-50%,-50%) translate(${px}px,${py}px) scale(${pz})`; };
-  const inside = () => { box.classList.toggle('in', to === 1 && k > .93); lean.innerHTML = to ? `${ic('eye')} ارفع راسك` : `${ic('eye')} بص في العدسة`; $$('[data-z]', el).forEach(b => b.disabled = !to); if (to === 1 && k > .93 && !told && !lean.disabled) { told = true; if (ready) ready(); } };
-  const loop = t => { raf = 0; const dt = Math.min(50, t - (last || t)); last = t; let go2 = false;
-    if (k !== to) { k = to > k ? Math.min(1, k + dt / 1500) : Math.max(0, k - dt / 1100); go2 = true; still = 0; inside(); }
-    if (G && k < 1 && box.isConnected) { micDraw(G, box.clientWidth, box.clientHeight, k, yaw, pit, tint, go2 || held ? 0 : still); if (go2 || held) { slow = dt > 45 ? slow + 1 : 0; if (slow > 5 && G.q > .5) { G.q *= .75; slow = 0; } } if (still < 12) { still++; go2 = true; } }
-    const c = Math.min(1, dt / 90), dx = tx - px, dy = ty - py, dz = z - pz; if (Math.abs(dx) + Math.abs(dy) > .2 || Math.abs(dz) > .002) { px += dx * c; py += dy * c; pz += dz * c; go2 = true; } else { px = tx; py = ty; pz = z; } put();
-    if (go2) kick(); else last = 0; };
-  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-  if (G) { box.prepend(G.cv); }
-  // lean in by itself once the photo is fully there, never onto a half-loaded slide
-  let auto = 0, late = 0, gone = false; const t0 = performance.now(); lean.disabled = true;
-  im.decode().catch(() => {}).then(() => { if (gone) return; lean.disabled = false; const w = Math.max(0, 1300 - (performance.now() - t0));
-    if (G) auto = setTimeout(() => { if (!held) { to = 1; inside(); kick(); } }, w); else inside();
-    late = setTimeout(() => { if (!told) { told = true; if (ready) ready(); } }, w + 2700); }); // the clock starts even if they never lean in
-  lean.hidden = !G; lean.onclick = () => { clearTimeout(auto); to = to ? 0 : 1; inside(); kick(); };
-  $$('[data-z]', el).forEach(b => b.onclick = () => { const n = +b.dataset.z; if (n === z) return; $$('[data-z]', el).forEach(o => o.classList.toggle('on', o === b)); f.classList.remove('turn'); void f.offsetWidth; f.classList.add('turn'); setTimeout(() => { tx *= n / z; ty *= n / z; z = pz = n; lim(); px = tx; py = ty; put(); }, CALM() ? 0 : 210); });
+  const start = () => { if (!told) { told = true; if (ready) ready(); } };
+  const inside = () => { const inn = to === 1 && k === 1; box.classList.toggle('in', inn && open); lean.innerHTML = to ? `${ic('eye')} ارفع راسك` : `${ic('eye')} بص في العدسة`; $$('[data-z]', el).forEach(b => b.disabled = !to); if (inn && open) start(); };
+  const frame = () => { const n = turn && k === 0 ? 's' + micN((Math.round(turn) % 60 + 60) % 60) : 'l' + micN(Math.round(k * 23)); if (n === shown) return; const i = micF(n); if (i.complete && i.naturalWidth) { cx.drawImage(i, 0, 0, 640, 640); shown = n; } else i.addEventListener('load', kick, { once: true }); };
+  const loop = t => { raf = 0; const dt = last ? Math.min(400, t - last) : 16; last = t; let more = false;
+    if (to && k === 0 && turn) { const h = ((turn + 30) % 60 + 60) % 60 - 30, s = dt * .06; turn = Math.abs(h) <= s ? 0 : h - Math.sign(h) * s; more = true; } // walk back to the front first
+    else if (k !== to) { k = to > k ? Math.min(1, k + dt / 1300) : Math.max(0, k - dt / 1000); more = true; inside(); }
+    if (k < 1 || to < 1) frame();
+    const c = Math.min(1, dt / 90), dx = tx - px, dy = ty - py; if (Math.abs(dx) + Math.abs(dy) > .2) { px += dx * c; py += dy * c; more = true; } else { px = tx; py = ty; } put();
+    if (more) kick(); else last = 0; };
+  function kick() { if (!raf && !gone) raf = requestAnimationFrame(loop); }
+  const go1 = v => { clearTimeout(auto); to = v; inside(); kick(); };
+  // lean in by itself once the photo is fully there, never onto a half-loaded slide; a slow connection is not waited for longer than 6 s
+  lean.disabled = true; lean.hidden = calm; if (!calm) micPre();
+  const got = new Promise(y => { const ok = () => im.complete && im.naturalWidth && y(); im.onload = ok; ok(); [2000, 4000].forEach(d => setTimeout(() => { if (!gone && !(im.complete && im.naturalWidth)) im.src = x.pics[0] + '?r=' + d; }, d)); }); // a stuck download is asked for again
+  Promise.race([got.then(() => im.decode()).catch(() => {}), nap(6000)]).then(() => { if (gone) return; open = true; lean.disabled = false; inside(); if (calm) return;
+    const w = Math.max(0, 1200 - (performance.now() - t0)); auto = setTimeout(() => { if (!held) go1(1); }, w); late = setTimeout(start, w + 2700); }); // the clock starts even if they never lean in
+  lean.onclick = () => go1(to ? 0 : 1);
+  $$('[data-z]', el).forEach(b => b.onclick = () => { const n = +b.dataset.z; if (n === z) return; $$('[data-z]', el).forEach(o => o.classList.toggle('on', o === b)); f.classList.remove('turn'); void f.offsetWidth; f.classList.add('turn'); setTimeout(() => { tx *= n / z; ty *= n / z; z = pz = n; lim(); px = tx; py = ty; put(); }, calm ? 0 : 210); });
   let p = null, moved = 0;
-  box.onpointerdown = e => { if (e.target.closest('button')) return; try { box.setPointerCapture(e.pointerId); } catch (q) {} p = [e.clientX, e.clientY]; moved = 0; if (!to || k < .5) { held = true; clearTimeout(auto); } };
-  box.onpointermove = e => { if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; p = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy); if (to && k > .5) { tx += dx; ty += dy; lim(); } else { yaw = Math.max(-2.6, Math.min(2.6, yaw - dx * .009)); pit = Math.max(.02, Math.min(1, pit + dy * .006)); still = 0; } kick(); };
-  box.onpointerup = box.onpointercancel = e => { if (p && moved < 6 && !to && !lean.disabled && e.type === 'pointerup') { to = 1; inside(); } p = null; held = false; still = 0; kick(); };
-  box.onkeydown = e => { const m = { ArrowLeft: [26, 0], ArrowRight: [-26, 0], ArrowUp: [0, 26], ArrowDown: [0, -26] }[e.key]; if (m && to) { e.preventDefault(); tx += m[0]; ty += m[1]; lim(); kick(); } };
-  const ro = new ResizeObserver(() => { still = 0; lim(); kick(); }); ro.observe(box); cleanup.push(() => { ro.disconnect(); cancelAnimationFrame(raf); clearTimeout(auto); clearTimeout(late); gone = true; }); inside(); put(); kick();
+  box.onpointerdown = e => { if (e.target.closest('button')) return; try { box.setPointerCapture(e.pointerId); } catch (q) {} p = [e.clientX, e.clientY]; moved = 0; if (!to) { held = true; clearTimeout(auto); for (let i = 0; i < 60; i++) micF('s' + micN(i)); } };
+  box.onpointermove = e => { if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; p = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy); if (to) { tx += dx; ty += dy; lim(); } else if (k === 0) turn -= dx * .11; kick(); };
+  box.onpointerup = box.onpointercancel = e => { if (p && moved < 6 && !to && open && e.type === 'pointerup') go1(1); p = null; held = false; kick(); };
+  box.onkeydown = e => { const m = { ArrowLeft: [26, 0], ArrowRight: [-26, 0], ArrowUp: [0, 26], ArrowDown: [0, -26] }[e.key]; if (!m) return; e.preventDefault(); if (to) { tx += m[0]; ty += m[1]; lim(); } else if (k === 0) turn += Math.sign(m[0]); kick(); };
+  const ro = new ResizeObserver(() => { lim(); kick(); }); ro.observe(box); cleanup.push(() => { gone = true; ro.disconnect(); cancelAnimationFrame(raf); clearTimeout(auto); clearTimeout(late); }); inside(); put(); kick();
 }
-const SC_TINT = { 23: [.88, .45, .78], 24: [.62, .47, .80], 25: [.90, .52, .86] }; // the colour seen in the eyepiece from outside
-const eyeHtml = x => `<div class="card lstage"><div class="mic" tabindex="0" role="group" aria-label="المايكروسكوب، حرّك السلايد بالأسهم"><div class="mic-v"><div class="mic-f"><img src="${x.pics[0]}" alt="السلايد من العدسة" draggable="false"></div></div></div>
+const eyeHtml = x => `<div class="card lstage"><div class="mic" tabindex="0" role="group" aria-label="المايكروسكوب، حرّك السلايد بالأسهم"><canvas width="640" height="640"></canvas><div class="mic-v"><div class="mic-f"><img src="${x.pics[0]}" alt="السلايد من العدسة" draggable="false"></div></div></div>
       <div class="ltools"><button data-z="1" class="on">العدسة الصغرى</button><button data-z="2">العدسة الكبرى</button><button id="m-lean" style="margin-inline-start:auto"></button></div></div>`;
 function vScope(r) {
+  if (!CALM()) micPre();
   if (SOON.includes('para') && SOON.includes('path')) return void view(`<div class="ph"><div><span class="eyebrow">Microscope</span><h1>المايكروسكوب</h1><p>هيتفتح لما نعرف إيه اللي هييجي في البارا والباثو.</p></div></div><div class="grid g2">${['path', 'para'].map(s => `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<h3 style="flex:1">${SCN[s]}</h3><i class="soon">قريباً</i></div></div>`).join('')}</div><a class="btn pri" style="margin-top:16px" href="#/lab">${ic('eye')} أطباق المايكرو 3D</a>`);
   if (r.p[0] === 'run') return SC ? vScRun() : go('#/scope');
   const card = s => { if (!READY[s]) return `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<div style="flex:1;min-width:0"><h3>${SCN[s]}</h3><p class="li-s">3 محطات في الامتحان، هتتفتح لما ينزل ملف العملي</p></div><i class="soon">قريباً</i></div></div>`; const a = agg(SCP[s].map(x => x.id)), bad = SCP[s].filter(x => ['bad', 'g'].includes(st(x.id))), n = s === 'path' ? new Set(SCP[s].map(x => x.g)).size : SCP[s].length; return `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<div style="flex:1;min-width:0"><h3>${SCN[s]}</h3><p class="li-s">${s === 'path' ? `${n} سلايدات نزلت، والباقي قريباً` : `${n} عينة بتيجي تحت المايكروسكوب`}</p></div></div>
@@ -3728,7 +3661,6 @@ const osKeys = () => Object.keys(OC.s).filter(k => OC.s[k]), osN = () => { const
 /* mix the subjects so the same bench never comes twice in a row where possible */
 function osMix(by) { const out = [], q = Object.values(by).map(l => l.slice()); while (q.some(l => l.length)) { const c = q.filter(l => l.length && (!out.length || out[out.length - 1].s !== l[0].s)), p = (c.length ? c : q.filter(l => l.length)).sort((a, b) => b.length - a.length)[0]; out.push(p.shift()); } return out; }
 function osBuild() {
-  SCP.path.forEach(x => { new Image().src = x.pics[0]; }); // so no station waits for its photo
   const ks = osKeys(), lab = OC.part === 'el' ? [] : ks.filter(osLab), el = OC.part === 'lab' ? [] : ks, by = {}, used = new Set(), slide = new Set(), per = ([n, m]) => m / n;
   if (lab.includes('micro')) by.micro = shuffle(STN).slice(0, FMT.micro.lab[0]).map(p => { const two = [p.qs[0], shuffle(p.qs.slice(1).filter(q => !/stand for/.test(q[0])))[0]]; two.forEach(q => used.add(p.id + q[0])); return { s: 'micro', p, qs: two.map(q => ({ q: q[0], a: q[1], mk: per(FMT.micro.lab) / 2 })) }; }); // name it first, then something else about it
   ['path', 'para'].forEach(s => { if (lab.includes(s)) by[s] = shuffle(SCP[s]).slice(0, FMT[s].lab[0]).map(y => Object.assign({}, y, { pics: y.pics.slice(0, 1) })).map(x => { slide.add(x.n.split(',')[0]); return { s, x, qs: [{ q: s === 'path' ? 'What is the diagnosis?' : 'Identify this specimen.', a: x.n, id: x.id }, ...shuffle(osMore(x.facts)).slice(0, 1)].map(q => Object.assign(q, { mk: per(FMT[s].lab) / 2 })) }; }); });
@@ -3748,6 +3680,7 @@ function osCall() {
   try { const u = new SpeechSynthesisUtterance('Shift!'); u.lang = 'en-US'; u.rate = 1.05; speechSynthesis.speak(u); } catch (x) {}
 }
 function vOsce(r) {
+  if (!CALM()) micPre();
   if (r.p[0] === 'run') { if (!OS) return go('#/osce'); return OS.at === 'st' ? vOsSt() : OS.at === 'mid' ? vOsMid() : OS.at === 'wr' ? vOsWr() : vOsEnd(); }
   const seg = (id, list, v) => `<div class="seg" id="${id}">${list.map(([k, t]) => `<button data-v="${k}" class="${String(v) === String(k) ? 'on' : ''}">${t}</button>`).join('')}</div>`, run = OS && OS.at !== 'end', h = (S.osce || []).slice(-5).reverse();
   const row = k => { const f = FMT[k], m = (f.lab ? f.lab[1] : 0) + f.mcq[1] + (f.ess ? f.ess[1] : 0), c = x => x ? `<b>${x[0]}</b><small>${x[1]} درجة</small>` : '<i>-</i>'; return `<tr><th>${OSA[k]}</th><td>${c(f.mcq)}${f.ess ? `<span>+ <b>${f.ess[0]}</b> مقالي<small>${f.ess[1]} درجة</small></span>` : ''}</td><td>${c(f.lab)}${f.lab && osLab(k) < f.lab[0] ? `<i class="soon">${osLab(k) ? `${osLab(k)} جاهزين، والباقي قريباً` : 'قريباً'}</i>` : ''}</td><td><b>${m}</b></td></tr>`; };

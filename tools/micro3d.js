@@ -1,7 +1,8 @@
-/* ---------- the microscope itself: a ray-marched bench microscope and the flight into its eyepiece ----------
-   micGL() is one shared canvas (null without WebGL2); micDraw() draws one frame. */
+/* Not part of the site: this drew the pictures in img/mic/ (640x640, 10 averaged samples each).
+   l00-l23 = leaning in (k from 0 to .95, yaw .62), s00-s59 = once around (yaw .62 + i * 6 degrees).
+   It was too slow to build live on a first visit (7 to 17 s), so the site shows the ready frames instead. */
 const MIC_FS = `#version 300 es
-precision highp float; uniform vec2 R; uniform vec3 O, T, tint; uniform float F, lamp; uniform vec2 J; out vec4 o;
+precision highp float; uniform vec2 R; uniform vec3 O, T, tint; uniform float F, lamp; uniform vec2 J; uniform int Z; out vec4 o;
 float bx(vec3 p, vec3 b, float r){ vec3 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.) - r; }
 float cy(vec3 p, float r, float h, float e){ vec2 d = abs(vec2(length(p.xz), p.y)) - vec2(r, h) + e; return min(max(d.x, d.y), 0.) + length(max(d, 0.)) - e; }
 float sm(float a, float b, float k){ float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h * h * k * .25; }
@@ -25,19 +26,20 @@ float map(vec3 p){
   e = bx(p - vec3(.05, 1.084, .12), vec3(.4, .009, .125), .004); if (e < d) { d = e; M = 4; }
   e = bx(s - vec3(.3, 1.1, .0), vec3(.018, .008, .17), .006); if (e < d) { d = e; M = 3; }
   return d; }
-vec3 nrm(vec3 p){ vec2 e = vec2(.0012, -.0012); return normalize(e.xyy * map(p + e.xyy) + e.yyx * map(p + e.yyx) + e.yxy * map(p + e.yxy) + e.xxx * map(p + e.xxx)); }
+vec3 nrm(vec3 p){ vec3 n = vec3(0.); for (int i = Z; i < 4; i++) { vec3 e = 2. * vec3(float(((i + 3) >> 1) & 1), float((i >> 1) & 1), float(i & 1)) - 1.; n += e * map(p + .0012 * e); } return normalize(n); }
 vec3 env(vec3 d){ vec3 c = mix(vec3(.16, .17, .19), vec3(.52, .56, .6), smoothstep(-.3, 1., d.y)); // a lab: a big window on one side, ceiling panels above
   vec3 w = vec3(d.x - .72, d.y - .35, d.z - .55); float a = smoothstep(.34, .26, abs(d.x * .6 - d.z * .8 + .02)) * smoothstep(.36, .28, abs(d.y - .42)) * step(0., d.x + d.z); c += vec3(1.7, 1.75, 1.85) * a * (.75 + .25 * smoothstep(.015, .03, abs(d.x * .6 - d.z * .8 + .02)));
   float b = smoothstep(.75, .85, d.y) * smoothstep(.2, .12, abs(d.x + .15)); return c + vec3(1.5) * b; }
-float shade(vec3 p, vec3 l){ float r = 1., t = .03; for (int i = 0; i < 26; i++) { float h = map(p + l * t); r = min(r, 9. * h / t); t += clamp(h, .03, .25); if (r < .01 || t > 3.) break; } return clamp(r, 0., 1.); }
-float occ(vec3 p, vec3 n){ float a = 0., k = 1.; for (int i = 1; i < 5; i++) { float h = .055 * float(i); a += (h - map(p + n * h)) * k; k *= .7; } return clamp(1. - 2.2 * a, 0., 1.); }
+float shade(vec3 p, vec3 l){ float r = 1., t = .03; for (int i = Z; i < 26; i++) { float h = map(p + l * t); r = min(r, 9. * h / t); t += clamp(h, .03, .25); if (r < .01 || t > 3.) break; } return clamp(r, 0., 1.); }
+float occ(vec3 p, vec3 n){ float a = 0., k = 1.; for (int i = Z + 1; i < 5; i++) { float h = .055 * float(i); a += (h - map(p + n * h)) * k; k *= .7; } return clamp(1. - 2.2 * a, 0., 1.); }
 float hs(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); } float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hs(i), hs(i + vec2(1, 0)), f.x), mix(hs(i + vec2(0, 1)), hs(i + 1.), f.x), f.y); }
 vec3 ray(vec3 ro, vec3 rd){
-  vec3 L = normalize(vec3(.55, .85, .6)), iv = 1. / rd, a = (vec3(-.95, 0., -1.15) - ro) * iv, b = (vec3(.95, 3.1, 1.15) - ro) * iv, lo = min(a, b), hi = max(a, b); float n = max(max(lo.x, lo.y), max(lo.z, 0.)), f = min(hi.x, min(hi.y, hi.z)), t = n; bool hit = false;
-  if (n < f) for (int i = 0; i < 110; i++) { float h = map(ro + rd * t); if (h < .0009 * (1. + t)) { hit = true; break; } t += h * .93; if (t > f) break; }
-  if (!hit) { float g = -ro.y / rd.y; vec3 bg = mix(vec3(.30, .33, .36), vec3(.10, .115, .13), smoothstep(-.12, .55, rd.y)); if (rd.y > -.001) return bg; vec3 p = ro + rd * g; float r = length(p.xz); vec3 c = vec3(.205, .22, .235) * (1. + .05 * (ns(p.xz * 60.) - .5)); float sh = r < 3.2 ? mix(.35, 1., shade(p + vec3(0, .004, 0), L)) * mix(.45, 1., smoothstep(0., .5, bx(p - vec3(0., .0, -.05), vec3(.56, .2, .86), .1))) : 1.;
+  vec3 L = normalize(vec3(.55, .85, .6)), iv = 1. / rd, a = (vec3(-.95, 0., -1.15) - ro) * iv, b = (vec3(.95, 3.1, 1.15) - ro) * iv, lo = min(a, b), hi = max(a, b); float n = max(max(lo.x, lo.y), max(lo.z, 0.)), f = min(hi.x, min(hi.y, hi.z)), t = n; bool hit = false; int m = 0;
+  if (n < f) for (int i = Z; i < 110; i++) { float h = map(ro + rd * t); if (h < .0009 * (1. + t)) { hit = true; m = M; break; } t += h * .93; if (t > f) break; }
+  float g = hit ? t : -ro.y / rd.y; vec3 p = ro + rd * g, N = vec3(0., 1., 0.); if (hit) N = nrm(p); float ss = 0.; if (hit || (rd.y < -.001 && dot(p.xz, p.xz) < 10.24)) ss = shade(p + N * .004, L); else ss = 1.;
+  if (!hit) { vec3 bg = mix(vec3(.30, .33, .36), vec3(.10, .115, .13), smoothstep(-.12, .55, rd.y)); if (rd.y > -.001) return bg; float r = length(p.xz); vec3 c = vec3(.205, .22, .235) * (1. + .05 * (ns(p.xz * 60.) - .5)); float sh = r < 3.2 ? mix(.35, 1., ss) * mix(.45, 1., smoothstep(0., .5, bx(p - vec3(0., .0, -.05), vec3(.56, .2, .86), .1))) : 1.;
     c = c * (.55 + .9 * sh) + env(reflect(rd, vec3(0, 1, 0))) * .05; c += vec3(1., .85, .6) * lamp * .05 / (1. + 3. * r * r); return mix(c, bg, smoothstep(3., 9., r)); }
-  vec3 p = ro + rd * t; map(p); int m = M; vec3 N = nrm(p), rf = reflect(rd, N), V = -rd; float fr = pow(1. - max(dot(N, V), 0.), 5.), ao = occ(p, N), sh = shade(p + N * .004, L), df = max(dot(N, L), 0.) * sh, sk = .5 + .5 * N.y; vec3 H = normalize(L + V), c; float sp = max(dot(N, H), 0.);
+  vec3 rf = reflect(rd, N), V = -rd; float fr = pow(1. - max(dot(N, V), 0.), 5.), ao = occ(p, N), sh = ss, df = max(dot(N, L), 0.) * sh, sk = .5 + .5 * N.y; vec3 H = normalize(L + V), c; float sp = max(dot(N, H), 0.);
   if (m == 9) return tint * (1.15 + .5 * max(dot(N, V), 0.)) * lamp;
   if (m == 5) return vec3(1.5, 1.32, 1.02) * lamp;
   vec3 alb = m == 1 ? vec3(.80, .81, .80) : m == 2 ? vec3(.026, .027, .03) : m == 3 ? vec3(.42, .43, .45) : m == 4 ? vec3(.5, .56, .58) : vec3(.62, .63, .65); float k0 = m == 3 || m == 8 ? .5 : m == 4 ? .12 : .04;
@@ -55,9 +57,13 @@ function micGL() {
     const cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); if (!gl) return micGL.G = null;
     const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; }, p = gl.createProgram();
     gl.attachShader(p, sh(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}')); const f = sh(gl.FRAGMENT_SHADER, MIC_FS); gl.attachShader(p, f); gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.error('microscope', gl.getShaderInfoLog(f)); return micGL.G = null; }
-    gl.useProgram(p); const U = {}; ['R', 'O', 'T', 'tint', 'F', 'lamp', 'J'].forEach(k => U[k] = gl.getUniformLocation(p, k)); cv.addEventListener('webglcontextlost', () => { micGL.G = null; });
-    return micGL.G = { cv, gl, U, q: 1 };
+    const ext = gl.getExtension('KHR_parallel_shader_compile'), U = {}; cv.addEventListener('webglcontextlost', () => { micGL.G = null; });
+    // the first build can take seconds: it runs in the background and ready() says when it is done (true), still going (false) or failed (null)
+    const G = { cv, gl, U, q: 1, ok: false, ready() {
+      if (G.ok) return true; if (micGL.G !== G) return null; if (ext && !gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR)) return false;
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.error('microscope', gl.getShaderInfoLog(f)); return micGL.G = null; }
+      gl.useProgram(p); ['R', 'O', 'T', 'tint', 'F', 'lamp', 'J'].forEach(k => U[k] = gl.getUniformLocation(p, k)); return G.ok = true; } };
+    return micGL.G = G;
   } catch (e) { return micGL.G = null; }
 }
 const MIC_E = [.17, 2.78, .85], MIC_D = [0, .622, .783]; // the right eyepiece and the way it points
