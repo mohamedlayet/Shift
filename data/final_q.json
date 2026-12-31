@@ -594,33 +594,6 @@
 "x": "The cell wall is an essential structure of the bacterial cell; flagella, spore, pili and glycocalyx are non-essential structures."
 },
 {
-"id": "f2e-mc-14",
-"lec": "micro-1",
-"src": "final",
-"q": "The basic structure of cell wall of bacteria?",
-"tag": "End & Final",
-"o": [
-{
-"l": "A",
-"t": "lipoprotein"
-},
-{
-"l": "B",
-"t": "lipopolysaccharide"
-},
-{
-"l": "C",
-"t": "peptidoglycan"
-},
-{
-"l": "D",
-"t": "Gram stain"
-}
-],
-"a": "C",
-"x": "The basic structure of the bacterial cell wall is peptidoglycan (protein + sugar); peptidoglycan is present only in bacteria and is the target of antibacterial drugs."
-},
-{
 "id": "f2e-mc-15",
 "lec": "micro-1",
 "src": "final",
@@ -704,64 +677,6 @@
 ],
 "a": "D",
 "x": "Pili are formed of protein (pilin), allow attachment and facilitate colonization, but motility is the function of flagella, not pili."
-},
-{
-"id": "f2e-mc-18",
-"lec": "micro-1",
-"src": "final",
-"q": "The action of capsules is?",
-"tag": "End & Final",
-"o": [
-{
-"l": "A",
-"t": "It is an endotoxin."
-},
-{
-"l": "B",
-"t": "It destroys host tissues."
-},
-{
-"l": "C",
-"t": "It has no effect as capsules have no role in virulence"
-},
-{
-"l": "D",
-"t": "It resists phagocytosis"
-}
-],
-"a": "D",
-"x": "The capsule resists phagocytosis: it is antiphagocytic and masks the sites for phagocyte attachment, so it is a virulence factor rather than an endotoxin."
-},
-{
-"id": "f2e-mc-19",
-"lec": "micro-1",
-"src": "final",
-"q": "Which of the following is the bacterial Capsule function?",
-"tag": "End & Final",
-"o": [
-{
-"l": "A",
-"t": "Antiphagocytic."
-},
-{
-"l": "B",
-"t": "It acts as exotoxin"
-},
-{
-"l": "C",
-"t": "It destroys host tissues"
-},
-{
-"l": "D",
-"t": "It inhibits cell wall."
-},
-{
-"l": "E",
-"t": "It is an endotoxin"
-}
-],
-"a": "A",
-"x": "The bacterial capsule is antiphagocytic; it protects the bacterium from phagocytosis by masking the sites for phagocyte attachment."
 },
 {
 "id": "f2e-mc-20",
@@ -965,7 +880,7 @@
 },
 {
 "l": "C",
-"t": "B - lactamase enzyme"
+"t": "β-lactamase enzyme"
 }
 ],
 "a": "C",
@@ -1297,7 +1212,7 @@
 },
 {
 "l": "B",
-"t": "Pilli"
+"t": "Pili"
 },
 {
 "l": "C",
@@ -1409,7 +1324,7 @@
 },
 {
 "l": "C",
-"t": "Lipopolysaccrides"
+"t": "Lipopolysaccharides"
 },
 {
 "l": "D",
@@ -1417,7 +1332,7 @@
 },
 {
 "l": "E",
-"t": "Peptidoglycan and techoic acid"
+"t": "Peptidoglycan and teichoic acid"
 }
 ],
 "a": "B",
@@ -1639,7 +1554,7 @@
 "id": "f2e-mc-90",
 "lec": "micro-1",
 "src": "final",
-"q": "The bacterial shape cocci or bacill is kept as it by control of:",
+"q": "The bacterial shape cocci or bacilli is kept as it is by control of:",
 "tag": "End & Final",
 "o": [
 {
@@ -1690,33 +1605,6 @@
 "x": "The size of bacteria ranges from 0.2 to 8 micrometres (microns)."
 },
 {
-"id": "f2e-mc-92",
-"lec": "micro-1",
-"src": "final",
-"q": "Antigenic part of gram negative bacteria cell wall is:",
-"tag": "End & Final",
-"o": [
-{
-"l": "A",
-"t": "Lipid A"
-},
-{
-"l": "B",
-"t": "Outer membrane"
-},
-{
-"l": "C",
-"t": "O-antigen"
-},
-{
-"l": "D",
-"t": "Porin channel"
-}
-],
-"a": "C",
-"x": "The O antigen (somatic antigen) is the antigenic part of the Gram negative cell wall, while lipid A is its endotoxin part."
-},
-{
 "id": "f2e-mc-94",
 "lec": "micro-1",
 "src": "final",
@@ -1738,33 +1626,6 @@
 ],
 "a": "A",
 "x": "Porin channels are found only in the outer membrane of Gram negative bacteria."
-},
-{
-"id": "f2e-mc-96",
-"lec": "micro-1",
-"src": "final",
-"q": "A Capsule is a...layer lying outside the bacterial cell and can be found in both gram-positive and gram- negative bacteria:",
-"tag": "End & Final",
-"o": [
-{
-"l": "A",
-"t": "Lipopolysaccharide layer"
-},
-{
-"l": "B",
-"t": "Polysaccharide"
-},
-{
-"l": "C",
-"t": "Phospholipid"
-},
-{
-"l": "D",
-"t": "Peptidoglycan"
-}
-],
-"a": "B",
-"x": "The capsule is a polysaccharide layer lying outside the bacterial cell wall, and it can be found in both Gram positive and Gram negative bacteria."
 },
 {
 "id": "f2e-mc-97",
@@ -1852,37 +1713,10 @@
 "x": "The capsule is a virulence factor: it masks the sites macrophages attach to, so the bacterium resists phagocytosis."
 },
 {
-"id": "azza-mcq-4",
-"lec": "micro-1",
-"src": "azza",
-"q": "Which one of the following is a character of prokaryotic chromosomes?",
-"tag": "End Module",
-"o": [
-{
-"l": "A",
-"t": "They typically single strand"
-},
-{
-"l": "B",
-"t": "It is one complete DNA molecule."
-},
-{
-"l": "C",
-"t": "They are associated with nuclear membrane."
-},
-{
-"l": "D",
-"t": "A molecule of RNA found in bacterial cells"
-}
-],
-"a": "B",
-"x": "A prokaryote has one single circular chromosome and no nuclear membrane."
-},
-{
 "id": "azza-mcq-5",
 "lec": "micro-1",
 "src": "azza",
-"q": "Which is true regarding bacteria ?",
+"q": "Which is true regarding bacteria?",
 "tag": "End Module",
 "o": [
 {
@@ -2014,33 +1848,10 @@
 "x": "Ribosomes (70S) sit in the cytoplasm; the membrane, LPS, outer membrane and peptidoglycan are wall and membrane parts."
 },
 {
-"id": "azza-mcq-123",
-"lec": "micro-1",
-"src": "azza",
-"q": "Which of the following in the bacteria cell act as antiphagocytic",
-"tag": "End Module",
-"o": [
-{
-"l": "A",
-"t": "Cell wall"
-},
-{
-"l": "B",
-"t": "Cell membrane"
-},
-{
-"l": "C",
-"t": "Capsule"
-}
-],
-"a": "C",
-"x": "The capsule is antiphagocytic: it masks the sites macrophages attach to."
-},
-{
 "id": "azza-mcq-135",
 "lec": "micro-1",
 "src": "azza",
-"q": "If you stain a Bacillus anthrax by Gram stain Through the microscope, the violet that appear due to stain of",
+"q": "When Bacillus anthracis is stained by Gram stain, the violet color seen under the microscope is due to staining of the:",
 "tag": "End Module",
 "o": [
 {
@@ -2057,38 +1868,11 @@
 },
 {
 "l": "D",
-"t": "Impossible to"
+"t": "Impossible to tell"
 }
 ],
 "a": "A",
 "x": "Gram-positive cells keep the violet because of their thick peptidoglycan cell wall."
-},
-{
-"id": "azza-mcq-140",
-"lec": "micro-1",
-"src": "azza",
-"q": "Bacillus anthracis it has which of the following",
-"tag": "End Module",
-"o": [
-{
-"l": "A",
-"t": "An endotoxin"
-},
-{
-"l": "B",
-"t": "Outer membrane"
-},
-{
-"l": "C",
-"t": "Peptide capsule"
-},
-{
-"l": "D",
-"t": "Teichoic acid in its cell membrane"
-}
-],
-"a": "C",
-"x": "Bacillus anthracis is the exception: its capsule is polypeptide, not polysaccharide."
 },
 {
 "id": "azza-mcq-145",
@@ -2214,20 +1998,6 @@
 ]
 },
 {
-"id": "azza-enum-18",
-"lec": "micro-1",
-"src": "azza",
-"q": "Pili type?",
-"tag": "End Module",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Ordinary pili",
-"Sex pili"
-]
-},
-{
 "id": "azza-enum-19",
 "lec": "micro-1",
 "src": "azza",
@@ -2254,7 +2024,7 @@
 "a": "",
 "ma": [
 "Ordinary pili Function: adherence of bacteria to specific human cell receptor",
-"Sex pili Function: responsible for conjugation in gene transfere"
+"Sex pili Function: responsible for conjugation in gene transfer"
 ]
 },
 {
@@ -2327,7 +2097,7 @@
 "o": [],
 "a": "",
 "ma": [
-"Chromsome",
+"Chromosome",
 "Ribosome",
 "Plasmid"
 ]
@@ -2601,7 +2371,7 @@
 },
 {
 "l": "C",
-"t": "Bast stage for antibiotic action"
+"t": "Best stage for antibiotic action"
 },
 {
 "l": "D",
@@ -2610,33 +2380,6 @@
 ],
 "a": "A",
 "x": "In the lag phase the bacteria adapt to the new environment by forming new enzymes and molecules, with no cell division yet."
-},
-{
-"id": "f2e-mc-36",
-"lec": "micro-2",
-"src": "final",
-"q": "Fastest bacterial growth on bacterial growth curve at:",
-"tag": "End & Final",
-"o": [
-{
-"l": "A",
-"t": "Lag phase"
-},
-{
-"l": "B",
-"t": "Log phase"
-},
-{
-"l": "C",
-"t": "Stationary phase"
-},
-{
-"l": "D",
-"t": "Decline phase"
-}
-],
-"a": "B",
-"x": "The fastest growth is in the log (exponential) phase, where rapid cell division occurs in the presence of abundant nutrients."
 },
 {
 "id": "f2e-mc-37",
@@ -2701,7 +2444,7 @@
 "o": [
 {
 "l": "A",
-"t": "Miosis"
+"t": "Meiosis"
 },
 {
 "l": "B",
@@ -2820,7 +2563,8 @@
 "t": "Bacteria enter"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "The phage injects only its nucleic acid into the bacterium; its protein coat stays outside."
 },
 {
 "id": "f2e-mc-45",
@@ -2985,33 +2729,6 @@
 "x": "Transformation is the uptake of a naked free piece of DNA released from a donor bacterium by a recipient bacterium from the surrounding medium."
 },
 {
-"id": "f2e-mc-51",
-"lec": "micro-2",
-"src": "final",
-"q": "Transfer DNA by virus:",
-"tag": "End & Final",
-"o": [
-{
-"l": "A",
-"t": "Transcytosis"
-},
-{
-"l": "B",
-"t": "Transformation"
-},
-{
-"l": "C",
-"t": "Conjugation"
-},
-{
-"l": "D",
-"t": "Transduction"
-}
-],
-"a": "D",
-"x": "Transduction is transfer of bacterial DNA by a bacteriophage (bacterial virus), which acts as the carrier between bacteria."
-},
-{
 "id": "f2e-mc-53",
 "lec": "micro-2",
 "src": "final",
@@ -3029,10 +2746,6 @@
 {
 "l": "C",
 "t": "F+,F-"
-},
-{
-"l": "D",
-"t": "F-,F+"
 }
 ],
 "a": "A",
@@ -3064,33 +2777,6 @@
 ],
 "a": "B",
 "x": "An F- bacterium lacks the F-plasmid and therefore the tra gene that codes for the sex pilus, so it cannot initiate conjugation."
-},
-{
-"id": "f2e-mc-55",
-"lec": "micro-2",
-"src": "final",
-"q": "Which of the following is a character of conjugation?",
-"tag": "End & Final",
-"o": [
-{
-"l": "A",
-"t": "Requires sex pilus extend from surface of cell"
-},
-{
-"l": "B",
-"t": "Involves an important C factor"
-},
-{
-"l": "C",
-"t": "It is an artificial genetic engineering techniquie"
-},
-{
-"l": "D",
-"t": "Involves both lytic and lysogenic phage"
-}
-],
-"a": "A",
-"x": "Conjugation requires a sex pilus extending from the surface of the donor cell, which acts as the bridge for transfer of DNA to the recipient."
 },
 {
 "id": "f2e-mc-56",
@@ -3132,11 +2818,11 @@
 },
 {
 "l": "B",
-"t": "Virulence structure transfers only to new cell and missed from donner cell."
+"t": "Virulence structure transfers only to new cell and lost from the donor cell."
 },
 {
 "l": "C",
-"t": "Virulence structure transferred and also donner cell still have it"
+"t": "Virulence structure transferred and also donor cell still have it"
 },
 {
 "l": "D",
@@ -3200,7 +2886,7 @@
 "id": "f2e-mc-85",
 "lec": "micro-2",
 "src": "final",
-"q": "Transfere of bacterial gene through formation of sex pilus is called:",
+"q": "Transfer of bacterial gene through formation of sex pilus is called:",
 "tag": "End & Final",
 "o": [
 {
@@ -3550,7 +3236,7 @@
 "id": "azza-enum-5",
 "lec": "micro-2",
 "src": "azza",
-"q": "Enumerate different mechanisms of horizontal gene transfere?",
+"q": "Enumerate different mechanisms of horizontal gene transfer?",
 "tag": "End Module",
 "w": 1,
 "o": [],
@@ -3649,7 +3335,7 @@
 "Transfer chromosome — Transformation: Yes | Conjugation: Yes",
 "Require sex pili — Transformation: No | Conjugation: Yes",
 "Transfer through media — Transformation: Yes | Conjugation: No",
-"Easley destroyed — Transformation: Yes | Conjugation: No"
+"Easily destroyed — Transformation: Yes | Conjugation: No"
 ],
 "tbl": {
 "h": [
@@ -3679,7 +3365,7 @@
 "No"
 ],
 [
-"Easley destroyed",
+"Easily destroyed",
 "Yes",
 "No"
 ]
@@ -3766,7 +3452,7 @@
 },
 {
 "l": "C",
-"t": "All of the above"
+"t": "Ribosomes"
 },
 {
 "l": "D",
@@ -3839,37 +3525,6 @@
 "x": "Both capsule and pili act as virulence factors: the capsule prevents phagocytosis and the ordinary pili attach the bacterium to host cells, whereas flagella are for motility."
 },
 {
-"id": "f2e-mc-67",
-"lec": "micro-3",
-"src": "final",
-"q": "Select all the important virulence factors which help in bacterial adhesion:",
-"tag": "End & Final",
-"o": [
-{
-"l": "A",
-"t": "enzymes"
-},
-{
-"l": "B",
-"t": "Exotoxins and endotoxins"
-},
-{
-"l": "C",
-"t": "Pili/ fimbriae"
-},
-{
-"l": "D",
-"t": "Capsules"
-},
-{
-"l": "E",
-"t": "All the above"
-}
-],
-"a": "C",
-"x": "Pili (fimbriae) are the adherence virulence factors: the ordinary pili attach the bacterium to specific receptors on host cells."
-},
-{
 "id": "f2e-mc-69",
 "lec": "micro-3",
 "src": "final",
@@ -3924,37 +3579,6 @@
 "x": "Penicillin and cephalosporin are beta-lactam drugs that inhibit bacterial cell wall synthesis."
 },
 {
-"id": "azza-mcq-89",
-"lec": "micro-3",
-"src": "azza",
-"q": "The antibiotic acting on cell wall is:",
-"tag": "End Module",
-"o": [
-{
-"l": "A",
-"t": "Aminoglycoside"
-},
-{
-"l": "B",
-"t": "Penicillin"
-},
-{
-"l": "C",
-"t": "Tetracycline"
-},
-{
-"l": "D",
-"t": "Rifampicin"
-},
-{
-"l": "E",
-"t": "Chloramphenicol"
-}
-],
-"a": "B",
-"x": "Peptidoglycan exists only in bacteria, so the cell wall is the target of penicillins and cephalosporins."
-},
-{
 "id": "azza-mcq-15",
 "lec": "micro-3",
 "src": "azza",
@@ -3978,7 +3602,8 @@
 "t": "Aminoglycosides."
 }
 ],
-"a": "D"
+"a": "D",
+"x": "Aminoglycosides act on the 30S ribosome and stop protein synthesis. Beta-lactams act on the cell wall, polymyxin on the membrane."
 },
 {
 "id": "azza-mcq-21",
@@ -4008,13 +3633,14 @@
 "t": "Invasion"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "Adhesion is the attachment of microorganisms to the cells, for example by pili. Invasion comes after it."
 },
 {
 "id": "azza-mcq-22",
 "lec": "micro-3",
 "src": "azza",
-"q": "Young female complain of urinary tract infection Urine sample is taken and the result showed positive culture for one flora that normally inhabit skin In this situation we call this bacteria….",
+"q": "A young female has a urinary tract infection. Her urine culture grew a bacterium that normally lives on the skin. In this situation the bacterium is called:",
 "tag": "Final only",
 "o": [
 {
@@ -4031,16 +3657,17 @@
 },
 {
 "l": "D",
-"t": "Non"
+"t": "None of these"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "Normal flora that causes disease when conditions change, here by reaching another site, is called opportunistic."
 },
 {
 "id": "azza-mcq-23",
 "lec": "micro-3",
 "src": "azza",
-"q": "Young female complain of urinary tract infection Urine sample is taken and the result showed positive culture for one flora that normally inhabit skin In this situation we call this infection….",
+"q": "A young female has a urinary tract infection. Her urine culture grew a bacterium that normally lives on the skin. In this situation the infection is called:",
 "tag": "Final only",
 "o": [
 {
@@ -4049,7 +3676,7 @@
 },
 {
 "l": "B",
-"t": "Airborn"
+"t": "Airborne"
 },
 {
 "l": "C",
@@ -4060,13 +3687,14 @@
 "t": "Sexually"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "The infection comes from the patient's own flora, so it is endogenous."
 },
 {
 "id": "azza-mcq-24",
 "lec": "micro-3",
 "src": "azza",
-"q": "Young female complain of urinary tract infection Urine sample is taken and the result showed positive culture for one flora that normally inhabit skin In this the cause of the condition due to….",
+"q": "A young female has a urinary tract infection. Her urine culture grew a bacterium that normally lives on the skin. The cause of this condition is:",
 "tag": "Final only",
 "o": [
 {
@@ -4079,10 +3707,11 @@
 },
 {
 "l": "C",
-"t": "Bacteria easly transferred"
+"t": "Bacteria easily transferred"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "The bacterium is harmless on the skin; it caused infection because it left its normal site and reached the urinary tract."
 },
 {
 "id": "azza-mcq-25",
@@ -4097,14 +3726,15 @@
 },
 {
 "l": "B",
-"t": "You must wear gloves and then remove it after carung"
+"t": "You must wear gloves and then remove it after caring"
 },
 {
 "l": "C",
 "t": "The distance will not protect you search another method to be protected"
 }
 ],
-"a": "C"
+"a": "C",
+"x": "Airborne particles stay suspended and travel long distances, so the 2-metre distance that helps against droplets does not protect you."
 },
 {
 "id": "azza-mcq-26",
@@ -4130,7 +3760,8 @@
 "t": "B and C"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "Particles larger than 5 µm are droplets. They travel up to about 2 metres and can also spread by contact."
 },
 {
 "id": "azza-mcq-27",
@@ -4152,7 +3783,8 @@
 "t": "Bacteria have pili"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "This is antigenic variation: the bacterium changes its surface antigens, so the immune system no longer recognises it."
 },
 {
 "id": "azza-mcq-28",
@@ -4174,7 +3806,8 @@
 "t": "Live only on external surface of the body"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "Flora is usually harmless, but it can cause disease when immunity drops or when it leaves its normal site."
 },
 {
 "id": "azza-mcq-29",
@@ -4197,10 +3830,11 @@
 },
 {
 "l": "D",
-"t": "Opportuinistic bacteria"
+"t": "Opportunistic bacteria"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "Saprophytic bacteria live free in nature and do not depend on a living host."
 },
 {
 "id": "azza-mcq-30",
@@ -4222,7 +3856,8 @@
 "t": "droplet"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "A zoonotic disease is one transmitted from animals to humans."
 },
 {
 "id": "azza-mcq-31",
@@ -4248,13 +3883,14 @@
 "t": "A and B"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "Particles smaller than 5 µm stay in the air (airborne), and the answer key adds contact."
 },
 {
 "id": "azza-mcq-33",
 "lec": "micro-3",
 "src": "azza",
-"q": "The presence of Staphylococcus epidermidis on healthy skin without causing disease This is an example of which one of the following?",
+"q": "The presence of Staphylococcus epidermidis on healthy skin without causing disease. This is an example of which one of the following?",
 "tag": "Final only",
 "o": [
 {
@@ -4274,33 +3910,8 @@
 "t": "Opportunism"
 }
 ],
-"a": "C"
-},
-{
-"id": "azza-mcq-87",
-"lec": "micro-3",
-"src": "azza",
-"q": "The aminoglycosides are a very active group of antibacterial agents that can be used topical and systemic. Which of the following describes its mode of action?",
-"tag": "Final only",
-"o": [
-{
-"l": "A",
-"t": "Disruption of cytoplasmic membrane function"
-},
-{
-"l": "B",
-"t": "Inhibition of bacterial cell wall synthesis"
-},
-{
-"l": "C",
-"t": "Inhibition of bacterial DNA gyrase"
-},
-{
-"l": "D",
-"t": "Inhibition of protein synthesis"
-}
-],
-"a": "D"
+"a": "C",
+"x": "Staphylococcus epidermidis living on healthy skin without causing disease is normal flora."
 },
 {
 "id": "azza-mcq-132",
@@ -4330,13 +3941,14 @@
 "t": "Sporulation"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "An efflux pump throws the antibiotic out of the cell. Conjugation only passes resistance genes on."
 },
 {
 "id": "azza-mcq-136",
 "lec": "micro-3",
 "src": "azza",
-"q": "Antibiotic that contains a B-lactam ring in its structure is which of the following",
+"q": "Antibiotic that contains a β-lactam ring in its structure is which of the following",
 "tag": "Final only",
 "o": [
 {
@@ -4356,7 +3968,8 @@
 "t": "Penicillin"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "Penicillins have a β-lactam ring, like cephalosporins. Vancomycin also acts on the wall but has no β-lactam ring."
 },
 {
 "id": "azza-mcq-137",
@@ -4378,7 +3991,8 @@
 "t": "Tetracycline"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "Vancomycin blocks cell wall synthesis. Ciprofloxacin acts on DNA and tetracycline on the ribosome."
 },
 {
 "id": "azza-enum-6",
@@ -4462,14 +4076,14 @@
 "id": "azza-enum-23",
 "lec": "micro-3",
 "src": "azza",
-"q": "Mode of infection transmit ion?",
+"q": "Mode of infection transmission?",
 "tag": "Final only",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
 "Contact transmission",
-"Resoiratory route ( droplet and airborne)",
+"Respiratory route ( droplet and airborne)",
 "Food and drink",
 "Blood borne spread",
 "Zoonotic disease"
@@ -4615,20 +4229,20 @@
 "id": "azza-cmp-11",
 "lec": "micro-3",
 "src": "azza",
-"q": "Compare between Airborne transmition and Droplet.",
+"q": "Compare between Airborne transmission and Droplet.",
 "tag": "Final only",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Size of particle — Airborne transmition: Smaller than 5um | Droplet: Larger than 5um",
-"Distance travel — Airborne transmition: Suspended in air for long time and travel for long distance | Droplet: Can travel up to 2 meters",
-"Easy control — Airborne transmition: no | Droplet: yes"
+"Size of particle — Airborne transmission: Smaller than 5um | Droplet: Larger than 5um",
+"Distance travel — Airborne transmission: Suspended in air for long time and travel for long distance | Droplet: Can travel up to 2 meters",
+"Easy control — Airborne transmission: no | Droplet: yes"
 ],
 "tbl": {
 "h": [
 "Feature",
-"Airborne transmition",
+"Airborne transmission",
 "Droplet"
 ],
 "r": [
@@ -4654,7 +4268,7 @@
 "id": "azza-mcq-34",
 "lec": "micro-4",
 "src": "azza",
-"q": "Which one of the following bacteria have coagulase and protein A as virulence factors?",
+"q": "Which one of the following bacteria has coagulase and protein A as virulence factors?",
 "tag": "Final only",
 "o": [
 {
@@ -4678,7 +4292,8 @@
 "t": "Neisseria."
 }
 ],
-"a": "A"
+"a": "A",
+"x": "Coagulase and protein A both belong to Staphylococcus aureus."
 },
 {
 "id": "azza-mcq-35",
@@ -4704,7 +4319,8 @@
 "t": "M protein"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "M protein belongs to Streptococcus pyogenes. The cell wall protein of S. aureus is protein A."
 },
 {
 "id": "azza-mcq-36",
@@ -4734,13 +4350,14 @@
 "t": "Streptococcus pyogenes."
 }
 ],
-"a": "A"
+"a": "A",
+"x": "S. aureus makes the enterotoxin in the food before it is eaten, so the toxin is preformed."
 },
 {
 "id": "azza-mcq-37",
 "lec": "micro-4",
 "src": "azza",
-"q": "Culture of the pus from the lesion is grown on blood agar plates are beta hemolytic and produce a gold pigment catalase-positive Which of the following organisms is MOST likely the cause of this patient’s infection?",
+"q": "Pus from a lesion is cultured on blood agar. The colonies are beta-hemolytic with a golden pigment, and they are catalase positive. Which of the following organisms is MOST likely the cause of this infection?",
 "tag": "Final only",
 "o": [
 {
@@ -4760,7 +4377,8 @@
 "t": "Staphylococcus epidermidis."
 }
 ],
-"a": "C"
+"a": "C",
+"x": "Catalase positive means Staphylococcus, and beta-hemolysis with a golden pigment means S. aureus."
 },
 {
 "id": "azza-mcq-38",
@@ -4783,14 +4401,15 @@
 },
 {
 "l": "D",
-"t": "B-hemolytic on blood agar"
+"t": "β-hemolytic on blood agar"
 },
 {
 "l": "E",
 "t": "Ferment mannitol on mannitol salt agar"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "S. aureus is coagulase positive; this is what separates it from the other staphylococci."
 },
 {
 "id": "azza-mcq-39",
@@ -4813,14 +4432,15 @@
 },
 {
 "l": "D",
-"t": "Non B-hemolytic on blood agar"
+"t": "Non β-hemolytic on blood agar"
 },
 {
 "l": "E",
 "t": "Not ferment mannitol on mannitol salt agar"
 }
 ],
-"a": "C"
+"a": "C",
+"x": "S. epidermidis is coagulase negative; only S. aureus is coagulase positive."
 },
 {
 "id": "azza-mcq-40",
@@ -4850,7 +4470,8 @@
 "t": "Skin infections"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "Gas gangrene is caused by Clostridium perfringens."
 },
 {
 "id": "azza-mcq-41",
@@ -4876,7 +4497,8 @@
 "t": "E.coli"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "SSSS is caused by the exfoliative toxin of S. aureus."
 },
 {
 "id": "azza-mcq-42",
@@ -4902,13 +4524,14 @@
 "t": "Skin infections"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "Skin infections are pyogenic (from invasion). Toxic shock, SSSS and food poisoning are caused by toxins."
 },
 {
 "id": "azza-mcq-43",
 "lec": "micro-4",
 "src": "azza",
-"q": "An 11-year-old boy develops a mild fever and pain in his upper arm Culture from the lesion yields Gram-positive cocci. A test shows that the organism is a Staphylococcus and not a Streptococcus. Based on this information, you know the organism is which one of the following?",
+"q": "An 11-year-old boy develops a mild fever and pain in his upper arm. Culture from the lesion yields Gram-positive cocci. A test shows that the organism is a Staphylococcus and not a Streptococcus. Based on this information, you know the organism is which one of the following?",
 "tag": "Final only",
 "o": [
 {
@@ -4932,7 +4555,8 @@
 "t": "Catalase positive."
 }
 ],
-"a": "E"
+"a": "E",
+"x": "Catalase separates the two: staphylococci are catalase positive and streptococci are negative."
 },
 {
 "id": "azza-mcq-45",
@@ -4951,20 +4575,21 @@
 },
 {
 "l": "C",
-"t": "Streptococcus pyogens from Staphylococcus aureus"
+"t": "Streptococcus pyogenes from Staphylococcus aureus"
 },
 {
 "l": "D",
-"t": "Streptococcus pyogens from Enterococcus faecalis"
+"t": "Streptococcus pyogenes from Enterococcus faecalis"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "Both are catalase positive staphylococci; S. aureus is coagulase positive and S. epidermidis is negative."
 },
 {
 "id": "azza-mcq-46",
 "lec": "micro-4",
 "src": "azza",
-"q": "Protein A characterized by all except",
+"q": "Protein A is characterized by all of the following except:",
 "tag": "Final only",
 "o": [
 {
@@ -4984,13 +4609,14 @@
 "t": "one virulence factor"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "Protein A is a cell wall virulence factor that protects S. aureus from being killed. It is not used for classification."
 },
 {
 "id": "azza-mcq-56",
 "lec": "micro-4",
 "src": "azza",
-"q": "Seven medical students diagnosed with staphyloccal food poison choose right from the following",
+"q": "Seven medical students diagnosed with staphylococcal food poison choose right from the following",
 "tag": "Final only",
 "o": [
 {
@@ -5006,7 +4632,8 @@
 "t": "They eat koshari contain enterotoxin"
 }
 ],
-"a": "C"
+"a": "C",
+"x": "Staphylococcal food poisoning comes from the preformed enterotoxin in the food, not from the bacteria themselves."
 },
 {
 "id": "azza-mcq-72",
@@ -5032,7 +4659,8 @@
 "t": "Toxic shock syndrome toxin"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "Exfoliative toxin splits the skin and causes SSSS."
 },
 {
 "id": "azza-mcq-108",
@@ -5058,7 +4686,8 @@
 "t": "Cellulitis"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "In the lectures cellulitis goes with Streptococcus pyogenes, while S. aureus gives localized infections."
 },
 {
 "id": "azza-mcq-110",
@@ -5077,36 +4706,15 @@
 },
 {
 "l": "C",
-"t": "Exofoliaitive"
+"t": "Exfoliative toxin"
 },
 {
 "l": "D",
 "t": "Neurotoxin"
 }
 ],
-"a": "B"
-},
-{
-"id": "azza-mcq-126",
-"lec": "micro-4",
-"src": "azza",
-"q": "Which of the following bacteria is coagulase test positive",
-"tag": "Final only",
-"o": [
-{
-"l": "A",
-"t": "Staph epidermedis"
-},
-{
-"l": "B",
-"t": "Staph aureus"
-},
-{
-"l": "C",
-"t": "Staph saprophyticus"
-}
-],
-"a": "B"
+"a": "B",
+"x": "The enterotoxin is already formed in the food before it is eaten."
 },
 {
 "id": "azza-mcq-127",
@@ -5125,10 +4733,11 @@
 },
 {
 "l": "C",
-"t": "Exofoliative toxin"
+"t": "Exfoliative toxin"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "Coagulase converts fibrinogen to fibrin, which is deposited around the bacteria."
 },
 {
 "id": "azza-mcq-133",
@@ -5147,10 +4756,11 @@
 },
 {
 "l": "C",
-"t": "Neisseria meningitides"
+"t": "Neisseria meningitidis"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "Bubbles with hydrogen peroxide mean catalase positive. Staphylococci are positive; streptococci are negative."
 },
 {
 "id": "azza-mcq-139",
@@ -5176,13 +4786,14 @@
 "t": "Transformation"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "S. aureus produces β-lactamase (penicillinase), which destroys penicillin."
 },
 {
 "id": "azza-mcq-151",
 "lec": "micro-4",
 "src": "azza",
-"q": "A 21 year newly married woman developed sever vomiting fever low blood pressure and occasionaly she had menstrual cycle . At the time she seek medical advice, the condition may be due to",
+"q": "A 21-year-old woman developed severe vomiting, fever and low blood pressure during her menstrual period. The condition may be due to:",
 "tag": "Final only",
 "o": [
 {
@@ -5191,7 +4802,7 @@
 },
 {
 "l": "B",
-"t": "Protien antigen"
+"t": "Protein antigen"
 },
 {
 "l": "C",
@@ -5202,7 +4813,8 @@
 "t": "Exotoxins released from bacteria and have protease action"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "This is toxic shock syndrome: the toxin of S. aureus releases large amounts of immune mediators, giving fever, vomiting and low blood pressure."
 },
 {
 "id": "azza-mcq-171",
@@ -5225,10 +4837,11 @@
 },
 {
 "l": "D",
-"t": "Exofoliative toxin"
+"t": "Exfoliative toxin"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "Coagulase forms fibrin around the bacteria, which walls the infection off as an abscess."
 },
 {
 "id": "azza-enum-30",
@@ -5258,7 +4871,7 @@
 "a": "",
 "ma": [
 "Osteomyelitis",
-"Abcess",
+"Abscess",
 "Septicemia"
 ]
 },
@@ -5391,9 +5004,9 @@
 "o": [],
 "a": "",
 "ma": [
-"Catalas positive — S.aureus: YES | S.epidermidis: YES",
+"Catalase positive — S.aureus: YES | S.epidermidis: YES",
 "Coagulase positive — S.aureus: YES | S.epidermidis: NO",
-"B-hemolytic on blood agar — S.aureus: YES | S.epidermidis: NO",
+"β-hemolytic on blood agar — S.aureus: YES | S.epidermidis: NO",
 "Ferment mannitol sugar — S.aureus: YES | S.epidermidis: NO"
 ],
 "tbl": {
@@ -5404,7 +5017,7 @@
 ],
 "r": [
 [
-"Catalas positive",
+"Catalase positive",
 "YES",
 "YES"
 ],
@@ -5414,7 +5027,7 @@
 "NO"
 ],
 [
-"B-hemolytic on blood agar",
+"β-hemolytic on blood agar",
 "YES",
 "NO"
 ],
@@ -5454,7 +5067,8 @@
 "t": "Enterococcus faecalis"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "Beta-hemolytic Gram-positive cocci that are catalase negative, from impetigo, are Streptococcus pyogenes."
 },
 {
 "id": "azza-mcq-48",
@@ -5480,7 +5094,8 @@
 "t": "Pathogenic staph aureus"
 }
 ],
-"a": "C"
+"a": "C",
+"x": "Streptococcal toxic shock syndrome is caused by pyrogenic exotoxins A and C. Exotoxin B goes with necrotizing fasciitis."
 },
 {
 "id": "azza-mcq-107",
@@ -5506,7 +5121,8 @@
 "t": "E.coli"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "Pyoderma (impetigo) is a skin infection by Streptococcus pyogenes."
 },
 {
 "id": "azza-mcq-122",
@@ -5532,7 +5148,8 @@
 "t": "Bacillus"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "Puerperal sepsis is caused by Streptococcus pyogenes."
 },
 {
 "id": "azza-mcq-124",
@@ -5558,18 +5175,19 @@
 "t": "Bacillus"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "Of these choices, the answer key gives Streptococcus pyogenes as the cause of acute bacterial endocarditis."
 },
 {
 "id": "azza-mcq-152",
 "lec": "micro-5",
 "src": "azza",
-"q": "The synthesis of erythrogenic toxin by specific strains of group A Streptococcus can lead to",
+"q": "The erythrogenic toxin made by some strains of group A Streptococcus can lead to:",
 "tag": "Final only",
 "o": [
 {
 "l": "A",
-"t": "Appearance of strawberry red bumby tounge"
+"t": "Appearance of strawberry red bumby tongue"
 },
 {
 "l": "B",
@@ -5584,13 +5202,14 @@
 "t": "A & B"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "Erythrogenic toxin causes scarlet fever, with its strawberry tongue, and can cause toxic shock syndrome. SSSS is staphylococcal."
 },
 {
 "id": "azza-mcq-168",
 "lec": "micro-5",
 "src": "azza",
-"q": "What are the different infections caused by Group A Streptococcus spp :Select all the Incorrect answers",
+"q": "Which of the following is NOT one of the infections caused by Group A Streptococcus?",
 "tag": "Final only",
 "o": [
 {
@@ -5610,7 +5229,8 @@
 "t": "Meningitis"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "Pharyngitis, impetigo and scarlet fever are all caused by Group A Streptococcus; meningitis is not one of its infections here."
 },
 {
 "id": "azza-mcq-169",
@@ -5621,7 +5241,7 @@
 "o": [
 {
 "l": "A",
-"t": "M protien"
+"t": "M protein"
 },
 {
 "l": "B",
@@ -5636,7 +5256,8 @@
 "t": "Endotoxins"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "Endotoxin is found only in Gram-negative bacteria, and S. pyogenes is Gram-positive."
 },
 {
 "id": "azza-mcq-172",
@@ -5662,7 +5283,8 @@
 "t": "Four types enzyme"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "Streptodornase (DNase) has four types, A to D. It makes pus less viscous by digesting DNA; streptokinase is the one that digests fibrin."
 },
 {
 "id": "azza-cmp-7",
@@ -5840,7 +5462,7 @@
 },
 {
 "l": "E",
-"t": "Streptococci M protein."
+"t": "Capsule."
 }
 ],
 "a": "B",
@@ -6004,7 +5626,8 @@
 "t": "Clostridium botulinum"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "Endotoxin belongs to Gram-negative bacteria, and Neisseria meningitidis is the only Gram-negative choice."
 },
 {
 "id": "azza-mcq-50",
@@ -6030,7 +5653,8 @@
 "t": "oxidase"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "Neisseria are oxidase positive, and this is the key test."
 },
 {
 "id": "azza-mcq-51",
@@ -6056,13 +5680,14 @@
 "t": "Elevated glucose, elevated protein"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "In bacterial meningitis the CSF shows high protein and low glucose."
 },
 {
 "id": "azza-mcq-52",
 "lec": "micro-6",
 "src": "azza",
-"q": "Neisseria meningitides can be transmitted by:",
+"q": "Neisseria meningitidis can be transmitted by:",
 "tag": "Final only",
 "o": [
 {
@@ -6082,7 +5707,8 @@
 "t": "droplet."
 }
 ],
-"a": "D"
+"a": "D",
+"x": "The meningococcus spreads by respiratory droplets."
 },
 {
 "id": "azza-mcq-53",
@@ -6101,10 +5727,11 @@
 },
 {
 "l": "C",
-"t": "Gram negative cocci intra extra cellular"
+"t": "Gram negative diplococci, inside and outside the cells"
 }
 ],
-"a": "C"
+"a": "C",
+"x": "Neisseria meningitidis appears in CSF as Gram-negative diplococci, inside and outside the pus cells."
 },
 {
 "id": "azza-mcq-119",
@@ -6130,7 +5757,8 @@
 "t": "Klebsiella"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "Neisseria is oxidase positive; Salmonella, E. coli and Klebsiella are oxidase negative."
 },
 {
 "id": "azza-mcq-153",
@@ -6152,13 +5780,14 @@
 "t": "Streptococcus pyogenes"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "Neisseria causes disease by its capsule and endotoxin, not by secreted toxins. Clostridium tetani and S. pyogenes secrete exotoxins."
 },
 {
 "id": "azza-mcq-156",
 "lec": "micro-6",
 "src": "azza",
-"q": "Which of the following bacterial components in N.meningitidis is responsible for disease production",
+"q": "Which of the following is the most important virulence factor of N. meningitidis?",
 "tag": "Final only",
 "o": [
 {
@@ -6178,7 +5807,8 @@
 "t": "Outer membrane"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "The capsule is antiphagocytic and is the main virulence factor of the meningococcus."
 },
 {
 "id": "azza-mcq-157",
@@ -6204,7 +5834,8 @@
 "t": "Outer membrane"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "The capsular polysaccharide divides N. meningitidis into serogroups such as A, B, C, Y and W135."
 },
 {
 "id": "azza-mcq-158",
@@ -6219,7 +5850,7 @@
 },
 {
 "l": "B",
-"t": "Clostridium perfringenes"
+"t": "Clostridium perfringens"
 },
 {
 "l": "C",
@@ -6230,7 +5861,8 @@
 "t": "Neisseria gonorrhoeae"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "All Neisseria species are oxidase positive."
 },
 {
 "id": "azza-mcq-165",
@@ -6256,7 +5888,8 @@
 "t": "A, B, C, X and W135"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "The important serogroups are A, B, C, X, Y and W135."
 },
 {
 "id": "micro-neis-4",
@@ -6308,7 +5941,7 @@
 },
 {
 "l": "E",
-"t": "Neisseria gonorrhea"
+"t": "Neisseria gonorrhoeae"
 }
 ],
 "a": "E",
@@ -6423,10 +6056,10 @@
 "o": [],
 "a": "",
 "ma": [
-"1. Enhances virulence by its antiphagocytic action.",
-"2. Is the antigen that defines the serologic group."
+"They are used in the meningococcal vaccine.",
+"Functions of the capsule: it is antiphagocytic (enhances virulence), and it is the antigen that defines the serologic group."
 ],
-"x": "These four capsular polysaccharides make up the meningococcal vaccine. Note: the Week 4 answer file lists the functions of the capsule instead: 1) it enhances virulence by its antiphagocytic action; 2) it is the antigen that defines the serologic group."
+"x": "These four capsular polysaccharides make up the meningococcal vaccine. The Week 4 answer file lists the functions of the capsule instead, so both are written here."
 },
 {
 "id": "micro-neis-22",
@@ -6530,32 +6163,6 @@
 "x": "Lecture 1: Bacillus is the aerobic spore-former and Clostridium the anaerobic one."
 },
 {
-"id": "azza-mcq-160",
-"lec": "micro-7",
-"src": "azza",
-"q": "Example of zoonotic disease",
-"tag": "Final only",
-"o": [
-{
-"l": "A",
-"t": "Staphylococcus aureus"
-},
-{
-"l": "B",
-"t": "Clostridium perfringenes"
-},
-{
-"l": "C",
-"t": "Streptococcus pneumoniae"
-},
-{
-"l": "D",
-"t": "Bacillus anthrax"
-}
-],
-"a": "D"
-},
-{
 "id": "azza-mcq-147",
 "lec": "micro-7",
 "src": "azza",
@@ -6576,10 +6183,11 @@
 },
 {
 "l": "D",
-"t": "Bacillus anthrax"
+"t": "Bacillus anthracis"
 }
 ],
-"a": "C"
+"a": "C",
+"x": "Skin lesions can come from S. pyogenes, S. aureus or anthrax. E. coli causes urinary, intestinal and neonatal infections."
 },
 {
 "id": "azza-mcq-164",
@@ -6605,7 +6213,8 @@
 "t": "Neisseria gonorrhoeae"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "Clostridium botulinum causes food poisoning (botulism) by its toxin."
 },
 {
 "id": "azza-mcq-58",
@@ -6631,7 +6240,8 @@
 "t": "leprosy"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "Anthrax passes to humans from infected animals."
 },
 {
 "id": "azza-mcq-59",
@@ -6650,14 +6260,15 @@
 },
 {
 "l": "C",
-"t": "Anitoxin"
+"t": "Antitoxin"
 },
 {
 "l": "D",
 "t": "Tetanus toxoid"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "Vaccination with tetanus toxoid gives active immunity before exposure. Antitoxin is for treatment."
 },
 {
 "id": "azza-mcq-60",
@@ -6683,7 +6294,8 @@
 "t": "Gas gangrene"
 }
 ],
-"a": "C"
+"a": "C",
+"x": "Clostridium difficile causes pseudomembranous colitis, usually after antibiotics."
 },
 {
 "id": "azza-mcq-61",
@@ -6709,7 +6321,8 @@
 "t": "Neurotoxin"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "Tetanospasmin is a neurotoxin."
 },
 {
 "id": "azza-mcq-62",
@@ -6720,7 +6333,7 @@
 "o": [
 {
 "l": "A",
-"t": "Yersinis pestis."
+"t": "Yersinia pestis."
 },
 {
 "l": "B",
@@ -6735,13 +6348,14 @@
 "t": "Bacillus anthracis"
 }
 ],
-"a": "C"
+"a": "C",
+"x": "Tetanus toxin blocks the inhibitory mediators, which leaves the muscles in spasm."
 },
 {
 "id": "azza-mcq-64",
 "lec": "micro-7",
 "src": "azza",
-"q": "A bacterium spores when enter the body via a traumatic wound, cause pain, oedema, and cellulitis. Degenerative enzymes produce gas in tissues, crepitations, What is the MOST likely causative organism, the disease and its treatment?",
+"q": "Bacterial spores enter the body through a traumatic wound and cause pain, oedema and cellulitis. Degradative enzymes produce gas in the tissues, with crepitations. What is the MOST likely causative organism, the disease and its treatment?",
 "tag": "Final only",
 "w": 1,
 "o": [],
@@ -6756,7 +6370,7 @@
 "id": "azza-mcq-65",
 "lec": "micro-7",
 "src": "azza",
-"q": "If the Gram stain of the infant’s cerebrospinal fluid contains many polymorphonuclear leukocytes and Gram- negative rods, which of the following organisms is MOST likely causing the infant’s current condition?",
+"q": "The Gram stain of an infant's cerebrospinal fluid shows many polymorphonuclear leukocytes and Gram-negative rods. Which of the following organisms is MOST likely the cause?",
 "tag": "Final only",
 "o": [
 {
@@ -6780,7 +6394,8 @@
 "t": "Escherichia coli."
 }
 ],
-"a": "E"
+"a": "E",
+"x": "E. coli is the only Gram-negative rod among the choices, and it is a known cause of neonatal meningitis."
 },
 {
 "id": "azza-mcq-66",
@@ -6806,13 +6421,14 @@
 "t": "Pseudomembranous colitis"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "Tetanus is caused by a toxin, so antitoxin is given to neutralise it."
 },
 {
 "id": "azza-mcq-67",
 "lec": "micro-7",
 "src": "azza",
-"q": "Your patient is a 30-year-old man with a 2-cm lesion on his arm. ulcerated and formed a black crust (eschar). He works in an abattoir where his job is removing the hide from the cattle. A Gram stain of fluid from the lesion reveals large Grampositive rods. Which one of the following bacteria is MOST likely the cause?",
+"q": "Your patient is a 30-year-old man with a 2-cm lesion on his arm. ulcerated and formed a black crust (eschar). He works in an abattoir where his job is removing the hide from the cattle. A Gram stain of fluid from the lesion reveals large Gram-positive rods. Which one of the following bacteria is MOST likely the cause?",
 "tag": "Final only",
 "o": [
 {
@@ -6836,7 +6452,8 @@
 "t": "Listeria monocytogenes"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "A black eschar in someone who handles hides, with large Gram-positive rods, is cutaneous anthrax."
 },
 {
 "id": "azza-mcq-68",
@@ -6851,14 +6468,15 @@
 },
 {
 "l": "B",
-"t": "Exotoxin.."
+"t": "Neurotoxin."
 },
 {
 "l": "C",
 "t": "Verotoxin."
 }
 ],
-"a": "C"
+"a": "C",
+"x": "Diarrhea followed by anemia and kidney damage is the effect of verotoxin-producing E. coli."
 },
 {
 "id": "azza-mcq-69",
@@ -6888,7 +6506,8 @@
 "t": "Yersinia pseudotuberculosis."
 }
 ],
-"a": "C"
+"a": "C",
+"x": "Thick bloody sputum with a lactose-positive, non-motile, Gram-negative rod and a large capsule is Klebsiella pneumoniae."
 },
 {
 "id": "azza-mcq-103",
@@ -6914,7 +6533,8 @@
 "t": "Gram negative, ferment glucose, lactose fermenter"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "E. coli is a Gram-negative rod that ferments glucose and lactose. It is oxidase negative and a facultative anaerobe."
 },
 {
 "id": "azza-mcq-104",
@@ -6925,22 +6545,23 @@
 "o": [
 {
 "l": "A",
-"t": "K. Pneumonia"
+"t": "K. pneumoniae"
 },
 {
 "l": "B",
-"t": "Staph . Epidermidis"
+"t": "Staph. epidermidis"
 },
 {
 "l": "C",
-"t": "Strept pneumonia"
+"t": "Strept. pneumoniae"
 },
 {
 "l": "D",
 "t": "E.coli"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "Klebsiella pneumoniae is a cause of hospital-acquired (nosocomial) pneumonia."
 },
 {
 "id": "azza-mcq-105",
@@ -6966,7 +6587,8 @@
 "t": "Capsule"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "Uropathic E. coli attaches to the urinary tract by its pili."
 },
 {
 "id": "azza-mcq-106",
@@ -6992,29 +6614,8 @@
 "t": "Strong toxin"
 }
 ],
-"a": "A"
-},
-{
-"id": "azza-mcq-109",
-"lec": "micro-7",
-"src": "azza",
-"q": "Which of the following is treatment of tetanus",
-"tag": "Final only",
-"o": [
-{
-"l": "A",
-"t": "Antitoxin"
-},
-{
-"l": "B",
-"t": "Anticapsule"
-},
-{
-"l": "C",
-"t": "Anti enzyme"
-}
-],
-"a": "A"
+"a": "A",
+"x": "Verotoxin is a cytotoxin: it kills cells."
 },
 {
 "id": "azza-mcq-114",
@@ -7029,7 +6630,7 @@
 },
 {
 "l": "B",
-"t": "Neisseria meningitides"
+"t": "Neisseria meningitidis"
 },
 {
 "l": "C",
@@ -7040,7 +6641,8 @@
 "t": "Bacillus anthracis"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "Bacillus anthracis is a rectangular, spore-forming, Gram-positive bacillus."
 },
 {
 "id": "azza-mcq-117",
@@ -7066,18 +6668,19 @@
 "t": "The cause is Increase of bacteria multiplication"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "Tetanospasmin blocks the release of inhibitory mediators such as glycine, so the muscles stay contracted."
 },
 {
 "id": "azza-mcq-118",
 "lec": "micro-7",
 "src": "azza",
-"q": "Gas gangrene disease usually caused by",
+"q": "In gas gangrene, the gas in the tissues comes from:",
 "tag": "Final only",
 "o": [
 {
 "l": "A",
-"t": "Cl. perfringens exotoxin"
+"t": "Cl. perfringens spores"
 },
 {
 "l": "B",
@@ -7092,7 +6695,8 @@
 "t": "Cl. tetani toxin"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "Clostridium perfringens multiplies in the wound and ferments the sugar in the tissues, which produces the gas."
 },
 {
 "id": "azza-mcq-129",
@@ -7115,10 +6719,11 @@
 },
 {
 "l": "D",
-"t": "Bacillus anthrax"
+"t": "Bacillus anthracis"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "Wool sorter's disease is inhalation (pulmonary) anthrax."
 },
 {
 "id": "azza-mcq-130",
@@ -7140,7 +6745,8 @@
 "t": "Release of endotoxin"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "Tetanospasmin blocks the release of glycine, an inhibitory mediator, which gives spastic paralysis. Blocking acetylcholine is the action of botulinum toxin."
 },
 {
 "id": "azza-mcq-142",
@@ -7166,33 +6772,8 @@
 "t": "From animal to human"
 }
 ],
-"a": "A"
-},
-{
-"id": "azza-mcq-143",
-"lec": "micro-7",
-"src": "azza",
-"q": "An elderly, alcoholic male develops severe, pneumonia. The organism is gram negative bacilli non motile -lactose-fermenter and slim large capsule present . The MOST likely agent is which one of the following",
-"tag": "Final only",
-"o": [
-{
-"l": "A",
-"t": "Klebsiella pneumoniae"
-},
-{
-"l": "B",
-"t": "Bacillus anthrax"
-},
-{
-"l": "C",
-"t": "E.coli"
-},
-{
-"l": "D",
-"t": "Neisseria"
-}
-],
-"a": "A"
+"a": "A",
+"x": "Spores of Clostridium perfringens enter through contaminated wounds."
 },
 {
 "id": "azza-mcq-146",
@@ -7211,14 +6792,15 @@
 },
 {
 "l": "C",
-"t": "Neisseria meningitides"
+"t": "Neisseria meningitidis"
 },
 {
 "l": "D",
 "t": "Clostridium tetani"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "E. coli is an important cause of urinary tract infection."
 },
 {
 "id": "azza-mcq-148",
@@ -7237,10 +6819,11 @@
 },
 {
 "l": "C",
-"t": "Bacillus anthrax"
+"t": "Bacillus anthracis"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "Clostridium tetani causes tetanus, not diarrhea. E. coli and intestinal anthrax can both cause diarrhea."
 },
 {
 "id": "azza-mcq-149",
@@ -7259,40 +6842,15 @@
 },
 {
 "l": "C",
-"t": "Bacillus anthrax"
+"t": "Bacillus anthracis"
 },
 {
 "l": "D",
 "t": "Streptococcus pyogenes"
 }
 ],
-"a": "B"
-},
-{
-"id": "azza-mcq-150",
-"lec": "micro-7",
-"src": "azza",
-"q": "specific neurotoxin Affect peripheral nerve and blocks the release of inhibitory mediators glycine . the bacteria responsible for secretion is",
-"tag": "Final only",
-"o": [
-{
-"l": "A",
-"t": "Clostridium tetani"
-},
-{
-"l": "B",
-"t": "Escherichia coli"
-},
-{
-"l": "C",
-"t": "Bacillus anthrax"
-},
-{
-"l": "D",
-"t": "Streptococcus pyogenes"
-}
-],
-"a": "A"
+"a": "B",
+"x": "E. coli is an important cause of meningitis in newborns."
 },
 {
 "id": "azza-mcq-154",
@@ -7318,7 +6876,8 @@
 "t": "Escherichia coli"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "E. coli is a Gram-negative bacillus. Clostridium is a Gram-positive bacillus and the other two are Gram-positive cocci."
 },
 {
 "id": "azza-mcq-155",
@@ -7344,7 +6903,8 @@
 "t": "Neisseria gonorrhoeae"
 }
 ],
-"a": "B"
+"a": "B",
+"x": "Gas gangrene is caused by Clostridium perfringens."
 },
 {
 "id": "azza-mcq-159",
@@ -7355,7 +6915,7 @@
 "o": [
 {
 "l": "A",
-"t": "Bacillus anthrax"
+"t": "Bacillus anthracis"
 },
 {
 "l": "B",
@@ -7366,7 +6926,8 @@
 "t": "Streptococcus pyogenes"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "Malignant pustule is the skin lesion of cutaneous anthrax."
 },
 {
 "id": "azza-mcq-166",
@@ -7392,7 +6953,8 @@
 "t": "Mosquito bites"
 }
 ],
-"a": "D"
+"a": "D",
+"x": "Anthrax spreads by contact with infected animals, inhalation and ingestion, not by mosquitoes."
 },
 {
 "id": "azza-mcq-167",
@@ -7418,13 +6980,14 @@
 "t": "Cutaneous anthrax"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "The forms of anthrax are cutaneous, inhalation and intestinal."
 },
 {
 "id": "azza-enum-52",
 "lec": "micro-7",
 "src": "azza",
-"q": "Three diseaes caused by E.coli?",
+"q": "Three diseases caused by E.coli?",
 "tag": "Final only",
 "w": 1,
 "o": [],
@@ -9629,37 +9192,6 @@
 "x": "Zoonosis (zoonoses) is the infection transmitted from infected animals to humans, so zoonotic parasites are those transmitted between animals and humans."
 },
 {
-"id": "f2e-pa-3",
-"lec": "para-1",
-"src": "final",
-"q": "Which of the following parasite may be live as a parasite or free-living?",
-"tag": "End & Final 44",
-"o": [
-{
-"l": "A",
-"t": "Coprozoic parasite"
-},
-{
-"l": "B",
-"t": "Endoparasite"
-},
-{
-"l": "C",
-"t": "Facultative parasite"
-},
-{
-"l": "D",
-"t": "Non-specific parasite"
-},
-{
-"l": "E",
-"t": "Opportunistic parasite"
-}
-],
-"a": "C",
-"x": "A facultative parasite can live either as a free-living organism in the environment or as a parasite inside a host when conditions favor it."
-},
-{
 "id": "f2e-pa-4",
 "lec": "para-1",
 "src": "final",
@@ -9668,11 +9200,11 @@
 "o": [
 {
 "l": "A",
-"t": "Commensaliom"
+"t": "Commensalism"
 },
 {
 "l": "B",
-"t": "matulalism"
+"t": "Mutualism"
 },
 {
 "l": "C",
@@ -9815,37 +9347,6 @@
 "x": "Facultative parasites live independently but can become parasitic under certain conditions."
 },
 {
-"id": "f2e-pa-9",
-"lec": "para-1",
-"src": "final",
-"q": "The infection which is transmitted from infected animals to humans is called:",
-"tag": "End & Final 43",
-"o": [
-{
-"l": "A",
-"t": "Anthroponose"
-},
-{
-"l": "B",
-"t": "Infestation"
-},
-{
-"l": "C",
-"t": "Opportunistic"
-},
-{
-"l": "D",
-"t": "Vertical transmission"
-},
-{
-"l": "E",
-"t": "Zoonoses"
-}
-],
-"a": "E",
-"x": "Zoonoses are infections transmitted from infected animals to humans."
-},
-{
 "id": "f2e-pa-10",
 "lec": "para-1",
 "src": "final",
@@ -9978,7 +9479,7 @@
 },
 {
 "l": "C",
-"t": "Lymnaca cailliaudi"
+"t": "Lymnaea cailliaudi"
 },
 {
 "l": "D",
@@ -10067,7 +9568,7 @@
 },
 {
 "l": "B",
-"t": "Fashiola gigantica"
+"t": "Fasciola gigantica"
 },
 {
 "l": "C",
@@ -10151,7 +9652,7 @@
 "o": [
 {
 "l": "A",
-"t": "Anthropods"
+"t": "Arthropods"
 },
 {
 "l": "B",
@@ -10831,36 +10332,6 @@
 "x": "Mature quadri-nucleated cysts are the only infective stage of Giardia lamblia; trophozoites are destroyed by gastric acid."
 },
 {
-"id": "para-proto-18",
-"lec": "para-5",
-"src": "week",
-"q": "Which population is considered high-risk for Giardia lamblia infection?",
-"o": [
-{
-"l": "A",
-"t": "Elderly individuals"
-},
-{
-"l": "B",
-"t": "Pregnant women"
-},
-{
-"l": "C",
-"t": "Travelers to non-endemic areas"
-},
-{
-"l": "D",
-"t": "Infants, children, and child-care workers"
-},
-{
-"l": "E",
-"t": "Individuals with blood group AB"
-}
-],
-"a": "D",
-"x": "Infants, children and child-care workers are the groups most at risk of giardiasis."
-},
-{
 "id": "para-proto-19",
 "lec": "para-5",
 "src": "week",
@@ -11193,62 +10664,6 @@
 "x": "Mucoid diarrhea progressing to steatorrhea and weight loss in a child is classic for Giardia lamblia, diagnosed by finding cysts (oval, 4 nuclei) or trophozoites in stool."
 },
 {
-"id": "para-proto-37",
-"lec": "para-5",
-"src": "week",
-"q": "Regarding the conjugation reproduction of the protozoa, choose the right statement:",
-"o": [
-{
-"l": "A",
-"t": "Occur by small division of the nucleus and the cytoplasm."
-},
-{
-"l": "B",
-"t": "By formation of male and female gametes."
-},
-{
-"l": "C",
-"t": "Occur by exchange of nuclear material between two organisms."
-},
-{
-"l": "D",
-"t": "The organism produced several parts of small daughter cells."
-},
-{
-"l": "E",
-"t": "Occur by formation of hemolysins and cytolysins."
-}
-],
-"a": "C",
-"x": "Conjugation is the exchange of nuclear material between two organisms."
-},
-{
-"id": "para-proto-38",
-"lec": "para-5",
-"src": "week",
-"q": "Which of the following parasites move by gliding?",
-"o": [
-{
-"l": "A",
-"t": "Amoeba"
-},
-{
-"l": "B",
-"t": "Flagellates"
-},
-{
-"l": "C",
-"t": "Sporozoa"
-},
-{
-"l": "D",
-"t": "Cestodes"
-}
-],
-"a": "C",
-"x": "Sporozoa move by gliding."
-},
-{
 "id": "para-proto-39",
 "lec": "para-5",
 "src": "week",
@@ -11448,11 +10863,11 @@
 "id": "para-arth-6",
 "lec": "para-6",
 "src": "week",
-"q": "Chemical methods used for control of mosquitoes adult stages including:",
+"q": "Chemical methods used to control the adult stage of mosquitoes include:",
 "o": [
 {
 "l": "A",
-"t": "Apply malathion and diptrex"
+"t": "Filling and drainage of breeding places"
 },
 {
 "l": "B",
@@ -11460,7 +10875,7 @@
 },
 {
 "l": "C",
-"t": "Citronella oil repellants applied on the skin"
+"t": "Citronella oil repellents applied on the skin"
 },
 {
 "l": "D",
@@ -11472,7 +10887,7 @@
 }
 ],
 "a": "C",
-"x": "Citronella oil is a chemical repellent applied to the skin against adult mosquitoes. Paris green acts on larvae and wire screening is a physical method."
+"x": "Citronella oil is a chemical repellent applied to the skin against adult mosquitoes. Paris green acts on larvae, wire screening is a physical method, and filling breeding places removes the larvae."
 },
 {
 "id": "para-arth-8",
@@ -11679,32 +11094,6 @@
 ],
 "a": "B",
 "x": "In biological transmission the vector passes the pathogen by biting or by depositing it near the bite. Note: the Week 4 answer file marks C (Mechanical transmission)."
-},
-{
-"id": "para-arth-21",
-"lec": "para-6",
-"src": "week",
-"q": "Which classes of arthropods are of medical importance?",
-"o": [
-{
-"l": "A",
-"t": "Class Gastropoda, Class Bivalvia, and Class Cephalopoda"
-},
-{
-"l": "B",
-"t": "Class Amphibia, Class Osteichthyes, and Class Chondrichthyes"
-},
-{
-"l": "C",
-"t": "Class Insecta, Class Arachnida, and Class Crustacea"
-},
-{
-"l": "D",
-"t": "Class Mammalia, Class Aves, and Class Reptilia"
-}
-],
-"a": "C",
-"x": "Insecta, Arachnida and Crustacea are the medically important arthropod classes."
 },
 {
 "id": "para-arth-22",
@@ -11964,15 +11353,15 @@
 },
 {
 "l": "C",
-"t": "Pediculosis (Vagabond's diseases) and disease transmission"
+"t": "Pediculosis (vagabond's disease) with itching, and disease transmission"
 },
 {
 "l": "D",
-"t": "Itching, irritation, and scratching"
+"t": "Burrowing into the skin of the feet"
 }
 ],
-"a": "CD",
-"x": "Head and body lice cause itching, irritation and scratching, and pediculosis (vagabond's disease) with disease transmission."
+"a": "C",
+"x": "Head and body lice cause pediculosis (vagabond's disease) with itching and scratching, and they transmit disease. Blepharitis goes with pubic lice, and burrowing in the feet with Tunga penetrans."
 },
 {
 "id": "para-lice-8",
@@ -12102,7 +11491,7 @@
 },
 {
 "l": "D",
-"t": "Blue spots around genitals"
+"t": "Vagabond's disease"
 },
 {
 "l": "E",
@@ -12110,7 +11499,7 @@
 }
 ],
 "a": "E",
-"x": "Pubic lice can cause blepharitis (inflammation of the eyelid) and itching, irritation and scratching."
+"x": "Pubic lice can cause blepharitis (inflammation of the eyelid) and itching, irritation and scratching. Vagabond's disease goes with body lice."
 },
 {
 "id": "para-lice-16",
@@ -12124,7 +11513,7 @@
 },
 {
 "l": "B",
-"t": "Itching, irritation, and scratching"
+"t": "Epidemic typhus"
 },
 {
 "l": "C",
@@ -13526,7 +12915,7 @@
 "id": "f2e-pt-5",
 "lec": "path-1",
 "src": "final",
-"q": "Staphylococci have no causal relationship to one of the followings:",
+"q": "Staphylococci have no causal relationship to one of the following:",
 "tag": "End & Final 43",
 "o": [
 {
@@ -13557,7 +12946,7 @@
 "id": "f2e-pt-6",
 "lec": "path-1",
 "src": "final",
-"q": "A 36-year-old male is injured by a metal in his left hand Over the next few days, the wounded area becomes swollen, red, tender and feels warm on touch Redness at the wounded site is caused primarily by which of the following mechanisms?",
+"q": "A 36-year-old male is injured by a metal in his left hand. Over the next few days, the wounded area becomes swollen, red, tender and feels warm on touch. Redness at the wounded site is caused primarily by which of the following mechanisms?",
 "o": [
 {
 "l": "A",
@@ -13677,7 +13066,7 @@
 "id": "f2e-pt-11",
 "lec": "path-1",
 "src": "final",
-"q": "A 20-year-old woman complained of red, hot, tender and painful localized mass at her cheek 2 days ago Now she presented by severe throbbing pain and one yellow pointing in the center of this mass What is the enzyme secreted by the causative organism in this lesion?",
+"q": "A 20-year-old woman complained of red, hot, tender and painful localized mass at her cheek 2 days ago. Now she presented by severe throbbing pain and one yellow pointing in the center of this mass. What is the enzyme secreted by the causative organism in this lesion?",
 "o": [
 {
 "l": "A",
@@ -13861,7 +13250,7 @@
 "id": "f2e-pt-36",
 "lec": "path-2",
 "src": "final",
-"q": "Kidney biopsy showed a well-demarcated lesion with increased cytoplasmic eosinophilia, karyolysis, and intact tissue architecture These features are characteristic of which type of necrosis:",
+"q": "Kidney biopsy showed a well-demarcated lesion with increased cytoplasmic eosinophilia, karyolysis, and intact tissue architecture. These features are characteristic of which type of necrosis:",
 "tag": "End & Final 44",
 "o": [
 {
@@ -13954,7 +13343,7 @@
 "id": "f2e-pt-39",
 "lec": "path-2",
 "src": "final",
-"q": "A 65-year-old woman with a history of hypertension and diabetes presents to the emergency room with severe abdominal pain Imaging reveals a large area of dead tissue in her pancreas, most probably due to acute ischemia Tissue samples are taken for examination Which type of necrosis is most likely present in this scenario?",
+"q": "A 65-year-old woman with a history of hypertension and diabetes presents to the emergency room with severe abdominal pain. Imaging reveals a large area of dead tissue in her pancreas, most probably due to acute ischemia. Tissue samples are taken for examination. Which type of necrosis is most likely present in this scenario?",
 "tag": "End & Final 43",
 "o": [
 {
@@ -13985,7 +13374,7 @@
 "id": "f2e-pt-40",
 "lec": "path-2",
 "src": "final",
-"q": "A biopsy is taken from a 50-year-old man with a lesion in his prostate Examination reveals the presence of numerous shrunken cells with fragmented nuclear chromatin What is the most likely process occurring in these cells?",
+"q": "A biopsy is taken from a 50-year-old man with a lesion in his prostate. Examination reveals the presence of numerous shrunken cells with fragmented nuclear chromatin. What is the most likely process occurring in these cells?",
 "tag": "End & Final 43",
 "o": [
 {
@@ -14016,7 +13405,7 @@
 "id": "f2e-pt-41",
 "lec": "path-2",
 "src": "final",
-"q": "A 4-year-old child presented to the emergency room by fever, jaundice, and drowsiness Laboratory investigations revealed elevated liver enzymes and severe toxemia Ultrasound showed diffuse liver enlargement The mother said that she did not give the child some of the routine vaccines as diphtheria Which of the following is a feature of hepatocytes in liver biopsy?",
+"q": "A 4-year-old child presented to the emergency room by fever, jaundice, and drowsiness. Laboratory investigations revealed elevated liver enzymes and severe toxemia. Ultrasound showed diffuse liver enlargement. The mother said that she did not give the child some of the routine vaccines as diphtheria. Which of the following is a feature of hepatocytes in liver biopsy?",
 "o": [
 {
 "l": "A",
@@ -14076,7 +13465,7 @@
 "id": "f2e-pt-43",
 "lec": "path-2",
 "src": "final",
-"q": "A 65-year-old man suffers an acute myocardial infarction because of sudden occlusion of the left anterior descending coronary artery Which of the following best describes the areas within the ventricle supplied by this artery?",
+"q": "A 65-year-old man suffers an acute myocardial infarction because of sudden occlusion of the left anterior descending coronary artery. Which of the following best describes the areas within the ventricle supplied by this artery?",
 "o": [
 {
 "l": "A",
@@ -14106,7 +13495,7 @@
 "id": "f2e-pt-44",
 "lec": "path-2",
 "src": "final",
-"q": "A 68-year-old woman had developed weakness in her right side of the body with impaired level of consciousness A head CT scan revealed thrombus formation with complete occlusion in one of the cerebral arteries and a dead area in the brain Which of the following is a feature of this dead area?",
+"q": "A 68-year-old woman had developed weakness in her right side of the body with impaired level of consciousness. A head CT scan revealed thrombus formation with complete occlusion in one of the cerebral arteries and a dead area in the brain. Which of the following is a feature of this dead area?",
 "o": [
 {
 "l": "A",
@@ -14129,13 +13518,14 @@
 "t": "It will show preserved architecture on microscopic examination"
 }
 ],
-"a": "A"
+"a": "A",
+"x": "A brain infarct is liquefactive necrosis: it is soft and loses its architecture, so of these choices only the wedge shape fits an infarct. Schwann cells belong to peripheral nerves."
 },
 {
 "id": "f2e-pt-46",
 "lec": "path-2",
 "src": "final",
-"q": "A 54-year-old obese female complains of viral hepatitis Ultrasound examination revealed enlarged bright liver Liver biopsy shows hepatocytes with signet ring formation Which of the following will be a feature of hepatocytes in this lesion?",
+"q": "A 54-year-old obese female complains of viral hepatitis. Ultrasound examination revealed enlarged bright liver. Liver biopsy shows hepatocytes with signet ring formation. Which of the following will be a feature of hepatocytes in this lesion?",
 "o": [
 {
 "l": "A",
@@ -14185,7 +13575,7 @@
 },
 {
 "l": "E",
-"t": "Liquifactive"
+"t": "Liquefactive"
 }
 ],
 "a": "D",
@@ -14241,7 +13631,7 @@
 }
 ],
 "a": "D",
-"x": "Necrotic myocardial cells show nuclear karyorrhexis (and pyknosis), unlike apoptotic cells."
+"x": "Coagulative necrosis shows nuclear changes: pyknosis, karyorrhexis and karyolysis. An intact membrane and cell shrinkage point to apoptosis."
 },
 {
 "id": "f2e-pt-50",
@@ -14251,7 +13641,7 @@
 "o": [
 {
 "l": "A",
-"t": "Abcess formation"
+"t": "Abscess formation"
 },
 {
 "l": "B",
@@ -15031,7 +14421,7 @@
 "id": "f2e-pt-57",
 "lec": "path-5",
 "src": "final",
-"q": "Alcoholic male patient died in accident Autopsy from liver showed eosinophilic material in the cytoplasm of hepatocytes Which one of the following this material represents?",
+"q": "Alcoholic male patient died in accident. Autopsy from liver showed eosinophilic material in the cytoplasm of hepatocytes. Which one of the following this material represents?",
 "tag": "End & Final 44",
 "o": [
 {
@@ -15048,7 +14438,7 @@
 },
 {
 "l": "D",
-"t": "Haemosidrosis"
+"t": "Haemosiderosis"
 },
 {
 "l": "E",
@@ -15062,7 +14452,7 @@
 "id": "f2e-pt-58",
 "lec": "path-5",
 "src": "final",
-"q": "65-year-old female patient was submitted to mastectomy because of breast cancer The excised tumor showed wide areas of necrosis with multiple foci of bluish discoloration These bluish areas represent one of the following:",
+"q": "65-year-old female patient was submitted to mastectomy because of breast cancer. The excised tumor showed wide areas of necrosis with multiple foci of bluish discoloration. These bluish areas represent one of the following:",
 "tag": "End & Final 44",
 "o": [
 {
@@ -15079,7 +14469,7 @@
 },
 {
 "l": "D",
-"t": "Hemosidrosis"
+"t": "Hemosiderosis"
 },
 {
 "l": "E",
@@ -15246,7 +14636,7 @@
 "id": "f2e-pt-72",
 "lec": "path-5",
 "src": "final",
-"q": "Female patient 60 years suffered from hard fixed breast mass The radiologic picture showed foci of microcalcification, which is mostly due to presence of:",
+"q": "Female patient 60 years suffered from hard fixed breast mass. The radiologic picture showed foci of microcalcification, which is mostly due to presence of:",
 "o": [
 {
 "l": "A",
@@ -15302,32 +14692,6 @@
 ],
 "a": "B",
 "x": "After the bruise, haemoglobin is broken down and hemosiderin accumulates; hemosiderin is a golden-brown iron-containing pigment that stains positive with Prussian blue, which gives the brown colour under intact skin."
-},
-{
-"id": "path-degen-11",
-"lec": "path-5",
-"src": "week",
-"q": "Amyloid material can be detected microscopically by",
-"o": [
-{
-"l": "A",
-"t": "Congo red stain"
-},
-{
-"l": "B",
-"t": "PAS"
-},
-{
-"l": "C",
-"t": "Prussian blue stain"
-},
-{
-"l": "D",
-"t": "All of the above"
-}
-],
-"a": "A",
-"x": "Congo red: Specific stain for amyloid—pink under light microscopy"
 },
 {
 "id": "path-degen-12",
@@ -15458,32 +14822,6 @@
 ],
 "a": "D",
 "x": "Chloasma is a brownish facial pigmentation from increased melanin."
-},
-{
-"id": "path-degen-18",
-"lec": "path-5",
-"src": "week",
-"q": "Anthracosis is a type of pigment that is",
-"o": [
-{
-"l": "A",
-"t": "inoculated"
-},
-{
-"l": "B",
-"t": "injected"
-},
-{
-"l": "C",
-"t": "inhaled"
-},
-{
-"l": "D",
-"t": "ingested"
-}
-],
-"a": "C",
-"x": "Anthracosis is carbon pigment that is inhaled and deposited in the lungs."
 },
 {
 "id": "path-degen-19",
@@ -15646,62 +14984,6 @@
 "x": "Lipofuscin is a yellowish-brown pigment seen in heart muscle, testis and corpus luteum."
 },
 {
-"id": "path-degen-26",
-"lec": "path-5",
-"src": "week",
-"q": "Russell bodies in plasma cell of Rhinoscleroma is a type of:",
-"o": [
-{
-"l": "A",
-"t": "Amyloidosis"
-},
-{
-"l": "B",
-"t": "Hyaline change"
-},
-{
-"l": "C",
-"t": "Mucoid degeneration"
-},
-{
-"l": "D",
-"t": "Fibrinoid degeneration"
-},
-{
-"l": "E",
-"t": "Cloudy swelling"
-}
-],
-"a": "B",
-"x": "Russell bodies are a form of hyaline change (condensed immunoglobulin)."
-},
-{
-"id": "path-degen-27",
-"lec": "path-5",
-"src": "week",
-"q": "Gout is a disturbance of:",
-"o": [
-{
-"l": "A",
-"t": "purine metabolism"
-},
-{
-"l": "B",
-"t": "haematin metabolism"
-},
-{
-"l": "C",
-"t": "pyrimidine metabolism"
-},
-{
-"l": "D",
-"t": "lipofuscin metabolism"
-}
-],
-"a": "A",
-"x": "Gout is a disturbance of purine metabolism."
-},
-{
 "id": "f2e-pt-75",
 "lec": "path-6",
 "src": "final",
@@ -15767,7 +15049,7 @@
 "id": "f2e-pt-77",
 "lec": "path-6",
 "src": "final",
-"q": "A 70-year-old female presented with heavy vaginal bleeding; endometrial biopsy revealed endometrial adenocarcinoma with squamous areas Which one of following processes explains these squamous areas?",
+"q": "A 70-year-old female presented with heavy vaginal bleeding; endometrial biopsy revealed endometrial adenocarcinoma with squamous areas. Which one of following processes explains these squamous areas?",
 "tag": "End & Final 44",
 "o": [
 {
@@ -15860,7 +15142,7 @@
 "id": "f2e-pt-80",
 "lec": "path-6",
 "src": "final",
-"q": "A 20 years old male had an accident a week ago He suffered severe hemorrhage from multiple deep wounds that he lost about 1 liter of blood What is the characteristic finding in his bone marrow?",
+"q": "A 20 years old male had an accident a week ago. He suffered severe hemorrhage from multiple deep wounds and lost about 1 liter of blood. What is the characteristic finding in his bone marrow?",
 "tag": "End & Final 43",
 "o": [
 {
@@ -15922,7 +15204,7 @@
 "id": "f2e-pt-82",
 "lec": "path-6",
 "src": "final",
-"q": "A 55-year-old female suffered from hypertension for 10 years ago She is on antihypertensive drugs, but her blood pressure is uncontrolled Which of the following is an expected finding in her left ventricle?",
+"q": "A 55-year-old female suffered from hypertension for 10 years. She is on antihypertensive drugs, but her blood pressure is uncontrolled. Which of the following is an expected finding in her left ventricle?",
 "o": [
 {
 "l": "A",
@@ -15982,7 +15264,7 @@
 "id": "f2e-pt-85",
 "lec": "path-6",
 "src": "final",
-"q": "A 35-year-old marathon runner died in a motor vehicle accident while driving to work At the time of the autopsy, which of the following features could be identified through gross and microscopic examination of the organs?",
+"q": "A 35-year-old marathon runner died in a motor vehicle accident while driving to work. At the time of the autopsy, which of the following features could be identified through gross and microscopic examination of the organs?",
 "o": [
 {
 "l": "A",
@@ -16042,7 +15324,7 @@
 "id": "f2e-pt-89",
 "lec": "path-6",
 "src": "final",
-"q": "During the third trimester of pregnancy, prolactin secretion from the pituitary gland stimulates glandular epithelial cells of the breast to produce milk The glandular epithelial cells typically respond by undergoing:",
+"q": "During the third trimester of pregnancy, prolactin secretion from the pituitary gland stimulates glandular epithelial cells of the breast to produce milk. The glandular epithelial cells typically respond by undergoing:",
 "o": [
 {
 "l": "A",
@@ -16076,7 +15358,7 @@
 "o": [
 {
 "l": "A",
-"t": "Senesce atrophy"
+"t": "Senescence atrophy"
 },
 {
 "l": "B",
@@ -16152,7 +15434,7 @@
 },
 {
 "l": "E",
-"t": "Transdiffierentiation"
+"t": "Transdifferentiation"
 }
 ],
 "a": "D",
@@ -16208,7 +15490,7 @@
 },
 {
 "l": "D",
-"t": "Haematopoeitic metaplasia"
+"t": "Haematopoietic metaplasia"
 },
 {
 "l": "E",
@@ -16226,11 +15508,11 @@
 "o": [
 {
 "l": "A",
-"t": "Compansatory hyperplasia"
+"t": "Compensatory hyperplasia"
 },
 {
 "l": "B",
-"t": "Compansatory hypertrophy"
+"t": "Compensatory hypertrophy"
 },
 {
 "l": "C",
@@ -16333,32 +15615,6 @@
 ],
 "a": "D",
 "x": "After losing one kidney, the other enlarges by compensatory hypertrophy."
-},
-{
-"id": "path-growth-23",
-"lec": "path-6",
-"src": "week",
-"q": "A 28 year old woman was hurt during a hurricane. An x-ray film of the leg reveals a compound fracture of the right tibia. The leg is immobilized in a cast for 6 weeks. When the cast is removed, the patient notices that her right leg is weak and visibly smaller in circumference than the left leg. Which of the following best describes the changes in the patient's leg muscle:",
-"o": [
-{
-"l": "A",
-"t": "Atrophy"
-},
-{
-"l": "B",
-"t": "Dysplasia"
-},
-{
-"l": "C",
-"t": "Hyperplasia"
-},
-{
-"l": "D",
-"t": "Metaplasia"
-}
-],
-"a": "A",
-"x": "Weeks in a cast cause disuse atrophy of the leg muscles."
 },
 {
 "id": "path-growth-24",
@@ -18835,7 +18091,7 @@
 },
 {
 "l": "C",
-"t": "Pka"
+"t": "pKa"
 },
 {
 "l": "D",
@@ -18936,7 +18192,7 @@
 },
 {
 "l": "E",
-"t": "increasing the dose of aspirine"
+"t": "increasing the dose of aspirin"
 }
 ],
 "a": "B",
@@ -19070,7 +18326,7 @@
 "id": "f2e-ph-14",
 "lec": "phar-1",
 "src": "final",
-"q": "Drug A plasma concentration is 300-mg/liter Its plasma half- life (t1/2) is 2 hours. How many hours are needed for Drug A to reach a concentration of 75 mg/liter?",
+"q": "Drug A plasma concentration is 300-mg/liter. Its plasma half- life (t1/2) is 2 hours. How many hours are needed for Drug A to reach a concentration of 75 mg/liter?",
 "tag": "End & Final 43",
 "o": [
 {
@@ -19151,7 +18407,7 @@
 },
 {
 "l": "E",
-"t": "Ionization constant (Pka)"
+"t": "Ionization constant (pKa)"
 }
 ],
 "a": "B",
@@ -19237,7 +18493,7 @@
 },
 {
 "l": "D",
-"t": "Renal tubular reabsorption is not PH dependent."
+"t": "Renal tubular reabsorption is not pH dependent."
 },
 {
 "l": "E",
@@ -19276,36 +18532,6 @@
 ],
 "a": "E",
 "x": "Bioavailability after the intravenous route is 100%, because the whole dose reaches the systemic circulation, while the oral route is variable."
-},
-{
-"id": "f2e-ph-22",
-"lec": "phar-1",
-"src": "final",
-"q": "To increase excretion of acidic drug via kidney, we should:",
-"o": [
-{
-"l": "A",
-"t": "Increase urine pH"
-},
-{
-"l": "B",
-"t": "Decrease urine pH"
-},
-{
-"l": "C",
-"t": "do not change urinary PH"
-},
-{
-"l": "D",
-"t": "give the patient an enzyme inhibitor"
-},
-{
-"l": "E",
-"t": "none of the above"
-}
-],
-"a": "A",
-"x": "Acidic drugs are ionized in alkaline urine, so increasing the urine pH (alkalinization, e.g. with sodium bicarbonate) increases their renal excretion, as in aspirin toxicity."
 },
 {
 "id": "f2e-ph-24",
@@ -19728,36 +18954,6 @@
 "x": "Metabolism and conjugation make drugs more water-soluble so they can be excreted by the kidney."
 },
 {
-"id": "f2e-ph-39",
-"lec": "phar-1",
-"src": "final",
-"q": "If the plasma concentration of a drug declines with \"first-order kinetics\", this means that:",
-"o": [
-{
-"l": "A",
-"t": "There is only one metabolic path for drug disposition."
-},
-{
-"l": "B",
-"t": "Constant percentage will be eliminated /unit time."
-},
-{
-"l": "C",
-"t": "The drug is largely metabolized in the liver after oral administration and has low bioavailability."
-},
-{
-"l": "D",
-"t": "Constant amount will be eliminated per unit time."
-},
-{
-"l": "E",
-"t": "The drug is not distributed outside the vascular system."
-}
-],
-"a": "B",
-"x": "First-order kinetics means a constant fraction (percentage) of the drug is eliminated per unit time."
-},
-{
 "id": "f2e-ph-40",
 "lec": "phar-1",
 "src": "final",
@@ -19791,7 +18987,7 @@
 "id": "f2e-ph-41",
 "lec": "phar-1",
 "src": "final",
-"q": "What is wrong about Plasma Protein Bounded Drug??",
+"q": "What is wrong about Plasma Protein Bound Drug?",
 "o": [
 {
 "l": "A",
@@ -19860,7 +19056,7 @@
 },
 {
 "l": "B",
-"t": "Drug A can produce the same response at a lower dose."
+"t": "Drug A binds its receptor more strongly."
 },
 {
 "l": "C",
@@ -19876,7 +19072,7 @@
 }
 ],
 "a": "D",
-"x": "Higher bioavailability means a greater fraction of the administered dose is absorbed and reaches the systemic circulation unchanged."
+"x": "More bioavailability means a greater percentage of the dose reaches the circulation unchanged, so of these choices better absorption is the one that fits. It says nothing about receptor binding."
 },
 {
 "id": "f2e-ph-84",
@@ -19936,7 +19132,7 @@
 },
 {
 "l": "B",
-"t": "Prazocin"
+"t": "Prazosin"
 },
 {
 "l": "C",
@@ -19958,7 +19154,7 @@
 "id": "f2e-ph-44",
 "lec": "phar-34",
 "src": "final",
-"q": "Which of the following best describes the resultant action is the sum of individual actions of drugs combined?",
+"q": "When the combined effect of two drugs equals the sum of their individual effects, this is called:",
 "tag": "End & Final 44",
 "o": [
 {
@@ -20033,15 +19229,15 @@
 },
 {
 "l": "C",
-"t": "Because of presence abnormal vitamine K epoxide reductase"
+"t": "Because of presence abnormal vitamin K epoxide reductase"
 },
 {
 "l": "D",
-"t": "Because ofpresence of Vit D resistance"
+"t": "Because of presence of Vit D resistance"
 },
 {
 "l": "E",
-"t": "Because ofpresence abnormal acetylation in liver"
+"t": "Because of presence abnormal acetylation in liver"
 }
 ],
 "a": "A",
@@ -20228,7 +19424,7 @@
 "id": "f2e-ph-58",
 "lec": "phar-34",
 "src": "final",
-"q": "Pharmacodynamic involve the study of the followings:",
+"q": "Pharmacodynamic involve the study of the following:",
 "o": [
 {
 "l": "A",
@@ -20248,7 +19444,7 @@
 },
 {
 "l": "E",
-"t": "un wanted effects of drug"
+"t": "unwanted effects of drug"
 }
 ],
 "a": "A",
@@ -20465,36 +19661,6 @@
 "x": "A dose-response curve plots the relationship between drug dose (or concentration) and the magnitude of its biological effect."
 },
 {
-"id": "f2e-ph-69",
-"lec": "phar-34",
-"src": "final",
-"q": "Therapeutic index (TI) is:",
-"o": [
-{
-"l": "A",
-"t": "A ratio used to evaluate the safety and usefulness of a drug for indication"
-},
-{
-"l": "B",
-"t": "A ratio used to evaluate the effectiveness of a drug"
-},
-{
-"l": "C",
-"t": "A ratio used to evaluate the bioavailability of a drug"
-},
-{
-"l": "D",
-"t": "A ratio used to evaluate the elimination of a drug"
-},
-{
-"l": "E",
-"t": "A ratio used to evaluate the VD of a drug"
-}
-],
-"a": "A",
-"x": "The therapeutic index is the ratio used to judge the safety of a drug."
-},
-{
 "id": "f2e-ph-70",
 "lec": "phar-34",
 "src": "final",
@@ -20596,7 +19762,7 @@
 },
 {
 "l": "B",
-"t": "Dependance"
+"t": "Dependence"
 },
 {
 "l": "C",
@@ -20656,7 +19822,7 @@
 },
 {
 "l": "B",
-"t": "A more potent drug is safer.."
+"t": "A more potent drug is safer."
 },
 {
 "l": "C",
@@ -20853,7 +20019,7 @@
 "id": "f2e-ph-252",
 "lec": "phar-34",
 "src": "final",
-"q": "which of the following phenomena that describe decreased response to an agonist after repeated administration in small dose.",
+"q": "Which of the following describes a decreased response to an agonist after repeated administration in small doses?",
 "tag": "End & Final",
 "o": [
 {
@@ -20963,7 +20129,7 @@
 },
 {
 "l": "D",
-"t": "B-blockers"
+"t": "β-blockers"
 }
 ],
 "a": "B",
@@ -21067,7 +20233,7 @@
 },
 {
 "l": "C",
-"t": "Ca 2+ channel"
+"t": "Ca²⁺ channel"
 },
 {
 "l": "D",
@@ -21238,7 +20404,7 @@
 },
 {
 "l": "C",
-"t": "Phenylephrine,"
+"t": "Phenylephrine."
 },
 {
 "l": "D",
@@ -21408,7 +20574,7 @@
 "id": "f2e-ph-100",
 "lec": "phar-5",
 "src": "final",
-"q": "A 54-year-old man was about to receive local anesthesia before a tooth extraction. One year ago, the patient underwent an attack of arrythmia that was successfully treated. The dentist decided to avoid a local anesthesia with epinephrine because the patient was especially at risk of which of the following drug induced adverse effects?",
+"q": "A 54-year-old man was about to receive local anesthesia before a tooth extraction. One year ago, the patient underwent an attack of arrhythmia that was successfully treated. The dentist decided to avoid a local anesthesia with epinephrine because the patient was especially at risk of which of the following drug induced adverse effects?",
 "o": [
 {
 "l": "A",
@@ -21472,7 +20638,7 @@
 "o": [
 {
 "l": "A",
-"t": "a adrenoreceptors"
+"t": "α adrenoreceptors"
 },
 {
 "l": "B",
@@ -21480,7 +20646,7 @@
 },
 {
 "l": "C",
-"t": "B 2 adrenoreceptors"
+"t": "β2 adrenoreceptors"
 },
 {
 "l": "D",
@@ -21502,11 +20668,11 @@
 "o": [
 {
 "l": "A",
-"t": "Phenylephrine."
+"t": "Terbutaline."
 },
 {
 "l": "B",
-"t": "Dopamine."
+"t": "Salbutamol."
 },
 {
 "l": "C",
@@ -21522,7 +20688,7 @@
 }
 ],
 "a": "D",
-"x": "Noradrenaline's α1 vasoconstriction treats acute hypotension."
+"x": "Noradrenaline's α1 vasoconstriction raises the blood pressure. Terbutaline, salbutamol and ritodrine are β2 agonists, and isoprenaline (β1, β2) does not vasoconstrict."
 },
 {
 "id": "f2e-ph-120",
@@ -21618,7 +20784,7 @@
 "id": "f2e-ph-124",
 "lec": "phar-5",
 "src": "final",
-"q": "Which of the following drugs is central a2-agonists used to depress sympathetic activity?",
+"q": "Which of the following drugs is central α2-agonists used to depress sympathetic activity?",
 "o": [
 {
 "l": "A",
@@ -21783,7 +20949,7 @@
 "id": "f2e-ph-155",
 "lec": "phar-5",
 "src": "final",
-"q": "Which of the followings is a precaution during the use of a nasal decongestant?",
+"q": "Which of the following is a precaution during the use of a nasal decongestant?",
 "tag": "Adrenergic Drugs 1",
 "o": [
 {
@@ -21810,7 +20976,7 @@
 "id": "f2e-ph-156",
 "lec": "phar-5",
 "src": "final",
-"q": "Which of the followings is a non-catecholamine drug?",
+"q": "Which of the following is a non-catecholamine drug?",
 "tag": "Adrenergic Drugs 1",
 "o": [
 {
@@ -21891,7 +21057,7 @@
 "id": "f2e-ph-162",
 "lec": "phar-5",
 "src": "final",
-"q": "Which one of the followings is a contraindication of adrenaline?",
+"q": "Which one of the following is a contraindication of adrenaline?",
 "tag": "Adrenergic Drugs 1",
 "o": [
 {
@@ -21945,7 +21111,7 @@
 "id": "f2e-ph-168",
 "lec": "phar-5",
 "src": "final",
-"q": "Which of the followings is correct about Ephedrine?",
+"q": "Which of the following is correct about Ephedrine?",
 "tag": "Adrenergic Drugs 1",
 "o": [
 {
@@ -22026,7 +21192,7 @@
 "id": "f2e-ph-171",
 "lec": "phar-5",
 "src": "final",
-"q": "Which of the followings is correct about nasal decongestant?",
+"q": "Which of the following is correct about nasal decongestant?",
 "tag": "Adrenergic Drugs 1",
 "o": [
 {
@@ -22048,33 +21214,6 @@
 ],
 "a": "C",
 "x": "Prolonged/repeated topical nasal decongestant use causes receptor desensitization and ischemic mucosal irritation, leading to severe rebound congestion."
-},
-{
-"id": "f2e-ph-174",
-"lec": "phar-5",
-"src": "final",
-"q": "Adrenaline is considered which one of the following antagonist with histamine?",
-"tag": "Adrenergic Drugs 1",
-"o": [
-{
-"l": "A",
-"t": "Physical"
-},
-{
-"l": "B",
-"t": "Physiological"
-},
-{
-"l": "C",
-"t": "Non-competitive"
-},
-{
-"l": "D",
-"t": "Competitive"
-}
-],
-"a": "B",
-"x": "Adrenaline acts on adrenergic receptors to produce bronchodilation and vasoconstriction opposing histamine's H1 effects — physiological antagonism."
 },
 {
 "id": "f2e-ph-176",
@@ -22134,7 +21273,7 @@
 "id": "f2e-ph-181",
 "lec": "phar-5",
 "src": "final",
-"q": "Which of the followings is an adverse effect of ephedrine ?",
+"q": "Which of the following is an adverse effect of ephedrine ?",
 "tag": "Adrenergic Drugs 1",
 "o": [
 {
@@ -22239,33 +21378,6 @@
 "x": "Prolonged vasoconstriction from overuse of topical nasal decongestants causes rebound congestion and ischemic atrophy of the nasal mucosa."
 },
 {
-"id": "f2e-ph-192",
-"lec": "phar-5",
-"src": "final",
-"q": "Which of the following is an indication of adrenaline?",
-"tag": "Adrenergic Drugs 2",
-"o": [
-{
-"l": "A",
-"t": "Hypertension"
-},
-{
-"l": "B",
-"t": "Angina"
-},
-{
-"l": "C",
-"t": "Anaphylactic shock"
-},
-{
-"l": "D",
-"t": "Hyperthyroidism"
-}
-],
-"a": "C",
-"x": "Adrenaline is the first-line life-saving drug of choice in anaphylactic shock."
-},
-{
 "id": "f2e-ph-206",
 "lec": "phar-5",
 "src": "final",
@@ -22296,7 +21408,7 @@
 "id": "f2e-ph-210",
 "lec": "phar-5",
 "src": "final",
-"q": "Which of the followings is a synthetic catecholamine drug?",
+"q": "Which of the following is a synthetic catecholamine drug?",
 "tag": "Adrenergic Drugs 2",
 "o": [
 {
@@ -22323,7 +21435,7 @@
 "id": "f2e-ph-211",
 "lec": "phar-5",
 "src": "final",
-"q": "Which of the followings is an adverse effect of ephedrine ?",
+"q": "Which of the following is an adverse effect of ephedrine ?",
 "tag": "Adrenergic Drugs 2",
 "o": [
 {
@@ -22612,7 +21724,7 @@
 "id": "phar-lect5-12",
 "lec": "phar-5",
 "src": "week",
-"q": "Nm is from",
+"q": "The Nm receptor is:",
 "tag": "End & Final 43",
 "o": [
 {
@@ -22639,7 +21751,7 @@
 "id": "phar-lect5-18",
 "lec": "phar-5",
 "src": "week",
-"q": "The effect of B2 receptor activation on the uterus includes:",
+"q": "The effect of β2 receptor activation on the uterus includes:",
 "tag": "End & Final 43",
 "o": [
 {
@@ -22712,12 +21824,12 @@
 "id": "phar-lect7-7",
 "lec": "phar-5",
 "src": "week",
-"q": "Mr. Farid has frequent hypotensive attacks, he sought medical advice and the doctor prescribed him Phenylephrine. Which of the following statements is correct one about this medication?",
+"q": "Mr. Farid has frequent hypotensive attacks. The doctor prescribed him phenylephrine. Which of the following statements about this medication is correct?",
 "tag": "End & Final 44",
 "o": [
 {
 "l": "A",
-"t": "B1 adrenergic receptor agonist"
+"t": "β1 adrenergic receptor agonist"
 },
 {
 "l": "B",
@@ -22738,36 +21850,6 @@
 ],
 "a": "B",
 "x": "Phenylephrine is a selective α1 agonist that vasoconstricts and raises blood pressure."
-},
-{
-"id": "phar-lect7-21",
-"lec": "phar-5",
-"src": "week",
-"q": "Indicate the direct-acting sympathomimetic, which is an alpha1, alpha2 and beta1 receptor agonist:",
-"o": [
-{
-"l": "A",
-"t": "Isoprenaline"
-},
-{
-"l": "B",
-"t": "Ephedrine"
-},
-{
-"l": "C",
-"t": "Dobutamine"
-},
-{
-"l": "D",
-"t": "Norepinephrine"
-},
-{
-"l": "E",
-"t": "Dopamine"
-}
-],
-"a": "D",
-"x": "Norepinephrine acts on α1, α2 and β1 with little β2 effect."
 },
 {
 "id": "phar-lect7-30",
@@ -22812,7 +21894,7 @@
 },
 {
 "l": "C",
-"t": "prazusin"
+"t": "prazosin"
 },
 {
 "l": "D",
@@ -22892,7 +21974,7 @@
 "id": "f2e-ph-91",
 "lec": "phar-6",
 "src": "final",
-"q": "Non-selective B-blockers are contraindicated in which one of the following conditions?",
+"q": "Non-selective β-blockers are contraindicated in which one of the following conditions?",
 "tag": "End & Final 44",
 "o": [
 {
@@ -22923,7 +22005,7 @@
 "id": "f2e-ph-97",
 "lec": "phar-6",
 "src": "final",
-"q": "Which of the following is correct regarding B-blockers?",
+"q": "Which of the following is correct regarding β-blockers?",
 "o": [
 {
 "l": "A",
@@ -22935,15 +22017,15 @@
 },
 {
 "l": "C",
-"t": "B-Blockers may cause orthostatic hypotension."
+"t": "β-Blockers may cause orthostatic hypotension."
 },
 {
 "l": "D",
-"t": "Cardio-selective B-blockers worsen asthma."
+"t": "Cardio-selective β-blockers worsen asthma."
 },
 {
 "l": "E",
-"t": "B-Blockers decrease peripheral resistance by causing vasodilation."
+"t": "β-Blockers decrease peripheral resistance by causing vasodilation."
 }
 ],
 "a": "A",
@@ -23040,96 +22122,6 @@
 "x": "Postural hypotension is an adverse effect of alpha 1 blockers such as prazosin, and it is most likely during the first days of therapy."
 },
 {
-"id": "f2e-ph-106",
-"lec": "phar-6",
-"src": "final",
-"q": "Which of the following is a significant side effect of prazosin that the doctor should warn a 70-year-old patient about?",
-"o": [
-{
-"l": "A",
-"t": "Bronchospasm"
-},
-{
-"l": "B",
-"t": "Postural hypotension"
-},
-{
-"l": "C",
-"t": "Hypoglycemia"
-},
-{
-"l": "D",
-"t": "Sedation"
-},
-{
-"l": "E",
-"t": "Retention of urine"
-}
-],
-"a": "B",
-"x": "Postural hypotension is a significant side effect of prazosin, an alpha 1 blocker, and the patient should be warned about it."
-},
-{
-"id": "f2e-ph-108",
-"lec": "phar-6",
-"src": "final",
-"q": "Which of the following drugs might mask sympathetic symptoms of the hypoglycemia in treated diabetics?",
-"o": [
-{
-"l": "A",
-"t": "Phenylephrine"
-},
-{
-"l": "B",
-"t": "Prazosin"
-},
-{
-"l": "C",
-"t": "Propranolol"
-},
-{
-"l": "D",
-"t": "Carbachol"
-},
-{
-"l": "E",
-"t": "Salbutamol"
-}
-],
-"a": "C",
-"x": "Propranolol, a non-selective beta-blocker, masks the sympathetic symptoms of hypoglycemia such as tachycardia, palpitation and tremors."
-},
-{
-"id": "f2e-ph-110",
-"lec": "phar-6",
-"src": "final",
-"q": "A 56-year-old man has an enlarged prostate, which biopsy shows to be benign prostatic hyperplasia. He complains of urinary retention. Which of the following drugs would be the most appropriate initial therapy?",
-"o": [
-{
-"l": "A",
-"t": "Tamsulosin"
-},
-{
-"l": "B",
-"t": "Atenolol"
-},
-{
-"l": "C",
-"t": "Metoprolol"
-},
-{
-"l": "D",
-"t": "Prazosin"
-},
-{
-"l": "E",
-"t": "Timolol"
-}
-],
-"a": "A",
-"x": "Tamsulosin, a selective alpha 1A blocker, is the appropriate initial therapy for benign prostatic hyperplasia with urinary retention."
-},
-{
 "id": "f2e-ph-111",
 "lec": "phar-6",
 "src": "final",
@@ -23223,7 +22215,7 @@
 "id": "f2e-ph-126",
 "lec": "phar-6",
 "src": "final",
-"q": "Which of the followings is a therapeutic use of alpha receptor blockers?",
+"q": "Which of the following is a therapeutic use of alpha receptor blockers?",
 "o": [
 {
 "l": "A",
@@ -23253,7 +22245,7 @@
 "id": "f2e-ph-127",
 "lec": "phar-6",
 "src": "final",
-"q": "Which of the followings is an adverse effect of alpha receptor blockers?",
+"q": "Which of the following is an adverse effect of alpha receptor blockers?",
 "o": [
 {
 "l": "A",
@@ -23313,7 +22305,7 @@
 "id": "f2e-ph-130",
 "lec": "phar-6",
 "src": "final",
-"q": "Which one of the followings is a cardioselective ẞ1-blocker?",
+"q": "Which one of the following is a cardioselective β1-blocker?",
 "o": [
 {
 "l": "A",
@@ -23343,7 +22335,7 @@
 "id": "f2e-ph-131",
 "lec": "phar-6",
 "src": "final",
-"q": "Which one of the followings is a beta receptor blocker with intrinsic sympathomimetic activity?",
+"q": "Which one of the following is a beta receptor blocker with intrinsic sympathomimetic activity?",
 "o": [
 {
 "l": "A",
@@ -23373,7 +22365,7 @@
 "id": "f2e-ph-133",
 "lec": "phar-6",
 "src": "final",
-"q": "Which one of the followings is an adverse effect of ẞ- blockers?",
+"q": "Which one of the following is an adverse effect of β-blockers?",
 "o": [
 {
 "l": "A",
@@ -23695,7 +22687,7 @@
 "id": "f2e-ph-182",
 "lec": "phar-6",
 "src": "final",
-"q": "Which one of the followings is an adverse effect of β-blockers?",
+"q": "Which one of the following is an adverse effect of β-blockers?",
 "tag": "Adrenergic Drugs 1",
 "o": [
 {
@@ -23776,7 +22768,7 @@
 "id": "f2e-ph-213",
 "lec": "phar-6",
 "src": "final",
-"q": "Which of the followings is a therapeutic use of alpha receptor blockers?",
+"q": "Which of the following is a therapeutic use of alpha receptor blockers?",
 "tag": "Adrenergic Drugs 2",
 "o": [
 {
