@@ -7454,47 +7454,113 @@
 "id": "f2p-ml-1",
 "lec": "micro-p1",
 "src": "prac",
-"q": "State the magnification of the eyepiece, high-power objective, total high power, and oil immersion lens of the student light microscope.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "On the student microscope the eyepiece is 10× and the high-power objective is 40×. What is the total magnification?",
+"o": [
+{
+"l": "A",
+"t": "100×"
+},
+{
+"l": "B",
+"t": "50×"
+},
+{
+"l": "C",
+"t": "400×"
+},
+{
+"l": "D",
+"t": "40×"
+}
+],
+"a": "C",
+"pics": [
+"img/ml2_1_p02_microscope_fig.webp"
+],
 "ma": [
 "Eyepiece magnifies: 10×",
 "Objective lens (high power) magnifies: 40×",
 "Total high-power magnification: 10 × 40 = 400×",
 "Immersion oil lens (used for bacterial study): 100×"
 ],
-"x": "The eyepiece magnifies 10x and the high-power objective 40x, so the total high-power magnification is their product, 400x. The 100x immersion oil lens is the one the file gives for bacterial study.",
-"pics": [
-"img/ml2_1_p02_microscope_fig.webp"
-]
+"x": "The eyepiece magnifies 10x and the high-power objective 40x, so the total high-power magnification is their product, 400x. The 100x immersion oil lens is the one the file gives for bacterial study."
+},
+{
+"id": "f2p-ml-1-b",
+"lec": "micro-p1",
+"src": "prac",
+"q": "Which lens is used to study bacteria?",
+"o": [
+{
+"l": "A",
+"t": "High-power lens (40×)"
+},
+{
+"l": "B",
+"t": "Oil immersion lens (100×)"
+},
+{
+"l": "C",
+"t": "Eyepiece (10×)"
+}
+],
+"a": "B",
+"of": "f2p-ml-1"
 },
 {
 "id": "f2p-ml-37",
 "lec": "micro-p1",
 "src": "prac",
-"q": "Write the names of the microscope parts that arrows A, B, and C point to.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which part does arrow B point to?",
+"o": [
+{
+"l": "A",
+"t": "Eyepiece (ocular lens)"
+},
+{
+"l": "B",
+"t": "Light source (illuminator)"
+},
+{
+"l": "C",
+"t": "Objective lens"
+}
+],
+"a": "C",
+"pics": [
+"img/ml2_1_p05_arrows.webp"
+],
 "ma": [
 "A: Eyepiece (ocular lens)",
 "B: Objective lens",
 "C: Light source (illuminator)"
 ],
-"x": "A is the eyepiece (ocular lens), B the objective lens and C the light source - the same three parts the file's own diagram asks you to name.",
-"pics": [
-"img/ml2_1_p05_arrows.webp"
-]
+"x": "A is the eyepiece (ocular lens), B the objective lens and C the light source - the same three parts the file's own diagram asks you to name."
 },
 {
 "id": "f2p-ml-2",
 "lec": "micro-p1",
 "src": "prac",
-"q": "List the 4 types of microscopes.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which microscope is the one used by students?",
+"o": [
+{
+"l": "A",
+"t": "Electron microscope"
+},
+{
+"l": "B",
+"t": "Light microscope"
+},
+{
+"l": "C",
+"t": "Dark-field microscope"
+},
+{
+"l": "D",
+"t": "Fluorescence microscope"
+}
+],
+"a": "B",
 "ma": [
 "1. Student (light) microscope",
 "2. Dark-field microscope",
@@ -7507,10 +7573,22 @@
 "id": "f2p-ml-3",
 "lec": "micro-p1",
 "src": "prac",
-"q": "List the types of staining techniques with examples.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Differential staining uses:",
+"o": [
+{
+"l": "A",
+"t": "One stain only"
+},
+{
+"l": "B",
+"t": "Two contrasting stains"
+},
+{
+"l": "C",
+"t": "No stain"
+}
+],
+"a": "B",
 "ma": [
 "1. Simple staining (use of a single stain)",
 "2. Differential staining (use of two contrasting stains): Gram stain & Ziehl-Neelsen (Z.N. / acid-fast) stain"
@@ -7518,13 +7596,51 @@
 "x": "Simple staining uses a single stain, while differential staining uses two contrasting stains - and the two differential stains the file names are the Gram stain and the Ziehl-Neelsen (acid-fast) stain."
 },
 {
+"id": "f2p-ml-3-b",
+"lec": "micro-p1",
+"src": "prac",
+"q": "Which stain is the acid-fast stain?",
+"o": [
+{
+"l": "A",
+"t": "Gram stain"
+},
+{
+"l": "B",
+"t": "Simple stain"
+},
+{
+"l": "C",
+"t": "Ziehl-Neelsen stain"
+}
+],
+"a": "C",
+"of": "f2p-ml-3"
+},
+{
 "id": "f2p-ml-4",
 "lec": "micro-p1",
 "src": "prac",
-"q": "Write the steps of Gram staining in order.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is the role of iodine in the Gram stain?",
+"o": [
+{
+"l": "A",
+"t": "Decolorizer"
+},
+{
+"l": "B",
+"t": "Mordant (fixation)"
+},
+{
+"l": "C",
+"t": "Primary stain"
+},
+{
+"l": "D",
+"t": "Counterstain"
+}
+],
+"a": "B",
 "ma": [
 "1. Smear preparation",
 "2. Heat fixation of smear",
@@ -7536,13 +7652,81 @@
 "x": "The order is what carries the marks: smear, heat fixation, crystal violet as the primary stain for 1 minute, iodine for 1 minute as the mordant/fixation, alcohol 95% to decolorize with immediate washing, then basic fuchsin for 1 minute as the counter stain."
 },
 {
+"id": "f2p-ml-4-b",
+"lec": "micro-p1",
+"src": "prac",
+"q": "Which step comes directly after washing off the iodine?",
+"o": [
+{
+"l": "A",
+"t": "Adding the counterstain"
+},
+{
+"l": "B",
+"t": "Heat fixation"
+},
+{
+"l": "C",
+"t": "Decolorizing with 95% alcohol"
+},
+{
+"l": "D",
+"t": "Adding crystal violet"
+}
+],
+"a": "C",
+"of": "f2p-ml-4"
+},
+{
+"id": "f2p-ml-4-c",
+"lec": "micro-p1",
+"src": "prac",
+"q": "Which counterstain is used in the Gram stain?",
+"o": [
+{
+"l": "A",
+"t": "Crystal violet"
+},
+{
+"l": "B",
+"t": "95% alcohol"
+},
+{
+"l": "C",
+"t": "Iodine"
+},
+{
+"l": "D",
+"t": "Basic fuchsin / safranin"
+}
+],
+"a": "D",
+"of": "f2p-ml-4"
+},
+{
 "id": "f2p-ml-5",
 "lec": "micro-p1",
 "src": "prac",
-"q": "Name the 4 types of bacteria according to oxygen requirements.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which bacteria lack catalase and superoxide dismutase?",
+"o": [
+{
+"l": "A",
+"t": "Micro-aerophilic bacteria"
+},
+{
+"l": "B",
+"t": "Obligate anaerobes"
+},
+{
+"l": "C",
+"t": "Facultative anaerobes"
+},
+{
+"l": "D",
+"t": "Obligate aerobes"
+}
+],
+"a": "B",
 "ma": [
 "1. Obligate aerobes",
 "2. Obligate anaerobes (lack catalase and superoxide dismutase enzymes)",
@@ -7555,10 +7739,26 @@
 "id": "f2p-ml-38",
 "lec": "micro-p2",
 "src": "prac",
-"q": "Classify culture media into their main types with examples of each.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which group contains only enriched media?",
+"o": [
+{
+"l": "A",
+"t": "Peptone water, nutrient broth and nutrient agar"
+},
+{
+"l": "B",
+"t": "TCBS, MacConkey’s agar and MSA"
+},
+{
+"l": "C",
+"t": "Blood agar, chocolate agar and Löffler’s serum"
+},
+{
+"l": "D",
+"t": "Robertson cooked meat and deep agar"
+}
+],
+"a": "C",
 "ma": [
 "A. Simple media: Peptone water, Nutrient broth, Nutrient agar",
 "B. Enriched media (for bacteria needing more nutrition): Blood agar, Chocolate agar, Löffler’s serum medium",
@@ -7572,67 +7772,160 @@
 "id": "f2p-ml-6",
 "lec": "micro-p2",
 "src": "prac",
-"q": "Identify this culture medium: type, use, and method of sterilization.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This simple liquid medium is used as a base for other media. What is it?",
+"o": [
+{
+"l": "A",
+"t": "Robertson cooked meat"
+},
+{
+"l": "B",
+"t": "Blood agar"
+},
+{
+"l": "C",
+"t": "Löffler’s serum"
+},
+{
+"l": "D",
+"t": "Peptone water"
+}
+],
+"a": "D",
+"pics": [
+"img/ml2_1_p15_peptone.webp"
+],
 "ma": [
 "Name: Peptone water",
 "Type: Simple medium",
 "Uses: Base for other media",
 "Method of sterilization: Autoclaving"
 ],
-"x": "Peptone water is 1% peptone with 0.5% NaCl, a simple medium, and it has two uses in the file: a base for other media and the indole test. Like the other simple media it is autoclaved.",
-"pics": [
-"img/ml2_1_p15_peptone.webp"
-]
+"x": "Peptone water is 1% peptone with 0.5% NaCl, a simple medium, and it has two uses in the file: a base for other media and the indole test. Like the other simple media it is autoclaved."
 },
 {
 "id": "f2p-ml-7",
 "lec": "micro-p2",
 "src": "prac",
-"q": "Identify this culture medium: type, use, and method of sterilization.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is this nutrient broth used for?",
+"o": [
+{
+"l": "A",
+"t": "Isolation of Mycobacterium tuberculosis"
+},
+{
+"l": "B",
+"t": "Culture of bacteria"
+},
+{
+"l": "C",
+"t": "Showing the type of hemolysis"
+},
+{
+"l": "D",
+"t": "Isolation of Vibrio cholerae"
+}
+],
+"a": "B",
+"pics": [
+"img/ml2_1_p16_nut_broth.webp"
+],
 "ma": [
 "Name: Nutrient broth",
 "Type: Simple medium",
 "Uses: Culture of bacteria",
 "Method of sterilization: Autoclaving"
 ],
-"x": "Nutrient broth is the peptone/NaCl base with meat filtrate added, and the meat filtrate is what makes it a culture medium rather than just a base. It is used for culturing bacteria and as the base for the coagulase test, and it is autoclaved.",
-"pics": [
-"img/ml2_1_p16_nut_broth.webp"
-]
+"x": "Nutrient broth is the peptone/NaCl base with meat filtrate added, and the meat filtrate is what makes it a culture medium rather than just a base. It is used for culturing bacteria and as the base for the coagulase test, and it is autoclaved."
+},
+{
+"id": "f2p-ml-7-b",
+"lec": "micro-p2",
+"src": "prac",
+"q": "How are peptone water, nutrient broth and nutrient agar sterilized?",
+"o": [
+{
+"l": "A",
+"t": "Hot air oven"
+},
+{
+"l": "B",
+"t": "Flaming"
+},
+{
+"l": "C",
+"t": "Filtration"
+},
+{
+"l": "D",
+"t": "Autoclaving"
+}
+],
+"a": "D",
+"of": "f2p-ml-7"
 },
 {
 "id": "f2p-ml-8",
 "lec": "micro-p2",
 "src": "prac",
-"q": "Identify this culture medium: type, uses, and method of sterilization.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This simple solid medium is the only one that shows S. aureus pigment. What is it?",
+"o": [
+{
+"l": "A",
+"t": "Mannitol salt agar"
+},
+{
+"l": "B",
+"t": "MacConkey’s agar"
+},
+{
+"l": "C",
+"t": "Nutrient agar"
+},
+{
+"l": "D",
+"t": "Blood agar"
+}
+],
+"a": "C",
+"pics": [
+"img/ml2_1_p17_nut_agar.webp"
+],
 "ma": [
 "Name: Nutrient agar",
 "Type: Simple medium",
 "Uses: (1) Base for other media, (2) Shows pigment production (e.g., golden-yellow endopigment of S. aureus)",
 "Method of sterilization: Autoclaving"
 ],
-"x": "Nutrient agar is the solid simple medium: a base for other media, and the medium that shows pigment production - the golden-yellow endopigment of S. aureus is only seen on nutrient agar, so the medium is part of the answer.",
-"pics": [
-"img/ml2_1_p17_nut_agar.webp"
-]
+"x": "Nutrient agar is the solid simple medium: a base for other media, and the medium that shows pigment production - the golden-yellow endopigment of S. aureus is only seen on nutrient agar, so the medium is part of the answer."
 },
 {
 "id": "f2p-ml-9",
 "lec": "micro-p2",
 "src": "prac",
-"q": "Identify this culture medium: type, composition, sterilization, uses, and the 3 types of hemolysis.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which enriched medium shows the type of bacterial hemolysis?",
+"o": [
+{
+"l": "A",
+"t": "Nutrient agar"
+},
+{
+"l": "B",
+"t": "Löffler’s serum"
+},
+{
+"l": "C",
+"t": "Blood agar"
+},
+{
+"l": "D",
+"t": "MacConkey’s agar"
+}
+],
+"a": "C",
+"pics": [
+"img/ml2_1_p18_blood_agar.webp"
+],
 "ma": [
 "Name: Blood agar (Type: Enriched medium)",
 "Composition & sterilization: Autoclave nutrient agar, then add blood",
@@ -7641,19 +7934,61 @@
 "2. Incomplete α-hemolysis (green): Viridans streptococci, Pneumococci",
 "3. No hemolysis (γ-hemolysis): S. epidermidis, S. saprophyticus"
 ],
-"x": "Blood agar is nutrient agar with blood added after autoclaving, which is why it counts as enriched rather than simple. Its use is to show the hemolysis type: complete beta, incomplete green alpha, or none (gamma).",
-"pics": [
-"img/ml2_1_p18_blood_agar.webp"
-]
+"x": "Blood agar is nutrient agar with blood added after autoclaving, which is why it counts as enriched rather than simple. Its use is to show the hemolysis type: complete beta, incomplete green alpha, or none (gamma)."
+},
+{
+"id": "f2p-ml-9-b",
+"lec": "micro-p2",
+"src": "prac",
+"q": "How is blood agar prepared?",
+"o": [
+{
+"l": "A",
+"t": "Add the blood, then autoclave everything"
+},
+{
+"l": "B",
+"t": "Mix 3 parts serum with 1 part glucose broth"
+},
+{
+"l": "C",
+"t": "Heat the blood with bile salts"
+},
+{
+"l": "D",
+"t": "Autoclave the nutrient agar, then add the blood"
+}
+],
+"a": "D",
+"of": "f2p-ml-9"
 },
 {
 "id": "f2p-ml-10",
 "lec": "micro-p2",
 "src": "prac",
-"q": "Identify this culture medium: type, composition, use, and sterilization.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "How is this chocolate agar made?",
+"o": [
+{
+"l": "A",
+"t": "By heating blood agar at 100°C for 2 minutes"
+},
+{
+"l": "B",
+"t": "By adding blood without any heating"
+},
+{
+"l": "C",
+"t": "By adding serum to glucose broth"
+},
+{
+"l": "D",
+"t": "By adding bile salts to nutrient agar"
+}
+],
+"a": "A",
+"pics": [
+"img/ml2_1_p20_choc_agar.webp"
+],
 "ma": [
 "Name: Chocolate agar",
 "Type: Enriched medium",
@@ -7661,58 +7996,160 @@
 "Uses: Growth of fastidious organisms needing extra nutrition (e.g., Neisseria)",
 "Sterilization: Autoclaving (base)"
 ],
-"x": "Chocolate agar is blood agar heated to 100°C for 2 minutes, and that heating is what makes it enriched. It grows the fastidious organisms that need extra nutrition, Neisseria being the example.",
-"pics": [
-"img/ml2_1_p20_choc_agar.webp"
-]
+"x": "Chocolate agar is blood agar heated to 100°C for 2 minutes, and that heating is what makes it enriched. It grows the fastidious organisms that need extra nutrition, Neisseria being the example."
 },
 {
 "id": "f2p-ml-11",
 "lec": "micro-p2",
 "src": "prac",
-"q": "Identify this culture medium: type, composition, and use.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is the composition of this Löffler’s serum medium?",
+"o": [
+{
+"l": "A",
+"t": "3 parts serum + 1 part glucose broth"
+},
+{
+"l": "B",
+"t": "Nutrient agar + blood"
+},
+{
+"l": "C",
+"t": "1 part serum + 3 parts glucose broth"
+},
+{
+"l": "D",
+"t": "Heated blood agar"
+}
+],
+"a": "A",
+"pics": [
+"img/ml2_1_p21_loffler.webp"
+],
 "ma": [
 "Name: Löffler’s serum medium",
 "Type: Enriched medium",
 "Composition: 3 parts serum + 1 part glucose broth",
 "Use: Isolation of Corynebacterium diphtheriae (requires serum)"
 ],
-"x": "Löffler's serum is 3 parts serum with 1 part glucose broth, an enriched medium, and the serum is exactly why it is used to isolate diphtheria - the organism needs serum.",
-"pics": [
-"img/ml2_1_p21_loffler.webp"
-]
+"x": "Löffler's serum is 3 parts serum with 1 part glucose broth, an enriched medium, and the serum is exactly why it is used to isolate diphtheria - the organism needs serum."
+},
+{
+"id": "f2p-ml-11-b",
+"lec": "micro-p2",
+"src": "prac",
+"q": "Which organism is isolated on Löffler’s serum?",
+"o": [
+{
+"l": "A",
+"t": "Neisseria"
+},
+{
+"l": "B",
+"t": "Corynebacterium diphtheriae"
+},
+{
+"l": "C",
+"t": "Vibrio cholerae"
+},
+{
+"l": "D",
+"t": "Mycobacterium tuberculosis"
+}
+],
+"a": "B",
+"of": "f2p-ml-11"
 },
 {
 "id": "f2p-ml-12",
 "lec": "micro-p2",
 "src": "prac",
-"q": "Identify this culture medium: type, use, and selective agent.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which organism is cultured on this Lowenstein-Jensen medium?",
+"o": [
+{
+"l": "A",
+"t": "Neisseria"
+},
+{
+"l": "B",
+"t": "Mycobacterium tuberculosis"
+},
+{
+"l": "C",
+"t": "Vibrio cholerae"
+},
+{
+"l": "D",
+"t": "Corynebacterium diphtheriae"
+}
+],
+"a": "B",
+"pics": [
+"img/ml2_1_p22_lj1.webp"
+],
 "ma": [
 "Name: Lowenstein-Jensen (L-J) medium",
 "Type: Selective medium",
 "Use: Culture of Mycobacterium tuberculosis",
 "Why selective? Malachite green inhibits all bacteria except M. tuberculosis"
 ],
-"x": "L-J is 3 parts fresh beaten eggs with 1 part water plus malachite green. The malachite green is what makes it selective: it inhibits all bacteria except M. tuberculosis, which is the organism it cultures.",
+"x": "L-J is 3 parts fresh beaten eggs with 1 part water plus malachite green. The malachite green is what makes it selective: it inhibits all bacteria except M. tuberculosis, which is the organism it cultures."
+},
+{
+"id": "f2p-ml-12-b",
+"lec": "micro-p2",
+"src": "prac",
+"q": "Which substance makes Lowenstein-Jensen medium selective?",
+"o": [
+{
+"l": "A",
+"t": "High salt"
+},
+{
+"l": "B",
+"t": "Bile salts"
+},
+{
+"l": "C",
+"t": "Neutral red"
+},
+{
+"l": "D",
+"t": "Malachite green"
+}
+],
+"a": "D",
 "pics": [
-"img/ml2_1_p22_lj1.webp",
 "img/ml2_1_p22_lj2.webp"
-]
+],
+"of": "f2p-ml-12"
 },
 {
 "id": "f2p-ml-13",
 "lec": "micro-p2",
 "src": "prac",
-"q": "Identify this culture medium: type, use, selective agent, and differential components.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which organism is isolated on this TCBS agar?",
+"o": [
+{
+"l": "A",
+"t": "Vibrio cholerae"
+},
+{
+"l": "B",
+"t": "Corynebacterium diphtheriae"
+},
+{
+"l": "C",
+"t": "Mycobacterium tuberculosis"
+},
+{
+"l": "D",
+"t": "Staphylococcus aureus"
+}
+],
+"a": "A",
+"pics": [
+"img/ml2_1_p23_tcbs.webp"
+],
 "ma": [
 "Name: TCBS (Thiosulfate Citrate Bile Salt Sucrose) agar",
 "Type: Selective & differential medium",
@@ -7720,19 +8157,61 @@
 "Why selective? Alkaline pH",
 "Why differential? Test sugar = sucrose; Indicator = bromothymol blue"
 ],
-"x": "TCBS is selective because of its alkaline pH and differential because of sucrose with bromothymol blue as the indicator. That combination is what isolates Vibrio cholerae and shows its reaction.",
-"pics": [
-"img/ml2_1_p23_tcbs.webp"
-]
+"x": "TCBS is selective because of its alkaline pH and differential because of sucrose with bromothymol blue as the indicator. That combination is what isolates Vibrio cholerae and shows its reaction."
+},
+{
+"id": "f2p-ml-13-b",
+"lec": "micro-p2",
+"src": "prac",
+"q": "What are the test sugar and indicator of TCBS?",
+"o": [
+{
+"l": "A",
+"t": "Lactose and neutral red"
+},
+{
+"l": "B",
+"t": "Sucrose and bromothymol blue"
+},
+{
+"l": "C",
+"t": "Glucose and malachite green"
+},
+{
+"l": "D",
+"t": "Mannitol and phenol red"
+}
+],
+"a": "B",
+"of": "f2p-ml-13"
 },
 {
 "id": "f2p-ml-14",
 "lec": "micro-p2",
 "src": "prac",
-"q": "Identify this culture medium: type, use, selective agent, and differential components.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This medium isolates the Enterobacteriaceae family. What is it?",
+"o": [
+{
+"l": "A",
+"t": "Lowenstein-Jensen medium"
+},
+{
+"l": "B",
+"t": "TCBS agar"
+},
+{
+"l": "C",
+"t": "Mannitol salt agar"
+},
+{
+"l": "D",
+"t": "MacConkey’s agar"
+}
+],
+"a": "D",
+"pics": [
+"img/ml2_1_p24_macconkey.webp"
+],
 "ma": [
 "Name: MacConkey’s agar",
 "Type: Selective & differential medium",
@@ -7740,19 +8219,87 @@
 "Why selective? Bile salts (inhibit non-intestinal bacteria)",
 "Why differential? Test sugar = lactose; Indicator = neutral red"
 ],
-"x": "MacConkey is selective because of the bile salts, which inhibit non-intestinal bacteria, and differential because of lactose with neutral red. That is why it is the medium for the Enterobacteriaceae family.",
-"pics": [
-"img/ml2_1_p24_macconkey.webp"
-]
+"x": "MacConkey is selective because of the bile salts, which inhibit non-intestinal bacteria, and differential because of lactose with neutral red. That is why it is the medium for the Enterobacteriaceae family."
+},
+{
+"id": "f2p-ml-14-b",
+"lec": "micro-p2",
+"src": "prac",
+"q": "What makes MacConkey’s agar selective?",
+"o": [
+{
+"l": "A",
+"t": "Alkaline pH"
+},
+{
+"l": "B",
+"t": "Bile salts"
+},
+{
+"l": "C",
+"t": "High salt"
+},
+{
+"l": "D",
+"t": "Malachite green"
+}
+],
+"a": "B",
+"of": "f2p-ml-14"
+},
+{
+"id": "f2p-ml-14-c",
+"lec": "micro-p2",
+"src": "prac",
+"q": "What are the test sugar and indicator of MacConkey’s agar?",
+"o": [
+{
+"l": "A",
+"t": "Mannitol and phenol red"
+},
+{
+"l": "B",
+"t": "Lactose and neutral red"
+},
+{
+"l": "C",
+"t": "Sucrose and bromothymol blue"
+},
+{
+"l": "D",
+"t": "Glucose and malachite green"
+}
+],
+"a": "B",
+"of": "f2p-ml-14"
 },
 {
 "id": "f2p-ml-15",
 "lec": "micro-p2",
 "src": "prac",
-"q": "Identify this culture medium: type, use, selective agent, and differential components.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What makes this mannitol salt agar selective for staphylococci?",
+"o": [
+{
+"l": "A",
+"t": "Alkaline pH"
+},
+{
+"l": "B",
+"t": "Bile salts"
+},
+{
+"l": "C",
+"t": "Malachite green"
+},
+{
+"l": "D",
+"t": "High salt (7.5% NaCl)"
+}
+],
+"a": "D",
+"pics": [
+"img/ml2_1_p34_msa_pos1.webp"
+],
 "ma": [
 "Name: Mannitol Salt Agar (MSA)",
 "Type: Selective & differential medium",
@@ -7760,296 +8307,667 @@
 "Why selective? High salt (7.5% NaCl) selects salt-tolerant Staphylococci",
 "Why differential? Test sugar = mannitol; Indicator = phenol red"
 ],
-"x": "MSA is selective by its high salt, 7.5% NaCl, which only the salt-tolerant staphylococci survive, and differential by mannitol with phenol red. That is why its job is differentiating the staphylococci.",
-"pics": [
-"img/ml2_1_p34_msa_pos1.webp"
-]
+"x": "MSA is selective by its high salt, 7.5% NaCl, which only the salt-tolerant staphylococci survive, and differential by mannitol with phenol red. That is why its job is differentiating the staphylococci."
+},
+{
+"id": "f2p-ml-15-b",
+"lec": "micro-p2",
+"src": "prac",
+"q": "What are the test sugar and indicator of mannitol salt agar?",
+"o": [
+{
+"l": "A",
+"t": "Mannitol and phenol red"
+},
+{
+"l": "B",
+"t": "Lactose and neutral red"
+},
+{
+"l": "C",
+"t": "Glucose and malachite green"
+},
+{
+"l": "D",
+"t": "Sucrose and bromothymol blue"
+}
+],
+"a": "A",
+"of": "f2p-ml-15"
 },
 {
 "id": "f2p-ml-16",
 "lec": "micro-p2",
 "src": "prac",
-"q": "Identify this anaerobic medium: type, use, and sterilization.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is this medium for anaerobic bacteria?",
+"o": [
+{
+"l": "A",
+"t": "Robertson cooked meat"
+},
+{
+"l": "B",
+"t": "Peptone water"
+},
+{
+"l": "C",
+"t": "Löffler’s serum"
+},
+{
+"l": "D",
+"t": "Lowenstein-Jensen medium"
+}
+],
+"a": "A",
+"pics": [
+"img/ml2_1_p26_rcm.webp"
+],
 "ma": [
 "Name: Robertson cooked meat medium",
 "Type: Anaerobic medium",
 "Use: Culture anaerobic bacteria (e.g., Clostridium) and microaerophilic bacteria",
 "Sterilization: Autoclave"
 ],
-"x": "Robertson cooked meat is the anaerobic medium, autoclaved, used for anaerobic bacteria such as Clostridium and also for microaerophilic bacteria.",
-"pics": [
-"img/ml2_1_p26_rcm.webp"
-]
+"x": "Robertson cooked meat is the anaerobic medium, autoclaved, used for anaerobic bacteria such as Clostridium and also for microaerophilic bacteria."
 },
 {
 "id": "f2p-ml-39",
 "lec": "micro-p2",
 "src": "prac",
-"q": "Identify this apparatus and state its two main uses.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is this apparatus?",
+"o": [
+{
+"l": "A",
+"t": "Hot air oven"
+},
+{
+"l": "B",
+"t": "Autoclave"
+},
+{
+"l": "C",
+"t": "Plasma sterilizer"
+},
+{
+"l": "D",
+"t": "Anaerobic gas pack jar"
+}
+],
+"a": "D",
+"pics": [
+"img/ml2_1_p27_gasjar.webp"
+],
 "ma": [
 "Name: Anaerobic gas pack jar",
 "1. Culture anaerobic bacteria (e.g., Clostridium)",
 "2. Culture microaerophilic bacteria"
 ],
-"x": "The anaerobic gas pack jar has two uses: anaerobes such as Clostridium, and microaerophiles needing a low oxygen tension of 2-10% - Helicobacter, Campylobacter (grown at 42°C) and M. bovis.",
-"pics": [
-"img/ml2_1_p27_gasjar.webp"
-]
+"x": "The anaerobic gas pack jar has two uses: anaerobes such as Clostridium, and microaerophiles needing a low oxygen tension of 2-10% - Helicobacter, Campylobacter (grown at 42°C) and M. bovis."
+},
+{
+"id": "f2p-ml-39-b",
+"lec": "micro-p2",
+"src": "prac",
+"q": "What is the anaerobic gas pack jar used for?",
+"o": [
+{
+"l": "A",
+"t": "Sterilization by dry heat"
+},
+{
+"l": "B",
+"t": "Culture of anaerobic and microaerophilic bacteria"
+},
+{
+"l": "C",
+"t": "Sterilization by filtration"
+},
+{
+"l": "D",
+"t": "Measuring antibiotic sensitivity"
+}
+],
+"a": "B",
+"of": "f2p-ml-39"
 },
 {
 "id": "f2p-ml-17",
 "lec": "micro-p3",
 "src": "prac",
-"q": "Identify this laboratory tool, its use, and its method of sterilization.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "How is this bacteriological loop sterilized?",
+"o": [
+{
+"l": "A",
+"t": "Gas plasma"
+},
+{
+"l": "B",
+"t": "Autoclaving"
+},
+{
+"l": "C",
+"t": "Filtration"
+},
+{
+"l": "D",
+"t": "Flaming (red heat)"
+}
+],
+"a": "D",
+"pics": [
+"img/ml2_1_p28_loop.webp"
+],
 "ma": [
 "Tool: Bacteriological loop",
 "Use: Cultivation of bacteria",
 "Sterilization: By flaming (red heat)"
 ],
-"x": "The bacteriological loop is for cultivation of bacteria, and it is sterilized by flaming to red heat rather than in an oven.",
-"pics": [
-"img/ml2_1_p28_loop.webp"
-]
+"x": "The bacteriological loop is for cultivation of bacteria, and it is sterilized by flaming to red heat rather than in an oven."
 },
 {
 "id": "f2p-ml-40",
 "lec": "micro-p3",
 "src": "prac",
-"q": "Name the technique shown in the diagram and state its use.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is this technique called?",
+"o": [
+{
+"l": "A",
+"t": "Plating out (streak plate)"
+},
+{
+"l": "B",
+"t": "E-test"
+},
+{
+"l": "C",
+"t": "Disc diffusion"
+},
+{
+"l": "D",
+"t": "Heat fixation"
+}
+],
+"a": "A",
+"pics": [
+"img/ml2_1_p29_plating_out.webp"
+],
 "ma": [
 "Technique: Plating out (streak plate method)",
 "Use: Bacterial culture / isolation with bacteriological loop"
 ],
-"x": "The technique is plating out: bacterial culture with the loop, spreading the sample over the plate so the organisms grow and separate.",
-"pics": [
-"img/ml2_1_p29_plating_out.webp"
-]
+"x": "The technique is plating out: bacterial culture with the loop, spreading the sample over the plate so the organisms grow and separate."
 },
 {
 "id": "f2p-ml-18",
 "lec": "micro-p3",
 "src": "prac",
-"q": "Identify the organism, stain, shape, arrangement, and catalase test result.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "How are these staphylococci arranged?",
+"o": [
+{
+"l": "A",
+"t": "Grape-like clusters"
+},
+{
+"l": "B",
+"t": "Chains"
+},
+{
+"l": "C",
+"t": "Pairs (diplococci)"
+}
+],
+"a": "A",
+"pics": [
+"img/ml2_1_p30_staph1.webp"
+],
 "ma": [
 "Organism: Staphylococci",
 "Stain / Gram reaction: Gram stain — Gram-positive",
 "Shape & arrangement: Cocci in grape-like clusters",
 "Catalase test result: Positive (+ve)"
 ],
-"x": "Gram-positive cocci in grape-like clusters with a positive catalase test. The clusters are what separate staphylococci from the chains of streptococci, and the catalase result confirms it.",
-"pics": [
-"img/ml2_1_p30_staph1.webp",
-"img/ml2_1_p31_staph2.webp"
-]
+"x": "Gram-positive cocci in grape-like clusters with a positive catalase test. The clusters are what separate staphylococci from the chains of streptococci, and the catalase result confirms it."
 },
 {
 "id": "f2p-ml-41",
 "lec": "micro-p3",
 "src": "prac",
-"q": "Identify the medium, type, hemolytic reaction, and organisms shown on these blood agar plates (no hemolysis).",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which type of hemolysis do these blood agar plates show?",
+"o": [
+{
+"l": "A",
+"t": "Alpha (incomplete hemolysis)"
+},
+{
+"l": "B",
+"t": "Beta (complete hemolysis)"
+},
+{
+"l": "C",
+"t": "Gamma (no hemolysis)"
+}
+],
+"a": "C",
+"pics": [
+"img/ml2_1_p32_gamma1.webp"
+],
 "ma": [
 "Medium: Blood agar (enriched medium)",
 "Reaction: γ-hemolysis (gamma hemolysis = no hemolysis)",
 "Organisms: Staphylococcus epidermidis, Staphylococcus saprophyticus"
 ],
-"x": "No hemolysis around the colonies is gamma hemolysis, and the organisms the file gives for it are S. epidermidis and S. saprophyticus on blood agar.",
-"pics": [
-"img/ml2_1_p32_gamma1.webp",
-"img/ml2_1_p32_gamma2.webp"
-]
+"x": "No hemolysis around the colonies is gamma hemolysis, and the organisms the file gives for it are S. epidermidis and S. saprophyticus on blood agar."
+},
+{
+"id": "f2p-ml-41-b",
+"lec": "micro-p3",
+"src": "prac",
+"q": "Which organisms give gamma (no) hemolysis?",
+"o": [
+{
+"l": "A",
+"t": "Pneumococci and Strept. viridans"
+},
+{
+"l": "B",
+"t": "Staph. epidermidis and Staph. saprophyticus"
+},
+{
+"l": "C",
+"t": "Staph. aureus and Strept. pyogenes"
+}
+],
+"a": "B",
+"of": "f2p-ml-41"
 },
 {
 "id": "f2p-ml-25",
 "lec": "micro-p3",
 "src": "prac",
-"q": "Identify the medium, type, hemolytic reaction, and organisms showing complete clear hemolysis.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "These colonies have completely clear zones around them. Which type of hemolysis is this?",
+"o": [
+{
+"l": "A",
+"t": "Alpha"
+},
+{
+"l": "B",
+"t": "Beta"
+},
+{
+"l": "C",
+"t": "Gamma"
+}
+],
+"a": "B",
+"pics": [
+"img/ml2_1_p33_beta1.webp"
+],
 "ma": [
 "Medium: Blood agar (enriched medium)",
 "Reaction: β-hemolysis (complete hemolysis)",
 "Organisms: Staphylococcus aureus, Streptococcus pyogenes, Streptococcus agalactiae"
 ],
-"x": "Complete, clear hemolysis is beta hemolysis, and the file's organisms for it are S. aureus, Str. pyogenes and Str. agalactiae.",
-"pics": [
-"img/ml2_1_p33_beta1.webp",
-"img/ml2_1_p33_beta2.webp"
-]
+"x": "Complete, clear hemolysis is beta hemolysis, and the file's organisms for it are S. aureus, Str. pyogenes and Str. agalactiae."
+},
+{
+"id": "f2p-ml-25-b",
+"lec": "micro-p3",
+"src": "prac",
+"q": "Which organisms give complete (beta) hemolysis?",
+"o": [
+{
+"l": "A",
+"t": "Pneumococci and Strept. viridans"
+},
+{
+"l": "B",
+"t": "Staph. aureus, Strept. pyogenes and Strept. agalactiae"
+},
+{
+"l": "C",
+"t": "Staph. epidermidis and Staph. saprophyticus"
+}
+],
+"a": "B",
+"of": "f2p-ml-25"
 },
 {
 "id": "f2p-ml-19",
 "lec": "micro-p3",
 "src": "prac",
-"q": "Identify the organism, medium, type, and reaction shown (yellow colonies).",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Why are these Staph. aureus colonies yellow on mannitol salt agar?",
+"o": [
+{
+"l": "A",
+"t": "Sucrose fermentation"
+},
+{
+"l": "B",
+"t": "Mannitol fermentation"
+},
+{
+"l": "C",
+"t": "Complete hemolysis"
+},
+{
+"l": "D",
+"t": "Endopigment production"
+}
+],
+"a": "B",
+"pics": [
+"img/ml2_1_p34_msa_pos1.webp"
+],
 "ma": [
 "Organism: Staphylococcus aureus (mannitol fermenter)",
 "Medium: Mannitol Salt Agar (MSA — selective & differential medium)",
 "Reaction: Yellow colonies due to mannitol fermentation"
 ],
-"x": "Yellow colonies on MSA mean the organism fermented mannitol, and on this selective- differential medium that identifies S. aureus.",
-"pics": [
-"img/ml2_1_p34_msa_pos1.webp",
-"img/ml2_1_p34_msa_pos2.webp"
-]
+"x": "Yellow colonies on MSA mean the organism fermented mannitol, and on this selective- differential medium that identifies S. aureus."
 },
 {
 "id": "f2p-ml-20",
 "lec": "micro-p3",
 "src": "prac",
-"q": "Identify the organism, medium, and pigment reaction shown.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Why are these Staph. aureus colonies golden-yellow on nutrient agar?",
+"o": [
+{
+"l": "A",
+"t": "Endopigment production"
+},
+{
+"l": "B",
+"t": "Lactose fermentation"
+},
+{
+"l": "C",
+"t": "Incomplete hemolysis"
+},
+{
+"l": "D",
+"t": "Mannitol fermentation"
+}
+],
+"a": "A",
+"pics": [
+"img/ml2_1_p35_endopigment.webp"
+],
 "ma": [
 "Organism: Staphylococcus aureus",
 "Medium: Nutrient agar (pigment production is only seen on nutrient agar)",
 "Reaction: Golden-yellow colonies (endopigment production)"
 ],
-"x": "The golden-yellow colour is an endopigment, and pigment production is only seen on nutrient agar - so the medium has to be named along with the organism.",
-"pics": [
-"img/ml2_1_p35_endopigment.webp"
-]
+"x": "The golden-yellow colour is an endopigment, and pigment production is only seen on nutrient agar - so the medium has to be named along with the organism."
 },
 {
 "id": "f2p-ml-21",
 "lec": "micro-p3",
 "src": "prac",
-"q": "Identify this test and give a positive and a negative organism.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This test detects the enzyme that turns H2O2 into water and oxygen bubbles. What is it?",
+"o": [
+{
+"l": "A",
+"t": "Coagulase test"
+},
+{
+"l": "B",
+"t": "Oxidase test"
+},
+{
+"l": "C",
+"t": "Catalase test"
+},
+{
+"l": "D",
+"t": "E-test"
+}
+],
+"a": "C",
+"pics": [
+"img/ml2_1_p36_cat1.webp"
+],
 "ma": [
 "Test: Catalase test",
 "Principle: Detects catalase enzyme converting H2O2 → H2O + O2 (bubbles)",
 "Positive (+ve): Staphylococci",
 "Negative (−ve): Streptococci"
 ],
-"x": "Catalase converts H2O2 into water and oxygen, so bubbles mean a positive test: staphylococci are positive and streptococci negative.",
-"pics": [
-"img/ml2_1_p36_cat1.webp",
-"img/ml2_1_p36_cat2.webp"
-]
+"x": "Catalase converts H2O2 into water and oxygen, so bubbles mean a positive test: staphylococci are positive and streptococci negative."
+},
+{
+"id": "f2p-ml-21-b",
+"lec": "micro-p3",
+"src": "prac",
+"q": "Which organisms are catalase negative?",
+"o": [
+{
+"l": "A",
+"t": "Streptococci"
+},
+{
+"l": "B",
+"t": "Staph. epidermidis"
+},
+{
+"l": "C",
+"t": "Staph. aureus"
+}
+],
+"a": "A",
+"of": "f2p-ml-21"
 },
 {
 "id": "f2p-ml-22",
 "lec": "micro-p3",
 "src": "prac",
-"q": "Identify this test and give a positive and a negative organism.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This test is positive with Staph. aureus and negative with Staph. epidermidis. What is it?",
+"o": [
+{
+"l": "A",
+"t": "E-test"
+},
+{
+"l": "B",
+"t": "Catalase test"
+},
+{
+"l": "C",
+"t": "Coagulase test"
+},
+{
+"l": "D",
+"t": "Oxidase test"
+}
+],
+"a": "C",
+"pics": [
+"img/ml2_1_p37_coagulase.webp"
+],
 "ma": [
 "Test: Coagulase test",
 "Principle: Detects production of coagulase enzyme",
 "Positive (+ve): Staphylococcus aureus",
 "Negative (−ve): Staphylococcus epidermidis"
 ],
-"x": "The coagulase test detects the coagulase enzyme: S. aureus is positive and S. epidermidis negative, which is exactly how the two are separated.",
-"pics": [
-"img/ml2_1_p37_coagulase.webp"
-]
+"x": "The coagulase test detects the coagulase enzyme: S. aureus is positive and S. epidermidis negative, which is exactly how the two are separated."
 },
 {
 "id": "f2p-ml-23",
 "lec": "micro-p3",
 "src": "prac",
-"q": "Identify this antibiotic susceptibility test and state its use.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is this antibiotic susceptibility test?",
+"o": [
+{
+"l": "A",
+"t": "Disc diffusion test (Kirby-Bauer)"
+},
+{
+"l": "B",
+"t": "E-test"
+},
+{
+"l": "C",
+"t": "Oxidase test"
+},
+{
+"l": "D",
+"t": "Coagulase test"
+}
+],
+"a": "A",
+"pics": [
+"img/ml2_1_p38_disc_diff.webp"
+],
 "ma": [
 "Test: Disc diffusion test (Kirby-Bauer)",
 "Use: Measuring antibiotic sensitivity / susceptibility"
 ],
-"x": "The disc diffusion test measures antibiotic sensitivity: the zone around each disc shows how susceptible the organism is to that antibiotic.",
-"pics": [
-"img/ml2_1_p38_disc_diff.webp"
-]
+"x": "The disc diffusion test measures antibiotic sensitivity: the zone around each disc shows how susceptible the organism is to that antibiotic."
 },
 {
 "id": "f2p-ml-42",
 "lec": "micro-p3",
 "src": "prac",
-"q": "Identify this antibiotic susceptibility test (strip with MIC scale) and state its use.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This test uses a strip with an MIC scale. What is it?",
+"o": [
+{
+"l": "A",
+"t": "E-test"
+},
+{
+"l": "B",
+"t": "Disc diffusion test"
+},
+{
+"l": "C",
+"t": "Oxidase test"
+},
+{
+"l": "D",
+"t": "Catalase test"
+}
+],
+"a": "A",
+"pics": [
+"img/ml2_1_p39_etest.webp"
+],
 "ma": [
 "Test: E-test",
 "Use: Measuring antibiotic sensitivity / susceptibility (MIC)"
 ],
-"x": "The E-test strip carries a gradient of the antibiotic with an MIC scale, so it gives the MIC value rather than just sensitive or resistant.",
-"pics": [
-"img/ml2_1_p39_etest.webp"
-]
+"x": "The E-test strip carries a gradient of the antibiotic with an MIC scale, so it gives the MIC value rather than just sensitive or resistant."
 },
 {
 "id": "f2p-ml-24",
 "lec": "micro-p4",
 "src": "prac",
-"q": "Identify the organism, stain, Gram reaction, shape, arrangement, and catalase result.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "How are these Streptococcus pyogenes cells arranged?",
+"o": [
+{
+"l": "A",
+"t": "Grape-like clusters"
+},
+{
+"l": "B",
+"t": "Pairs (diplococci)"
+},
+{
+"l": "C",
+"t": "Chains"
+}
+],
+"a": "C",
+"pics": [
+"img/ml2_2_p02_strep_pyogenes.webp"
+],
 "ma": [
 "Organism: Streptococcus pyogenes",
 "Stain / Gram reaction: Gram stain — Gram-positive",
 "Shape & arrangement: Cocci in chains",
 "Catalase test result: Negative (−ve)"
 ],
-"x": "Gram-positive cocci in chains with a negative catalase test - the chains and the negative catalase are the two features that put it with streptococci rather than staphylococci.",
-"pics": [
-"img/ml2_2_p02_strep_pyogenes.webp"
-]
+"x": "Gram-positive cocci in chains with a negative catalase test - the chains and the negative catalase are the two features that put it with streptococci rather than staphylococci."
 },
 {
 "id": "f2p-ml-26",
 "lec": "micro-p4",
 "src": "prac",
-"q": "Identify the medium, hemolytic reaction (greenish zone), and causative organisms.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which type of hemolysis gives this greenish zone?",
+"o": [
+{
+"l": "A",
+"t": "Beta (complete)"
+},
+{
+"l": "B",
+"t": "Gamma (none)"
+},
+{
+"l": "C",
+"t": "Alpha (incomplete)"
+}
+],
+"a": "C",
+"pics": [
+"img/ml2_2_p04_alpha_hem.webp"
+],
 "ma": [
 "Medium: Blood agar",
 "Reaction: α-hemolysis (incomplete / green hemolysis around colonies)",
 "Organisms: Pneumococci, Streptococcus viridans"
 ],
-"x": "The greenish zone is alpha hemolysis, the incomplete type, and the file's organisms for it are pneumococci and Str. viridans.",
-"pics": [
-"img/ml2_2_p04_alpha_hem.webp"
-]
+"x": "The greenish zone is alpha hemolysis, the incomplete type, and the file's organisms for it are pneumococci and Str. viridans."
+},
+{
+"id": "f2p-ml-26-b",
+"lec": "micro-p4",
+"src": "prac",
+"q": "Which organisms give greenish (alpha) hemolysis?",
+"o": [
+{
+"l": "A",
+"t": "Staph. aureus and Strept. pyogenes"
+},
+{
+"l": "B",
+"t": "Staph. epidermidis and Staph. saprophyticus"
+},
+{
+"l": "C",
+"t": "Pneumococci and Strept. viridans"
+}
+],
+"a": "C",
+"of": "f2p-ml-26"
 },
 {
 "id": "f2p-ml-27",
 "lec": "micro-p4",
 "src": "prac",
-"q": "Identify the organism, stain, Gram reaction, shape, arrangement, special appearance, and oxidase result.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "These Gram-negative diplococci lie inside and outside pus cells. Which organism is it?",
+"o": [
+{
+"l": "A",
+"t": "Staphylococcus aureus"
+},
+{
+"l": "B",
+"t": "Clostridium tetani"
+},
+{
+"l": "C",
+"t": "Neisseria"
+},
+{
+"l": "D",
+"t": "Streptococcus pyogenes"
+}
+],
+"a": "C",
+"pics": [
+"img/ml2_2_p05_neisseria.webp"
+],
 "ma": [
 "Organism: Neisseria",
 "Stain / Gram reaction: Gram stain — Gram-negative",
@@ -8057,128 +8975,315 @@
 "Special appearance: Intra- and extra-cellular cocci inside/outside pus cells",
 "Oxidase test result: Positive (+ve)"
 ],
-"x": "Gram-negative diplococci that are oxidase positive, and the special appearance is that the cocci are both inside and outside the pus cells.",
-"pics": [
-"img/ml2_2_p05_neisseria.webp"
-]
+"x": "Gram-negative diplococci that are oxidase positive, and the special appearance is that the cocci are both inside and outside the pus cells."
 },
 {
 "id": "f2p-ml-43",
 "lec": "micro-p4",
 "src": "prac",
-"q": "Identify the organism and culture medium shown, state the medium type, and explain why this medium is used.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Why is this Neisseria grown on chocolate agar?",
+"o": [
+{
+"l": "A",
+"t": "It is fastidious and needs extra nutrition"
+},
+{
+"l": "B",
+"t": "It needs high salt"
+},
+{
+"l": "C",
+"t": "It is an obligate anaerobe"
+},
+{
+"l": "D",
+"t": "It needs an alkaline pH"
+}
+],
+"a": "A",
+"pics": [
+"img/ml2_2_p06_neisseria_choc.webp"
+],
 "ma": [
 "Organism: Neisseria",
 "Medium: Chocolate agar (Type: Enriched medium)",
 "Why chocolate agar? Neisseria is a fastidious organism needing extra nutrition"
 ],
-"x": "Neisseria is fastidious and needs more nutrition, which is why it is grown on chocolate agar - the enriched medium.",
-"pics": [
-"img/ml2_2_p06_neisseria_choc.webp"
-]
+"x": "Neisseria is fastidious and needs more nutrition, which is why it is grown on chocolate agar - the enriched medium."
 },
 {
 "id": "f2p-ml-28",
 "lec": "micro-p4",
 "src": "prac",
-"q": "Identify this test, what it detects, and the organism it is the key test for.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This is the key test for detecting Neisseria. What is it?",
+"o": [
+{
+"l": "A",
+"t": "Coagulase test"
+},
+{
+"l": "B",
+"t": "Catalase test"
+},
+{
+"l": "C",
+"t": "Disc diffusion test"
+},
+{
+"l": "D",
+"t": "Oxidase test"
+}
+],
+"a": "D",
+"pics": [
+"img/ml2_2_p07_oxidase.webp"
+],
 "ma": [
 "Test: Oxidase test (key test for detection of Neisseria)",
 "Detects: Oxidase enzyme",
 "Positive (+ve): Neisseria"
 ],
-"x": "The oxidase test detects the oxidase enzyme: positive for Neisseria and negative for the Enterobacteriaceae such as E. coli and Klebsiella, which is why the file calls it the key test for Neisseria.",
-"pics": [
-"img/ml2_2_p07_oxidase.webp"
-]
+"x": "The oxidase test detects the oxidase enzyme: positive for Neisseria and negative for the Enterobacteriaceae such as E. coli and Klebsiella, which is why the file calls it the key test for Neisseria."
 },
 {
 "id": "f2p-ml-29",
 "lec": "micro-p4",
 "src": "prac",
-"q": "Identify the organism, Gram reaction, shape, reason for drum-stick appearance, and culture medium.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What gives Clostridium tetani its drum-stick appearance?",
+"o": [
+{
+"l": "A",
+"t": "A spherical, terminal, bulging spore"
+},
+{
+"l": "B",
+"t": "A central spore that does not bulge"
+},
+{
+"l": "C",
+"t": "Grape-like clusters"
+},
+{
+"l": "D",
+"t": "Budding yeast cells"
+}
+],
+"a": "A",
+"pics": [
+"img/ml2_2_p09_cl_tetani.webp"
+],
 "ma": [
 "Organism: Clostridium tetani",
 "Stain / Gram reaction: Gram-positive bacilli",
 "Why drum-stick appearance? Spherical, terminal, bulging spore",
 "Culture media: Robertson cooked meat / anaerobic jar"
 ],
-"x": "The drum-stick shape comes from a spherical, terminal, bulging spore, and the organism is a Gram-positive bacillus grown in cooked meat or an anaerobic jar.",
-"pics": [
-"img/ml2_2_p09_cl_tetani.webp"
-]
+"x": "The drum-stick shape comes from a spherical, terminal, bulging spore, and the organism is a Gram-positive bacillus grown in cooked meat or an anaerobic jar."
+},
+{
+"id": "f2p-ml-29-b",
+"lec": "micro-p4",
+"src": "prac",
+"q": "Which medium is used to culture Clostridium tetani?",
+"o": [
+{
+"l": "A",
+"t": "Löffler’s serum"
+},
+{
+"l": "B",
+"t": "Robertson cooked meat"
+},
+{
+"l": "C",
+"t": "TCBS agar"
+},
+{
+"l": "D",
+"t": "Lowenstein-Jensen medium"
+}
+],
+"a": "B",
+"of": "f2p-ml-29"
 },
 {
 "id": "f2p-ml-44",
 "lec": "micro-p4",
 "src": "prac",
-"q": "Identify the organism group shown: stain, Gram reaction, shape, and an example.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What are the Gram reaction and shape of organisms like E. coli and Klebsiella, shown here?",
+"o": [
+{
+"l": "A",
+"t": "Gram-negative bacilli"
+},
+{
+"l": "B",
+"t": "Gram-positive bacilli"
+},
+{
+"l": "C",
+"t": "Gram-negative diplococci"
+},
+{
+"l": "D",
+"t": "Gram-positive cocci"
+}
+],
+"a": "A",
+"pics": [
+"img/ml2_2_p11_gnb.webp"
+],
 "ma": [
 "Organism: Gram-negative bacilli (Gram stain — Gram-negative rods)",
 "Examples: E. coli, Klebsiella"
 ],
-"x": "Gram-negative bacilli such as E. coli and Klebsiella belong to the Enterobacteriaceae, and the oxidase test being negative is the key step that proves it.",
-"pics": [
-"img/ml2_2_p11_gnb.webp"
-]
+"x": "Gram-negative bacilli such as E. coli and Klebsiella belong to the Enterobacteriaceae, and the oxidase test being negative is the key step that proves it."
 },
 {
 "id": "f2p-ml-34",
 "lec": "micro-p5",
 "src": "prac",
-"q": "Identify this Gram-stained organism, shape, cell type (prokaryote vs eukaryote), and kingdom (bacteria vs fungi).",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What are these Gram-positive budding cells?",
+"o": [
+{
+"l": "A",
+"t": "Candida"
+},
+{
+"l": "B",
+"t": "Streptococci"
+},
+{
+"l": "C",
+"t": "Staphylococci"
+},
+{
+"l": "D",
+"t": "Neisseria"
+}
+],
+"a": "A",
+"pics": [
+"img/ml2_2_p18_candida_gram.webp"
+],
 "ma": [
 "Organism: Candida (Candida albicans)",
 "Stain & shape: Gram-positive budding yeast cells",
 "Cell type: Eukaryotes",
 "Bacteria or Fungi? Fungi"
 ],
-"x": "Candida stains Gram-positive as a budding yeast, but it is a eukaryote and a fungus, not a bacterium - the stain tells you nothing about the kingdom.",
-"pics": [
-"img/ml2_2_p18_candida_gram.webp"
-]
+"x": "Candida stains Gram-positive as a budding yeast, but it is a eukaryote and a fungus, not a bacterium - the stain tells you nothing about the kingdom."
+},
+{
+"id": "f2p-ml-34-b",
+"lec": "micro-p5",
+"src": "prac",
+"q": "Which description fits Candida?",
+"o": [
+{
+"l": "A",
+"t": "Prokaryotic fungus"
+},
+{
+"l": "B",
+"t": "Eukaryotic bacterium"
+},
+{
+"l": "C",
+"t": "Prokaryotic bacterium"
+},
+{
+"l": "D",
+"t": "Eukaryotic fungus"
+}
+],
+"a": "D",
+"of": "f2p-ml-34"
 },
 {
 "id": "f2p-ml-47",
 "lec": "micro-p5",
 "src": "prac",
-"q": "Identify the organism, culture medium, and colony description shown on this plate.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which medium are these Candida albicans colonies growing on?",
+"o": [
+{
+"l": "A",
+"t": "Mannitol salt agar"
+},
+{
+"l": "B",
+"t": "Chocolate agar"
+},
+{
+"l": "C",
+"t": "TCBS agar"
+},
+{
+"l": "D",
+"t": "Sabouraud dextrose agar (SDA)"
+}
+],
+"a": "D",
+"pics": [
+"img/ml2_2_p19_candida_sda.webp"
+],
 "ma": [
 "Organism: Candida albicans",
 "Medium: Sabouraud Dextrose Agar (SDA)",
 "Colony description: Large, soft, cream-colored colonies with a yeasty odor"
 ],
-"x": "Candida albicans on Sabouraud dextrose agar gives large, soft, cream-coloured colonies with a yeasty odour.",
-"pics": [
-"img/ml2_2_p19_candida_sda.webp"
-]
+"x": "Candida albicans on Sabouraud dextrose agar gives large, soft, cream-coloured colonies with a yeasty odour."
+},
+{
+"id": "f2p-ml-47-b",
+"lec": "micro-p5",
+"src": "prac",
+"q": "How are Candida albicans colonies described?",
+"o": [
+{
+"l": "A",
+"t": "Greenish with incomplete hemolysis"
+},
+{
+"l": "B",
+"t": "Large, soft and cream-colored with a yeasty odor"
+},
+{
+"l": "C",
+"t": "Small and yellow due to mannitol fermentation"
+},
+{
+"l": "D",
+"t": "Golden-yellow with an endopigment"
+}
+],
+"a": "B",
+"of": "f2p-ml-47"
 },
 {
 "id": "f2p-ml-49",
 "lec": "micro-p6",
 "src": "prac",
-"q": "List the 4 preparations used for hand hygiene and the 3 types of hand hygiene methods.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which alcohol concentration is used for hand hygiene?",
+"o": [
+{
+"l": "A",
+"t": "20%–30%"
+},
+{
+"l": "B",
+"t": "40%–50%"
+},
+{
+"l": "C",
+"t": "5%–10%"
+},
+{
+"l": "D",
+"t": "60%–90%"
+}
+],
+"a": "D",
 "ma": [
 "Preparations: (1) Plain (non-antimicrobial) soap, (2) Alcohols 60%–90%, (3) Chlorhexidine, (4) Iodine & iodophors: Povidone-iodine 5%–10% (Betadine)",
 "Hand hygiene methods: (1) Hand washing with soap and water, (2) Alcohol-based hand rub, (3) Surgical hand antisepsis"
@@ -8186,13 +9291,55 @@
 "x": "The four preparations are plain soap, alcohols 60-90%, chlorhexidine, and iodine/iodophors such as povidone-iodine 5-10%. The three methods are hand washing with soap and water, alcohol-based hand rub, and surgical hand antisepsis."
 },
 {
+"id": "f2p-ml-49-b",
+"lec": "micro-p6",
+"src": "prac",
+"q": "Which concentration of povidone-iodine (Betadine) is used for hand hygiene?",
+"o": [
+{
+"l": "A",
+"t": "60%–90%"
+},
+{
+"l": "B",
+"t": "20%–30%"
+},
+{
+"l": "C",
+"t": "40%–50%"
+},
+{
+"l": "D",
+"t": "5%–10%"
+}
+],
+"a": "D",
+"of": "f2p-ml-49"
+},
+{
 "id": "f2p-ml-50",
 "lec": "micro-p6",
 "src": "prac",
-"q": "List the 5 Moments for Hand Hygiene.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "In the 5 Moments for Hand Hygiene, which two moments come BEFORE an action?",
+"o": [
+{
+"l": "A",
+"t": "Body fluid exposure and an aseptic procedure"
+},
+{
+"l": "B",
+"t": "Body fluid exposure and touching the surroundings"
+},
+{
+"l": "C",
+"t": "Touching a patient and touching the surroundings"
+},
+{
+"l": "D",
+"t": "Touching a patient and a clean / aseptic procedure"
+}
+],
+"a": "D",
 "ma": [
 "1. Before touching a patient",
 "2. Before clean / aseptic procedure",
@@ -8206,88 +9353,218 @@
 "id": "f2p-ml-36",
 "lec": "micro-p6",
 "src": "prac",
-"q": "Identify this sterilization instrument and state its use.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is this sterilization instrument?",
+"o": [
+{
+"l": "A",
+"t": "Plasma sterilizer"
+},
+{
+"l": "B",
+"t": "Hot air oven"
+},
+{
+"l": "C",
+"t": "Seitz filter"
+},
+{
+"l": "D",
+"t": "Autoclave"
+}
+],
+"a": "D",
+"pics": [
+"img/ml2_2_p25_autoclave1.webp"
+],
 "ma": [
 "Instrument: Autoclave",
 "Uses: Sterilization by steam above 100°C (moist heat under pressure) for surgical instruments and bacteriological media"
 ],
-"x": "The autoclave sterilizes with steam above 100°C under pressure, for surgical instruments and bacteriological media, at 121°C for 20 minutes or 134°C for 3-6 minutes.",
-"pics": [
-"img/ml2_2_p25_autoclave1.webp",
-"img/ml2_2_p25_autoclave2.webp"
-]
+"x": "The autoclave sterilizes with steam above 100°C under pressure, for surgical instruments and bacteriological media, at 121°C for 20 minutes or 134°C for 3-6 minutes."
+},
+{
+"id": "f2p-ml-36-b",
+"lec": "micro-p6",
+"src": "prac",
+"q": "How does the autoclave sterilize?",
+"o": [
+{
+"l": "A",
+"t": "Steam above 100°C under pressure"
+},
+{
+"l": "B",
+"t": "H2O2 gas plasma"
+},
+{
+"l": "C",
+"t": "Filtration"
+},
+{
+"l": "D",
+"t": "Dry heat"
+}
+],
+"a": "A",
+"of": "f2p-ml-36"
 },
 {
 "id": "f2p-ml-51",
 "lec": "micro-p6",
 "src": "prac",
-"q": "Identify this instrument and state its use.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What type of sterilization does this hot air oven use?",
+"o": [
+{
+"l": "A",
+"t": "Dry heat"
+},
+{
+"l": "B",
+"t": "Moist heat under pressure"
+},
+{
+"l": "C",
+"t": "Gas plasma"
+},
+{
+"l": "D",
+"t": "Filtration"
+}
+],
+"a": "A",
+"pics": [
+"img/ml2_2_p26_oven2.webp"
+],
 "ma": [
 "Instrument: Hot air oven",
 "Use: Sterilization by dry heat"
 ],
-"x": "Dry heat in the hot air oven: 180°C for 1 hour or 170°C for 2 hours, for glassware such as test tubes and Petri dishes and for heat-resistant oils and powders. Its efficiency is tested by a thermocouple thermometer, Browne's sterilization control tubes, and a spore indicator (Bacillus subtilis).",
-"pics": [
-"img/ml2_2_p26_oven2.webp",
-"img/ml2_2_p27_oven3.webp"
-]
+"x": "Dry heat in the hot air oven: 180°C for 1 hour or 170°C for 2 hours, for glassware such as test tubes and Petri dishes and for heat-resistant oils and powders. Its efficiency is tested by a thermocouple thermometer, Browne's sterilization control tubes, and a spore indicator (Bacillus subtilis)."
 },
 {
 "id": "f2p-ml-52",
 "lec": "micro-p6",
 "src": "prac",
-"q": "Identify this filtration instrument and state its use.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is this syringe filter used to sterilize?",
+"o": [
+{
+"l": "A",
+"t": "Bacteriological loops"
+},
+{
+"l": "B",
+"t": "Surgical instruments"
+},
+{
+"l": "C",
+"t": "Heat-labile fluids"
+},
+{
+"l": "D",
+"t": "Glassware"
+}
+],
+"a": "C",
+"pics": [
+"img/ml2_2_p28_syringe_filter.webp"
+],
 "ma": [
 "Instrument: Syringe filter",
 "Use: Sterilization by filtration (heat-labile fluids)"
 ],
-"x": "The syringe filter sterilizes by filtration, which is the route for fluids that cannot be heated.",
-"pics": [
-"img/ml2_2_p28_syringe_filter.webp"
-]
+"x": "The syringe filter sterilizes by filtration, which is the route for fluids that cannot be heated."
 },
 {
 "id": "f2p-ml-53",
 "lec": "micro-p6",
 "src": "prac",
-"q": "Identify this filter and state its use.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is this instrument for sterilization by filtration?",
+"o": [
+{
+"l": "A",
+"t": "Seitz filter"
+},
+{
+"l": "B",
+"t": "Autoclave"
+},
+{
+"l": "C",
+"t": "Syringe filter"
+},
+{
+"l": "D",
+"t": "Hot air oven"
+}
+],
+"a": "A",
+"pics": [
+"img/ml2_2_p29_seitz2.webp"
+],
 "ma": [
 "Instrument: Seitz filter (sterilization by filtration)"
 ],
-"x": "The Seitz filter sterilizes biological fluids - serum, hormones, antibiotics, vaccines - because they contain proteins that heat would destroy. The other filters are the membrane filter, the syringe filter and the HEPA filter, which decontaminates the air of operating rooms and of areas with dangerous pathogens.",
-"pics": [
-"img/ml2_2_p29_seitz2.webp"
-]
+"x": "The Seitz filter sterilizes biological fluids - serum, hormones, antibiotics, vaccines - because they contain proteins that heat would destroy. The other filters are the membrane filter, the syringe filter and the HEPA filter, which decontaminates the air of operating rooms and of areas with dangerous pathogens."
 },
 {
 "id": "f2p-ml-54",
 "lec": "micro-p6",
 "src": "prac",
-"q": "Identify this instrument and state its use.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is this plasma sterilizer used for?",
+"o": [
+{
+"l": "A",
+"t": "Bacteriological loops"
+},
+{
+"l": "B",
+"t": "Heat-sensitive objects such as endoscopes"
+},
+{
+"l": "C",
+"t": "Culture media"
+},
+{
+"l": "D",
+"t": "Heat-labile fluids"
+}
+],
+"a": "B",
+"pics": [
+"img/ml2_2_p31_plasma1.webp"
+],
 "ma": [
 "Instrument: Plasma sterilizer",
 "Type: Gaseous sterilization (H2O2 gas plasma)",
 "Use: Sterilization of heat-sensitive objects destroyed by heat (e.g., endoscopes)"
 ],
-"x": "The plasma sterilizer uses H2O2 gas plasma, a gaseous method, for objects that heat would destroy, endoscopes being the example.",
-"pics": [
-"img/ml2_2_p31_plasma1.webp"
-]
+"x": "The plasma sterilizer uses H2O2 gas plasma, a gaseous method, for objects that heat would destroy, endoscopes being the example."
+},
+{
+"id": "f2p-ml-54-b",
+"lec": "micro-p6",
+"src": "prac",
+"q": "Which substance does the plasma sterilizer use?",
+"o": [
+{
+"l": "A",
+"t": "Malachite green"
+},
+{
+"l": "B",
+"t": "Bile salts"
+},
+{
+"l": "C",
+"t": "H2O2"
+},
+{
+"l": "D",
+"t": "Steam"
+}
+],
+"a": "C",
+"of": "f2p-ml-54"
 },
 {
 "id": "f2e-pa-1",
@@ -10891,10 +12168,26 @@
 "id": "f2p-pa-1",
 "lec": "para-p1",
 "src": "prac",
-"q": "Heterophyes heterophyes: state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is the second intermediate host of Heterophyes heterophyes?",
+"o": [
+{
+"l": "A",
+"t": "Dog flea larva"
+},
+{
+"l": "B",
+"t": "Boury and bolty fish"
+},
+{
+"l": "C",
+"t": "Pirenella conica snail"
+},
+{
+"l": "D",
+"t": "Rat flea larva"
+}
+],
+"a": "B",
 "ma": [
 "Habitat: Small intestine",
 "Definitive Host (D.H.): Man and fish-eating animals (e.g., dogs & cats)",
@@ -10907,13 +12200,107 @@
 ]
 },
 {
+"id": "f2p-pa-1-b",
+"lec": "para-p1",
+"src": "prac",
+"q": "What is the infective stage of Heterophyes heterophyes?",
+"o": [
+{
+"l": "A",
+"t": "Cysticercoid larva"
+},
+{
+"l": "B",
+"t": "Mature egg"
+},
+{
+"l": "C",
+"t": "Mature quadri-nucleated cyst"
+},
+{
+"l": "D",
+"t": "Encysted metacercaria"
+}
+],
+"a": "D",
+"of": "f2p-pa-1"
+},
+{
+"id": "f2p-pa-1-c",
+"lec": "para-p1",
+"src": "prac",
+"q": "What is the diagnostic stage of Heterophyes heterophyes?",
+"o": [
+{
+"l": "A",
+"t": "Trophozoite in stool"
+},
+{
+"l": "B",
+"t": "Mature egg in stool"
+},
+{
+"l": "C",
+"t": "Gravid segment in stool"
+},
+{
+"l": "D",
+"t": "Encysted metacercaria in fish"
+}
+],
+"a": "B",
+"of": "f2p-pa-1"
+},
+{
+"id": "f2p-pa-1-d",
+"lec": "para-p1",
+"src": "prac",
+"q": "Which animals are reservoir hosts of Heterophyes heterophyes?",
+"o": [
+{
+"l": "A",
+"t": "Rats and mice"
+},
+{
+"l": "B",
+"t": "Dogs and cats"
+},
+{
+"l": "C",
+"t": "Pirenella conica snails"
+},
+{
+"l": "D",
+"t": "Boury and bolty fish"
+}
+],
+"a": "B",
+"of": "f2p-pa-1"
+},
+{
 "id": "f2p-pa-4",
 "lec": "para-p1",
 "src": "prac",
-"q": "Pirenella conica snail: state its medical importance.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which role does the Pirenella conica snail play for Heterophyes heterophyes?",
+"o": [
+{
+"l": "A",
+"t": "First intermediate host"
+},
+{
+"l": "B",
+"t": "Second intermediate host"
+},
+{
+"l": "C",
+"t": "Reservoir host"
+},
+{
+"l": "D",
+"t": "Definitive host"
+}
+],
+"a": "A",
 "ma": [
 "Medical importance: Serves as the 1st intermediate host of Heterophyes heterophyes"
 ]
@@ -10922,10 +12309,26 @@
 "id": "f2p-pa-5",
 "lec": "para-p1",
 "src": "prac",
-"q": "Bulinus truncatus snail: state its medical importance.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Bulinus truncatus snail is the intermediate host of:",
+"o": [
+{
+"l": "A",
+"t": "Fasciola gigantica"
+},
+{
+"l": "B",
+"t": "Schistosoma haematobium"
+},
+{
+"l": "C",
+"t": "Heterophyes heterophyes"
+},
+{
+"l": "D",
+"t": "Schistosoma mansoni"
+}
+],
+"a": "B",
 "ma": [
 "Medical importance: Serves as the intermediate host for Schistosoma haematobium"
 ]
@@ -10934,10 +12337,26 @@
 "id": "f2p-pa-6",
 "lec": "para-p1",
 "src": "prac",
-"q": "Biomphalaria alexandrina snail: state its medical importance.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which snail is the intermediate host of Schistosoma mansoni?",
+"o": [
+{
+"l": "A",
+"t": "Bulinus truncatus"
+},
+{
+"l": "B",
+"t": "Biomphalaria alexandrina"
+},
+{
+"l": "C",
+"t": "Pirenella conica"
+},
+{
+"l": "D",
+"t": "Lymnaea cailliaudi"
+}
+],
+"a": "B",
 "ma": [
 "Medical importance: Serves as the intermediate host for Schistosoma mansoni"
 ]
@@ -10946,10 +12365,26 @@
 "id": "f2p-pa-7",
 "lec": "para-p1",
 "src": "prac",
-"q": "Lymnaea cailliaudi snail: state its medical importance.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which snail is the intermediate host of Fasciola gigantica?",
+"o": [
+{
+"l": "A",
+"t": "Biomphalaria alexandrina"
+},
+{
+"l": "B",
+"t": "Pirenella conica"
+},
+{
+"l": "C",
+"t": "Lymnaea cailliaudi"
+},
+{
+"l": "D",
+"t": "Bulinus truncatus"
+}
+],
+"a": "C",
 "ma": [
 "Medical importance: Serves as the intermediate host of Fasciola gigantica"
 ]
@@ -10958,10 +12393,26 @@
 "id": "f2p-pa-8",
 "lec": "para-p2",
 "src": "prac",
-"q": "Hymenolepis nana: state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What are the infective stages of Hymenolepis nana?",
+"o": [
+{
+"l": "A",
+"t": "Mature quadri-nucleated cyst"
+},
+{
+"l": "B",
+"t": "Trophozoite"
+},
+{
+"l": "C",
+"t": "Mature egg or cysticercoid larva"
+},
+{
+"l": "D",
+"t": "Encysted metacercaria"
+}
+],
+"a": "C",
 "ma": [
 "Habitat: Small intestine",
 "D.H.: Man | R.H.: Rat",
@@ -10972,13 +12423,81 @@
 ]
 },
 {
+"id": "f2p-pa-8-b",
+"lec": "para-p2",
+"src": "prac",
+"q": "What is the diagnostic stage of Hymenolepis nana?",
+"o": [
+{
+"l": "A",
+"t": "Egg packets in stool"
+},
+{
+"l": "B",
+"t": "Mature egg and gravid segment in stool"
+},
+{
+"l": "C",
+"t": "Encysted metacercaria"
+},
+{
+"l": "D",
+"t": "Cyst and trophozoite in stool"
+}
+],
+"a": "B",
+"of": "f2p-pa-8"
+},
+{
+"id": "f2p-pa-8-c",
+"lec": "para-p2",
+"src": "prac",
+"q": "What is the reservoir host of Hymenolepis nana?",
+"o": [
+{
+"l": "A",
+"t": "Bolty fish"
+},
+{
+"l": "B",
+"t": "Cat"
+},
+{
+"l": "C",
+"t": "Dog"
+},
+{
+"l": "D",
+"t": "Rat"
+}
+],
+"a": "D",
+"of": "f2p-pa-8"
+},
+{
 "id": "f2p-pa-11",
 "lec": "para-p2",
 "src": "prac",
-"q": "Hymenolepis diminuta: state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is the intermediate host of Hymenolepis diminuta?",
+"o": [
+{
+"l": "A",
+"t": "It has no intermediate host"
+},
+{
+"l": "B",
+"t": "Dog flea larva"
+},
+{
+"l": "C",
+"t": "Rat flea larva"
+},
+{
+"l": "D",
+"t": "Boury and bolty fish"
+}
+],
+"a": "C",
 "ma": [
 "Habitat: Small intestine",
 "D.H.: Rats, mice, and rarely humans",
@@ -10989,13 +12508,55 @@
 ]
 },
 {
+"id": "f2p-pa-11-b",
+"lec": "para-p2",
+"src": "prac",
+"q": "How does man get infected with Hymenolepis diminuta?",
+"o": [
+{
+"l": "A",
+"t": "Swallowing rat fleas that contain the cysticercoid larva"
+},
+{
+"l": "B",
+"t": "Eating undercooked fish"
+},
+{
+"l": "C",
+"t": "Direct contact with a patient"
+},
+{
+"l": "D",
+"t": "Sexual transmission"
+}
+],
+"a": "A",
+"of": "f2p-pa-11"
+},
+{
 "id": "f2p-pa-15",
 "lec": "para-p2",
 "src": "prac",
-"q": "Dipylidium caninum: state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is the intermediate host of Dipylidium caninum?",
+"o": [
+{
+"l": "A",
+"t": "Boury and bolty fish"
+},
+{
+"l": "B",
+"t": "It has no intermediate host"
+},
+{
+"l": "C",
+"t": "Dog and cat flea larvae"
+},
+{
+"l": "D",
+"t": "Pirenella conica snail"
+}
+],
+"a": "C",
 "ma": [
 "Habitat: Small intestine",
 "D.H.: Dogs, cats, and occasionally man",
@@ -11006,13 +12567,55 @@
 ]
 },
 {
+"id": "f2p-pa-15-b",
+"lec": "para-p2",
+"src": "prac",
+"q": "What is the diagnostic stage of Dipylidium caninum?",
+"o": [
+{
+"l": "A",
+"t": "Encysted metacercaria"
+},
+{
+"l": "B",
+"t": "Un-embryonated eggs in stool"
+},
+{
+"l": "C",
+"t": "Cyst and trophozoite in stool"
+},
+{
+"l": "D",
+"t": "Egg packets and gravid segments in stool"
+}
+],
+"a": "D",
+"of": "f2p-pa-15"
+},
+{
 "id": "f2p-pa-18",
 "lec": "para-p3",
 "src": "prac",
-"q": "Ascaris lumbricoides: state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is the definitive host of Ascaris lumbricoides?",
+"o": [
+{
+"l": "A",
+"t": "Rats and mice"
+},
+{
+"l": "B",
+"t": "Man only"
+},
+{
+"l": "C",
+"t": "Fish-eating animals"
+},
+{
+"l": "D",
+"t": "Dogs and cats"
+}
+],
+"a": "B",
 "ma": [
 "Habitat: Small intestine",
 "D.H.: Man only (No R.H.) | I.H.: No intermediate host",
@@ -11022,13 +12625,81 @@
 ]
 },
 {
+"id": "f2p-pa-18-b",
+"lec": "para-p3",
+"src": "prac",
+"q": "What is the infective stage of Ascaris lumbricoides?",
+"o": [
+{
+"l": "A",
+"t": "Un-embryonated egg"
+},
+{
+"l": "B",
+"t": "Mature egg containing the 2nd-stage rhabditiform larva"
+},
+{
+"l": "C",
+"t": "Cysticercoid larva"
+},
+{
+"l": "D",
+"t": "Encysted metacercaria"
+}
+],
+"a": "B",
+"of": "f2p-pa-18"
+},
+{
+"id": "f2p-pa-18-c",
+"lec": "para-p3",
+"src": "prac",
+"q": "What is the diagnostic stage of Ascaris lumbricoides?",
+"o": [
+{
+"l": "A",
+"t": "Un-embryonated eggs in stool"
+},
+{
+"l": "B",
+"t": "Egg packets in stool"
+},
+{
+"l": "C",
+"t": "Trophozoite in stool"
+},
+{
+"l": "D",
+"t": "Gravid segments in stool"
+}
+],
+"a": "A",
+"of": "f2p-pa-18"
+},
+{
 "id": "f2p-pa-23",
 "lec": "para-p3",
 "src": "prac",
-"q": "Giardia lamblia: state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which stages of Giardia lamblia are found in stool for diagnosis?",
+"o": [
+{
+"l": "A",
+"t": "Egg packets and gravid segments"
+},
+{
+"l": "B",
+"t": "Encysted metacercaria"
+},
+{
+"l": "C",
+"t": "Un-embryonated eggs"
+},
+{
+"l": "D",
+"t": "Mature cyst and trophozoite"
+}
+],
+"a": "D",
 "ma": [
 "Habitat: Small intestine (duodenum) and sometimes bile duct and gall bladder",
 "D.H.: Man | I.H.: No intermediate host",
@@ -11038,13 +12709,55 @@
 ]
 },
 {
+"id": "f2p-pa-23-b",
+"lec": "para-p3",
+"src": "prac",
+"q": "Besides the small intestine, where can Giardia lamblia sometimes live?",
+"o": [
+{
+"l": "A",
+"t": "Urethra and prostate"
+},
+{
+"l": "B",
+"t": "Bile duct and gall bladder"
+},
+{
+"l": "C",
+"t": "Hair follicles"
+},
+{
+"l": "D",
+"t": "Upper layers of the epidermis"
+}
+],
+"a": "B",
+"of": "f2p-pa-23"
+},
+{
 "id": "f2p-pa-25",
 "lec": "para-p3",
 "src": "prac",
-"q": "Trichomonas vaginalis: state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is both the infective and the diagnostic stage of Trichomonas vaginalis?",
+"o": [
+{
+"l": "A",
+"t": "Mature egg"
+},
+{
+"l": "B",
+"t": "Quadri-nucleated cyst"
+},
+{
+"l": "C",
+"t": "Trophozoite"
+},
+{
+"l": "D",
+"t": "Cysticercoid larva"
+}
+],
+"a": "C",
 "ma": [
 "Habitat: Female lower genital tract, or male urethra and prostate",
 "D.H.: Human | I.H.: No intermediate host",
@@ -11054,78 +12767,420 @@
 ]
 },
 {
+"id": "f2p-pa-25-b",
+"lec": "para-p3",
+"src": "prac",
+"q": "Where does Trichomonas vaginalis live in males?",
+"o": [
+{
+"l": "A",
+"t": "Hair follicles"
+},
+{
+"l": "B",
+"t": "Small intestine"
+},
+{
+"l": "C",
+"t": "Urethra and prostate"
+},
+{
+"l": "D",
+"t": "Bile duct and gall bladder"
+}
+],
+"a": "C",
+"of": "f2p-pa-25"
+},
+{
 "id": "f2p-pa-26",
 "lec": "para-p4",
 "src": "prac",
-"q": "Culex: state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which diseases are transmitted by Culex?",
+"o": [
+{
+"l": "A",
+"t": "Plague and murine typhus"
+},
+{
+"l": "B",
+"t": "Elephantiasis and Rift Valley fever"
+},
+{
+"l": "C",
+"t": "Yellow fever and dengue fever"
+},
+{
+"l": "D",
+"t": "Trench fever and epidemic typhus"
+}
+],
+"a": "B",
 "ma": [
 "Medical importance: Transmits Wuchereria bancrofti (elephantiasis), Rift Valley fever virus, Japanese encephalitis, and bird malaria",
 "Disease transmission: (1) Wuchereria bancrofti (elephantiasis), (2) Rift Valley virus"
 ]
 },
 {
+"id": "f2p-pa-26-b",
+"lec": "para-p4",
+"src": "prac",
+"q": "Which mosquito larva has a long, narrow breathing siphon?",
+"o": [
+{
+"l": "A",
+"t": "Aedes"
+},
+{
+"l": "B",
+"t": "Culex"
+},
+{
+"l": "C",
+"t": "Anopheles"
+}
+],
+"a": "B",
+"of": "f2p-pa-26"
+},
+{
+"id": "f2p-pa-26-c",
+"lec": "para-p4",
+"src": "prac",
+"q": "Which mosquito lays its eggs clustered in a raft?",
+"o": [
+{
+"l": "A",
+"t": "Aedes"
+},
+{
+"l": "B",
+"t": "Anopheles"
+},
+{
+"l": "C",
+"t": "Culex"
+}
+],
+"a": "C",
+"of": "f2p-pa-26"
+},
+{
 "id": "f2p-pa-49",
 "lec": "para-p4",
 "src": "prac",
-"q": "Anopheles: state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Besides human malaria, which parasite can Anopheles transmit?",
+"o": [
+{
+"l": "A",
+"t": "Trichomonas vaginalis"
+},
+{
+"l": "B",
+"t": "Dipylidium caninum"
+},
+{
+"l": "C",
+"t": "Giardia lamblia"
+},
+{
+"l": "D",
+"t": "Wuchereria bancrofti"
+}
+],
+"a": "D",
 "ma": [
 "Medical importance: Transmits human malaria, Wuchereria bancrofti, and Wuchereria (Brugia) malayi",
 "Disease transmission: (1) Malaria, (2) Wuchereria bancrofti"
 ]
 },
 {
+"id": "f2p-pa-49-b",
+"lec": "para-p4",
+"src": "prac",
+"q": "Which adult mosquito rests at a 45° angle to the surface?",
+"o": [
+{
+"l": "A",
+"t": "Culex"
+},
+{
+"l": "B",
+"t": "Anopheles"
+},
+{
+"l": "C",
+"t": "Aedes"
+}
+],
+"a": "B",
+"of": "f2p-pa-49"
+},
+{
+"id": "f2p-pa-49-c",
+"lec": "para-p4",
+"src": "prac",
+"q": "Which mosquito larva has no siphon and lies parallel to the water surface?",
+"o": [
+{
+"l": "A",
+"t": "Anopheles"
+},
+{
+"l": "B",
+"t": "Culex"
+},
+{
+"l": "C",
+"t": "Aedes"
+}
+],
+"a": "A",
+"of": "f2p-pa-49"
+},
+{
+"id": "f2p-pa-49-d",
+"lec": "para-p4",
+"src": "prac",
+"q": "Which mosquito egg is boat-shaped with lateral air floats?",
+"o": [
+{
+"l": "A",
+"t": "Anopheles"
+},
+{
+"l": "B",
+"t": "Culex"
+},
+{
+"l": "C",
+"t": "Aedes"
+}
+],
+"a": "A",
+"of": "f2p-pa-49"
+},
+{
 "id": "f2p-pa-27",
 "lec": "para-p4",
 "src": "prac",
-"q": "Aedes: state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which mosquito transmits yellow fever?",
+"o": [
+{
+"l": "A",
+"t": "Culex"
+},
+{
+"l": "B",
+"t": "Anopheles"
+},
+{
+"l": "C",
+"t": "Aedes"
+}
+],
+"a": "C",
 "ma": [
 "Medical importance: Transmits Yellow fever, Dengue fever, and Wuchereria bancrofti",
 "Disease transmission: Yellow fever, Dengue fever, Wuchereria bancrofti"
 ]
 },
 {
+"id": "f2p-pa-27-b",
+"lec": "para-p4",
+"src": "prac",
+"q": "Which adult mosquito is striped black and white?",
+"o": [
+{
+"l": "A",
+"t": "Culex"
+},
+{
+"l": "B",
+"t": "Anopheles"
+},
+{
+"l": "C",
+"t": "Aedes"
+}
+],
+"a": "C",
+"of": "f2p-pa-27"
+},
+{
+"id": "f2p-pa-27-c",
+"lec": "para-p4",
+"src": "prac",
+"q": "Which mosquito larva has a short, stout siphon?",
+"o": [
+{
+"l": "A",
+"t": "Culex"
+},
+{
+"l": "B",
+"t": "Aedes"
+},
+{
+"l": "C",
+"t": "Anopheles"
+}
+],
+"a": "B",
+"of": "f2p-pa-27"
+},
+{
 "id": "f2p-pa-34",
 "lec": "para-p5",
 "src": "prac",
-"q": "Fleas (e.g. Pulex irritans): state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which diseases are transmitted by fleas?",
+"o": [
+{
+"l": "A",
+"t": "Yellow fever and dengue fever"
+},
+{
+"l": "B",
+"t": "Plague, murine typhus and Salmonella"
+},
+{
+"l": "C",
+"t": "Malaria and elephantiasis"
+},
+{
+"l": "D",
+"t": "Epidemic typhus and trench fever"
+}
+],
+"a": "B",
 "ma": [
 "Medical importance: (1) Flea bite, (2) Disease transmission — Murine typhus, Plague, Salmonella infection, and cestodes (Dipylidium caninum, H. diminuta, H. nana)",
 "Diseases transmitted: Murine typhus, Plague, Salmonella"
 ]
 },
 {
+"id": "f2p-pa-34-b",
+"lec": "para-p5",
+"src": "prac",
+"q": "Which flea has both genal and pronotal combs?",
+"o": [
+{
+"l": "A",
+"t": "Pulex irritans"
+},
+{
+"l": "B",
+"t": "Xenopsylla cheopis"
+},
+{
+"l": "C",
+"t": "Ctenocephalides"
+}
+],
+"a": "C",
+"of": "f2p-pa-34"
+},
+{
+"id": "f2p-pa-34-c",
+"lec": "para-p5",
+"src": "prac",
+"q": "Which structure tells you a flea is male?",
+"o": [
+{
+"l": "A",
+"t": "Pronotal comb"
+},
+{
+"l": "B",
+"t": "Spermatheca"
+},
+{
+"l": "C",
+"t": "Coiled aedeagus"
+},
+{
+"l": "D",
+"t": "Genal comb"
+}
+],
+"a": "C",
+"of": "f2p-pa-34"
+},
+{
 "id": "f2p-pa-37",
 "lec": "para-p5",
 "src": "prac",
-"q": "Lice (Pediculus): state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which diseases are transmitted by lice (Pediculus)?",
+"o": [
+{
+"l": "A",
+"t": "Epidemic typhus, trench fever and epidemic relapsing fever"
+},
+{
+"l": "B",
+"t": "Malaria and elephantiasis"
+},
+{
+"l": "C",
+"t": "Yellow fever and dengue fever"
+},
+{
+"l": "D",
+"t": "Plague, murine typhus and Salmonella"
+}
+],
+"a": "A",
 "ma": [
 "Medical importance: (1) Pediculosis, (2) Disease transmission — Epidemic typhus, Trench fever, Epidemic relapsing fever (Borrelia recurrentis)",
 "Diseases transmitted: Epidemic typhus, Trench fever, Epidemic relapsing fever"
 ]
 },
 {
+"id": "f2p-pa-37-b",
+"lec": "para-p5",
+"src": "prac",
+"q": "What does the posterior end of a female Pediculus look like?",
+"o": [
+{
+"l": "A",
+"t": "Notched (bilobed)"
+},
+{
+"l": "B",
+"t": "Ending in a breathing siphon"
+},
+{
+"l": "C",
+"t": "Pointed, with an aedeagus"
+}
+],
+"a": "A",
+"of": "f2p-pa-37"
+},
+{
 "id": "f2p-pa-40",
 "lec": "para-p5",
 "src": "prac",
-"q": "Bed bug (Cimex lectularius): state its habitat, medical importance, and disease transmission.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which diseases does your file link to the bed bug?",
+"o": [
+{
+"l": "A",
+"t": "Yellow fever and dengue fever"
+},
+{
+"l": "B",
+"t": "Malaria and elephantiasis"
+},
+{
+"l": "C",
+"t": "Chagas disease and epidemic relapsing fever"
+},
+{
+"l": "D",
+"t": "Plague and murine typhus"
+}
+],
+"a": "C",
 "ma": [
 "Habitat: Bed / Mattress (sleeping area)",
 "Medical importance: Bed bug bites causing discomfort, itching, anxiety, and insomnia (especially at night); mechanical transmission of Chagas disease and Epidemic relapsing fever",
@@ -11133,13 +13188,51 @@
 ]
 },
 {
+"id": "f2p-pa-40-b",
+"lec": "para-p5",
+"src": "prac",
+"q": "What does the posterior end of a male bed bug look like?",
+"o": [
+{
+"l": "A",
+"t": "Pointed"
+},
+{
+"l": "B",
+"t": "Notched (bilobed)"
+},
+{
+"l": "C",
+"t": "Rounded"
+}
+],
+"a": "A",
+"of": "f2p-pa-40"
+},
+{
 "id": "f2p-pa-43",
 "lec": "para-p5",
 "src": "prac",
-"q": "Scabies: name the causative organism and mode of transmission.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is the causative organism of scabies?",
+"o": [
+{
+"l": "A",
+"t": "Cimex lectularius"
+},
+{
+"l": "B",
+"t": "Sarcoptes scabiei"
+},
+{
+"l": "C",
+"t": "House dust mite"
+},
+{
+"l": "D",
+"t": "Demodex folliculorum"
+}
+],
+"a": "B",
 "ma": [
 "Caused by: Sarcoptes scabiei",
 "Mode of transmission: Direct contact with patient and sexual intercourse"
@@ -11149,10 +13242,22 @@
 "id": "f2p-pa-44",
 "lec": "para-p5",
 "src": "prac",
-"q": "Crusted (Norwegian) scabies: state the causative organism, mode of infection, and who is most affected.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Who mostly gets crusted (Norwegian) scabies?",
+"o": [
+{
+"l": "A",
+"t": "People with allergic rhinitis"
+},
+{
+"l": "B",
+"t": "Immunocompromised people"
+},
+{
+"l": "C",
+"t": "People with bronchial asthma"
+}
+],
+"a": "B",
 "ma": [
 "Caused by: Sarcoptes scabiei",
 "Mode of infection: Direct contact with patient and sexual intercourse",
@@ -11163,23 +13268,77 @@
 "id": "f2p-pa-45",
 "lec": "para-p5",
 "src": "prac",
-"q": "Sarcoptes scabiei: state its habitat / most common sites and mode of infection.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which are common sites of Sarcoptes scabiei?",
+"o": [
+{
+"l": "A",
+"t": "Hair follicles around the mouth and eyes"
+},
+{
+"l": "B",
+"t": "Small intestine and bile duct"
+},
+{
+"l": "C",
+"t": "Interdigital webs, wrist and popliteal folds"
+},
+{
+"l": "D",
+"t": "Urethra and prostate"
+}
+],
+"a": "C",
 "ma": [
 "Habitat / most common sites: Upper layers of epidermis, interdigital webs, popliteal folds, wrist, infra-mammary folds",
 "Mode of infection: Direct contact with infected persons, contact with contaminated objects (clothing), sexual transmission"
 ]
 },
 {
+"id": "f2p-pa-45-b",
+"lec": "para-p5",
+"src": "prac",
+"q": "Where in the skin does Sarcoptes scabiei live?",
+"o": [
+{
+"l": "A",
+"t": "Skeletal muscle"
+},
+{
+"l": "B",
+"t": "Deep dermis"
+},
+{
+"l": "C",
+"t": "Upper layers of the epidermis"
+},
+{
+"l": "D",
+"t": "Subcutaneous fat"
+}
+],
+"a": "C",
+"of": "f2p-pa-45"
+},
+{
 "id": "f2p-pa-46",
 "lec": "para-p5",
 "src": "prac",
-"q": "House dust mite: state its medical importance.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which mite is linked to bronchial asthma and allergic rhinitis?",
+"o": [
+{
+"l": "A",
+"t": "Demodex folliculorum"
+},
+{
+"l": "B",
+"t": "House dust mite"
+},
+{
+"l": "C",
+"t": "Sarcoptes scabiei"
+}
+],
+"a": "B",
 "ma": [
 "Medical importance: House dust mite allergy, bronchial asthma, allergic rhinitis, allergic conjunctivitis, atopic dermatitis"
 ]
@@ -11188,14 +13347,56 @@
 "id": "f2p-pa-47",
 "lec": "para-p5",
 "src": "prac",
-"q": "Demodex folliculorum: state its habitat and the disease it causes.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Where does Demodex folliculorum live?",
+"o": [
+{
+"l": "A",
+"t": "Small intestine"
+},
+{
+"l": "B",
+"t": "Beds and mattresses"
+},
+{
+"l": "C",
+"t": "Interdigital webs"
+},
+{
+"l": "D",
+"t": "Hair follicles and nasolabial folds"
+}
+],
+"a": "D",
 "ma": [
 "Habitat: Where hair is located (naso-labial folds, hair follicles, around mouth and eyes)",
 "Disease caused: Demodicosis (skin and ocular)"
 ]
+},
+{
+"id": "f2p-pa-47-b",
+"lec": "para-p5",
+"src": "prac",
+"q": "Which disease is caused by Demodex folliculorum?",
+"o": [
+{
+"l": "A",
+"t": "Scabies"
+},
+{
+"l": "B",
+"t": "Trench fever"
+},
+{
+"l": "C",
+"t": "Pediculosis"
+},
+{
+"l": "D",
+"t": "Demodicosis"
+}
+],
+"a": "D",
+"of": "f2p-pa-47"
 },
 {
 "id": "f2e-pt-1",
@@ -14283,10 +16484,29 @@
 "id": "f2p-path-1",
 "lec": "path-p1",
 "src": "prac",
-"q": "Identify the lesion, type of inflammation, predominant cells, and gross picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This localized swelling is a pus-filled cavity surrounded by a pyogenic membrane. What is the lesion?",
+"o": [
+{
+"l": "A",
+"t": "Granulation tissue"
+},
+{
+"l": "B",
+"t": "Lipoma"
+},
+{
+"l": "C",
+"t": "Abscess"
+},
+{
+"l": "D",
+"t": "Cellulitis"
+}
+],
+"a": "C",
+"pics": [
+"img/pp2_p02_abscess.webp"
+],
 "ma": [
 "Diagnosis: Abscess",
 "Type: Acute localized suppurative inflammation",
@@ -14294,36 +16514,120 @@
 "Gross picture: Localized swelling showing redness and yellow center + hotness, pain, and loss of function; pus-filled cavity surrounded by pyogenic membrane",
 "Causative organism: Staphylococcus aureus"
 ],
-"x": "The lesion is a cavity full of pus, so it is a localized suppurative inflammation: the neutrophils that arrive in acute inflammation die in the tissue and become the pus cells, and the pyogenic membrane around the cavity is the wall that keeps the pus localized. The redness, hotness, swelling, pain and loss of function are the clinical signs of acute inflammation the file lists. Abscess, furuncle and carbuncle all have the same organism, Staphylococcus aureus.",
-"pics": [
-"img/pp2_p02_abscess.webp"
-]
+"x": "The lesion is a cavity full of pus, so it is a localized suppurative inflammation: the neutrophils that arrive in acute inflammation die in the tissue and become the pus cells, and the pyogenic membrane around the cavity is the wall that keeps the pus localized. The redness, hotness, swelling, pain and loss of function are the clinical signs of acute inflammation the file lists. Abscess, furuncle and carbuncle all have the same organism, Staphylococcus aureus."
+},
+{
+"id": "f2p-path-1-b",
+"lec": "path-p1",
+"src": "prac",
+"q": "Which organism causes abscess, furuncle and carbuncle?",
+"o": [
+{
+"l": "A",
+"t": "Clostridium tetani"
+},
+{
+"l": "B",
+"t": "Mycobacterium tuberculosis"
+},
+{
+"l": "C",
+"t": "Corynebacterium diphtheriae"
+},
+{
+"l": "D",
+"t": "Staphylococcus aureus"
+}
+],
+"a": "D",
+"of": "f2p-path-1"
 },
 {
 "id": "f2p-path-29",
 "lec": "path-p1",
 "src": "prac",
-"q": "Identify the type of inflammation shown microscopically and state the predominant inflammatory cells.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This is acute suppurative inflammation. Which inflammatory cells predominate?",
+"o": [
+{
+"l": "A",
+"t": "Lymphocytes"
+},
+{
+"l": "B",
+"t": "Eosinophils"
+},
+{
+"l": "C",
+"t": "Plasma cells"
+},
+{
+"l": "D",
+"t": "Neutrophils"
+}
+],
+"a": "D",
+"pics": [
+"img/pp2_p02_suppurative_micro.webp"
+],
 "ma": [
 "Diagnosis / Type of lesion: Acute suppurative inflammation",
 "Predominant cells: Neutrophils (polymorphonuclear / pus cells)"
 ],
-"x": "The field is packed with neutrophils (polymorphonuclear cells) - the file's hint for this slide is that you will see many blue cells that look like ants. Neutrophils are the predominant cell of acute inflammation, while lymphocytes and plasma cells are the predominant cells of chronic inflammation, so seeing neutrophils is what puts the lesion in the acute group.",
-"pics": [
-"img/pp2_p02_suppurative_micro.webp"
-]
+"x": "The field is packed with neutrophils (polymorphonuclear cells) - the file's hint for this slide is that you will see many blue cells that look like ants. Neutrophils are the predominant cell of acute inflammation, while lymphocytes and plasma cells are the predominant cells of chronic inflammation, so seeing neutrophils is what puts the lesion in the acute group."
+},
+{
+"id": "f2p-path-29-b",
+"lec": "path-p1",
+"src": "prac",
+"q": "What are pus cells?",
+"o": [
+{
+"l": "A",
+"t": "Dead lymphocytes"
+},
+{
+"l": "B",
+"t": "Dead neutrophils"
+},
+{
+"l": "C",
+"t": "Fibroblasts"
+},
+{
+"l": "D",
+"t": "Epithelioid cells"
+}
+],
+"a": "B",
+"of": "f2p-path-29"
 },
 {
 "id": "f2p-path-2",
 "lec": "path-p1",
 "src": "prac",
-"q": "Identify the hair-follicle lesion, type of inflammation, predominant cells, and gross picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This small abscess started in a hair follicle. What is it called?",
+"o": [
+{
+"l": "A",
+"t": "Furuncle (boil)"
+},
+{
+"l": "B",
+"t": "TB granuloma"
+},
+{
+"l": "C",
+"t": "Carbuncle"
+},
+{
+"l": "D",
+"t": "Cellulitis"
+}
+],
+"a": "A",
+"pics": [
+"img/pp2_p03_furuncle.webp"
+],
 "ma": [
 "Diagnosis: Furuncle (Boil)",
 "Type: Acute localized suppurative inflammation",
@@ -14331,19 +16635,35 @@
 "Gross picture: Small abscess in a hair follicle; localized swelling showing redness and yellow center + hotness, pain, and loss of function; pus-filled cavity surrounded by pyogenic membrane",
 "Causative organism: Staphylococcus aureus"
 ],
-"x": "A furuncle is the same suppurative process as an abscess, but it starts in a hair follicle, which is why the file describes it as a small abscess in a hair follicle. Everything else follows the abscess: pus cells (dead neutrophils), a pus-filled cavity with a pyogenic membrane, and Staphylococcus aureus.",
-"pics": [
-"img/pp2_p03_furuncle.webp"
-]
+"x": "A furuncle is the same suppurative process as an abscess, but it starts in a hair follicle, which is why the file describes it as a small abscess in a hair follicle. Everything else follows the abscess: pus cells (dead neutrophils), a pus-filled cavity with a pyogenic membrane, and Staphylococcus aureus."
 },
 {
 "id": "f2p-path-3",
 "lec": "path-p1",
 "src": "prac",
-"q": "Identify the lesion with multiple skin sinuses, state its type, common sites, predominant cells, and gross picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "These communicating deep abscesses open onto the skin by multiple sinuses. What is the lesion?",
+"o": [
+{
+"l": "A",
+"t": "Carbuncle"
+},
+{
+"l": "B",
+"t": "Lipoma"
+},
+{
+"l": "C",
+"t": "Cellulitis"
+},
+{
+"l": "D",
+"t": "Furuncle (boil)"
+}
+],
+"a": "A",
+"pics": [
+"img/pp2_p03_carbuncle.webp"
+],
 "ma": [
 "Diagnosis: Carbuncle",
 "Type: Acute localized suppurative inflammation",
@@ -14352,55 +16672,178 @@
 "Common sites: Nape of neck, scalp, buttocks",
 "Causative organism: Staphylococcus aureus"
 ],
-"x": "What separates a carbuncle from an abscess is that it is not one cavity: several deep subcutaneous abscesses communicate and open onto the skin through multiple sinuses at hair-follicle sites, and that is the feature the question is asking you to spot. The sites follow hair distribution - nape of the neck, scalp, buttocks - and the organism is still Staphylococcus aureus.",
-"pics": [
-"img/pp2_p03_carbuncle.webp"
-]
+"x": "What separates a carbuncle from an abscess is that it is not one cavity: several deep subcutaneous abscesses communicate and open onto the skin through multiple sinuses at hair-follicle sites, and that is the feature the question is asking you to spot. The sites follow hair distribution - nape of the neck, scalp, buttocks - and the organism is still Staphylococcus aureus."
+},
+{
+"id": "f2p-path-3-b",
+"lec": "path-p1",
+"src": "prac",
+"q": "What are the common sites of a carbuncle?",
+"o": [
+{
+"l": "A",
+"t": "Nasolabial folds and around the eyes"
+},
+{
+"l": "B",
+"t": "Nape of the neck, scalp and buttocks"
+},
+{
+"l": "C",
+"t": "Uterus, esophagus and stomach"
+},
+{
+"l": "D",
+"t": "Interdigital webs, wrist and popliteal folds"
+}
+],
+"a": "B",
+"of": "f2p-path-3"
 },
 {
 "id": "f2p-path-4",
 "lec": "path-p1",
 "src": "prac",
-"q": "Identify the diffuse suppurative lesion, type of inflammation, and gross picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This suppurative inflammation spreads diffusely and is not localized. What is it?",
+"o": [
+{
+"l": "A",
+"t": "Furuncle (boil)"
+},
+{
+"l": "B",
+"t": "Abscess"
+},
+{
+"l": "C",
+"t": "Cellulitis"
+},
+{
+"l": "D",
+"t": "Carbuncle"
+}
+],
+"a": "C",
+"pics": [
+"img/pp2_p04_cellulitis.webp"
+],
 "ma": [
 "Diagnosis: Cellulitis",
 "Type: Acute diffuse suppurative inflammation",
 "Gross picture: Diffuse redness, tenderness (pain), swelling, hotness, and loss of function",
 "Causative organism: Streptococcus pyogenes"
 ],
-"x": "The key word is diffuse: in cellulitis the inflammation spreads through the tissue instead of being walled off, so there is no pyogenic membrane and the pus behaves differently - thin, sanguineous and slowly forming, against the thick yellow rapidly forming pus of localized suppuration. The organism is Streptococcus pyogenes, not Staphylococcus.",
-"pics": [
-"img/pp2_p04_cellulitis.webp"
-]
+"x": "The key word is diffuse: in cellulitis the inflammation spreads through the tissue instead of being walled off, so there is no pyogenic membrane and the pus behaves differently - thin, sanguineous and slowly forming, against the thick yellow rapidly forming pus of localized suppuration. The organism is Streptococcus pyogenes, not Staphylococcus."
+},
+{
+"id": "f2p-path-4-b",
+"lec": "path-p1",
+"src": "prac",
+"q": "Which organism causes cellulitis in your file?",
+"o": [
+{
+"l": "A",
+"t": "Clostridium tetani"
+},
+{
+"l": "B",
+"t": "Streptococcus pyogenes"
+},
+{
+"l": "C",
+"t": "Mycobacterium tuberculosis"
+},
+{
+"l": "D",
+"t": "Corynebacterium diphtheriae"
+}
+],
+"a": "B",
+"of": "f2p-path-4"
 },
 {
 "id": "f2p-path-5",
 "lec": "path-p1",
 "src": "prac",
-"q": "Identify the appendix slide and describe the microscopic picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This appendix has neutrophils and necrotic debris in its lumen, with ulcerated mucosa. What is the diagnosis?",
+"o": [
+{
+"l": "A",
+"t": "Adenocarcinoma"
+},
+{
+"l": "B",
+"t": "Acute suppurative appendicitis"
+},
+{
+"l": "C",
+"t": "TB granuloma"
+},
+{
+"l": "D",
+"t": "Tubular adenoma"
+}
+],
+"a": "B",
+"pics": [
+"img/pp2_p05_appendicitis_micro.webp"
+],
 "ma": [
 "Diagnosis: Acute suppurative appendicitis (inflamed appendix)",
 "Microscopic picture: Lumen contains neutrophils and necrotic debris; transmural inflammation; ulceration of mucosa"
 ],
-"x": "The inflamed appendix is recognised from inside out: the lumen contains neutrophils and necrotic debris, the inflammation runs through the whole wall (transmural) and the mucosa is ulcerated. On the gross specimen the inflamed appendix is swollen and congested next to the normal one.",
-"pics": [
-"img/pp2_p05_appendicitis_micro.webp"
-]
+"x": "The inflamed appendix is recognised from inside out: the lumen contains neutrophils and necrotic debris, the inflammation runs through the whole wall (transmural) and the mucosa is ulcerated. On the gross specimen the inflamed appendix is swollen and congested next to the normal one."
+},
+{
+"id": "f2p-path-5-b",
+"lec": "path-p1",
+"src": "prac",
+"q": "In acute suppurative appendicitis, how far does the inflammation extend?",
+"o": [
+{
+"l": "A",
+"t": "Through the whole wall (transmural)"
+},
+{
+"l": "B",
+"t": "Lumen only"
+},
+{
+"l": "C",
+"t": "Serosa only"
+},
+{
+"l": "D",
+"t": "Mucosa only"
+}
+],
+"a": "A",
+"of": "f2p-path-5"
 },
 {
 "id": "col-path-1",
 "lec": "path-p1",
 "src": "prac",
-"q": "Classify inflammation into its types.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Acute inflammation is classified into:",
+"o": [
+{
+"l": "A",
+"t": "Caseating and non-caseating"
+},
+{
+"l": "B",
+"t": "Specific and non-specific"
+},
+{
+"l": "C",
+"t": "Reversible and irreversible"
+},
+{
+"l": "D",
+"t": "Suppurative and non-suppurative"
+}
+],
+"a": "D",
 "ma": [
 "Acute: (1) Suppurative, (2) Non-suppurative",
 "Chronic: (1) Non-specific, (2) Specific (granulomatous)"
@@ -14408,13 +16851,55 @@
 "x": "Acute inflammation is divided by whether pus forms; chronic inflammation is divided by whether a granuloma forms."
 },
 {
+"id": "col-path-1-b",
+"lec": "path-p1",
+"src": "prac",
+"q": "Granulomatous inflammation belongs to which type?",
+"o": [
+{
+"l": "A",
+"t": "Acute suppurative inflammation"
+},
+{
+"l": "B",
+"t": "Chronic specific inflammation"
+},
+{
+"l": "C",
+"t": "Acute non-suppurative inflammation"
+},
+{
+"l": "D",
+"t": "Chronic non-specific inflammation"
+}
+],
+"a": "B",
+"of": "col-path-1"
+},
+{
 "id": "col-path-2",
 "lec": "path-p1",
 "src": "prac",
-"q": "Classify acute suppurative inflammation and give the examples of each type.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which group contains only localized suppurative lesions?",
+"o": [
+{
+"l": "A",
+"t": "Abscess, furuncle and cellulitis"
+},
+{
+"l": "B",
+"t": "Cellulitis and carbuncle"
+},
+{
+"l": "C",
+"t": "Abscess, furuncle and carbuncle"
+},
+{
+"l": "D",
+"t": "Cellulitis and abscess"
+}
+],
+"a": "C",
 "ma": [
 "Localized: Abscess, furuncle (boil), carbuncle",
 "Diffuse: Cellulitis"
@@ -14425,66 +16910,218 @@
 "id": "f2p-path-6",
 "lec": "path-p2",
 "src": "prac",
-"q": "Identify the granuloma, type of inflammation, and describe its microscopic picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This granuloma has central caseating necrosis. Which granuloma is it?",
+"o": [
+{
+"l": "A",
+"t": "TB granuloma"
+},
+{
+"l": "B",
+"t": "Bilharzial granuloma"
+},
+{
+"l": "C",
+"t": "Sarcoidosis granuloma"
+}
+],
+"a": "A",
+"pics": [
+"img/pp2_p06_tb_1.webp"
+],
 "ma": [
 "Diagnosis: TB (Tuberculosis) granuloma",
 "Type: Chronic specific infective caseating granuloma (bacterial)",
 "Microscopic picture: Central caseating necrosis surrounded by epithelioid cells, Langhans giant cells (horseshoe-shaped nuclei), plasma cells, lymphocytes, and fibroblasts forming a tumor-like mass"
 ],
-"x": "A caseating granuloma has a centre of structureless eosinophilic material - the file's hint is a pale, smudged area in the middle with no nuclei - surrounded by epithelioid cells, Langhans giant cells with horseshoe-shaped nuclei, plasma cells, lymphocytes and fibroblasts, which is why the whole thing looks like a tumour mass. Because it is caused by a bacterium and has caseation it is a chronic specific infective caseating granuloma.",
-"pics": [
-"img/pp2_p06_tb_1.webp"
-]
+"x": "A caseating granuloma has a centre of structureless eosinophilic material - the file's hint is a pale, smudged area in the middle with no nuclei - surrounded by epithelioid cells, Langhans giant cells with horseshoe-shaped nuclei, plasma cells, lymphocytes and fibroblasts, which is why the whole thing looks like a tumour mass. Because it is caused by a bacterium and has caseation it is a chronic specific infective caseating granuloma."
+},
+{
+"id": "f2p-path-6-b",
+"lec": "path-p2",
+"src": "prac",
+"q": "What do the nuclei of Langhans giant cells look like?",
+"o": [
+{
+"l": "A",
+"t": "Palisading at the edge of a nest"
+},
+{
+"l": "B",
+"t": "Arranged in a horseshoe shape"
+},
+{
+"l": "C",
+"t": "Flattened by a fat vacuole"
+},
+{
+"l": "D",
+"t": "Cigar-shaped and central"
+}
+],
+"a": "B",
+"of": "f2p-path-6"
+},
+{
+"id": "f2p-path-6-c",
+"lec": "path-p2",
+"src": "prac",
+"q": "How is the TB granuloma classified?",
+"o": [
+{
+"l": "A",
+"t": "Chronic specific infective caseating"
+},
+{
+"l": "B",
+"t": "Chronic non-specific"
+},
+{
+"l": "C",
+"t": "Chronic specific idiopathic non-caseating"
+},
+{
+"l": "D",
+"t": "Chronic specific infective non-caseating"
+}
+],
+"a": "A",
+"of": "f2p-path-6"
 },
 {
 "id": "f2p-path-8",
 "lec": "path-p2",
 "src": "prac",
-"q": "Identify the parasitic granuloma, type of inflammation, predominant cells, and microscopic picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This granuloma formed around parasitic ova. Which granuloma is it?",
+"o": [
+{
+"l": "A",
+"t": "Bilharzial granuloma"
+},
+{
+"l": "B",
+"t": "TB granuloma"
+},
+{
+"l": "C",
+"t": "Sarcoidosis granuloma"
+}
+],
+"a": "A",
+"pics": [
+"img/pp2_p07_bilharzial.webp"
+],
 "ma": [
 "Diagnosis: Bilharzial granuloma",
 "Type: Chronic specific infective non-caseating granuloma (parasitic)",
 "Predominant cells: Eosinophils",
 "Microscopic picture: Bilharzial ova surrounded by epithelioid cells, multinucleated giant cells, plasma cells, lymphocytes, and fibroblasts forming a tumor-like mass"
 ],
-"x": "The bilharzial ova inside the granuloma give the diagnosis. Any parasitic granuloma has eosinophils as its predominant cells, and this one has no central caseation, so it is a chronic specific infective non-caseating (parasitic) granuloma, unlike TB.",
-"pics": [
-"img/pp2_p07_bilharzial.webp"
-]
+"x": "The bilharzial ova inside the granuloma give the diagnosis. Any parasitic granuloma has eosinophils as its predominant cells, and this one has no central caseation, so it is a chronic specific infective non-caseating (parasitic) granuloma, unlike TB."
+},
+{
+"id": "f2p-path-8-b",
+"lec": "path-p2",
+"src": "prac",
+"q": "Which cells predominate in a parasitic granuloma?",
+"o": [
+{
+"l": "A",
+"t": "Smooth muscle cells"
+},
+{
+"l": "B",
+"t": "Eosinophils"
+},
+{
+"l": "C",
+"t": "Neutrophils"
+},
+{
+"l": "D",
+"t": "Fat cells"
+}
+],
+"a": "B",
+"of": "f2p-path-8"
 },
 {
 "id": "f2p-path-7",
 "lec": "path-p2",
 "src": "prac",
-"q": "Identify the non-caseating idiopathic granuloma, type of inflammation, and microscopic picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This non-caseating granuloma is of unknown etiology. What is the diagnosis?",
+"o": [
+{
+"l": "A",
+"t": "Sarcoidosis granuloma"
+},
+{
+"l": "B",
+"t": "Bilharzial granuloma"
+},
+{
+"l": "C",
+"t": "TB granuloma"
+}
+],
+"a": "A",
+"pics": [
+"img/pp2_p07_sarcoidosis.webp"
+],
 "ma": [
 "Diagnosis: Sarcoidosis granuloma",
 "Type: Chronic specific idiopathic (unknown etiology) non-caseating granuloma",
 "Microscopic picture: Accumulation of epithelioid cells, giant cells, plasma cells, lymphocytes, and fibroblasts forming a tumor-like mass without caseating necrosis",
 "Bodies seen in the giant cells: Asteroid body and Schaumann body"
 ],
-"x": "The granuloma has the same epithelioid cells, giant cells, lymphocytes, plasma cells and fibroblasts, but no caseating necrosis in the centre and no organism, which is why the file classes sarcoidosis as a chronic specific idiopathic (unknown etiology) non-caseating granuloma.",
-"pics": [
-"img/pp2_p07_sarcoidosis.webp"
-]
+"x": "The granuloma has the same epithelioid cells, giant cells, lymphocytes, plasma cells and fibroblasts, but no caseating necrosis in the centre and no organism, which is why the file classes sarcoidosis as a chronic specific idiopathic (unknown etiology) non-caseating granuloma."
+},
+{
+"id": "f2p-path-7-b",
+"lec": "path-p2",
+"src": "prac",
+"q": "Which bodies can be seen in the giant cells of sarcoidosis?",
+"o": [
+{
+"l": "A",
+"t": "Strap cells"
+},
+{
+"l": "B",
+"t": "Keratin pearls"
+},
+{
+"l": "C",
+"t": "Bilharzial ova"
+},
+{
+"l": "D",
+"t": "Asteroid and Schaumann bodies"
+}
+],
+"a": "D",
+"of": "f2p-path-7"
 },
 {
 "id": "col-path-3",
 "lec": "path-p2",
 "src": "prac",
-"q": "Name the two types of granuloma with an example of each.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which pair contains only non-caseating granulomas?",
+"o": [
+{
+"l": "A",
+"t": "TB granuloma and bilharzial granuloma"
+},
+{
+"l": "B",
+"t": "TB granuloma and sarcoidosis"
+},
+{
+"l": "C",
+"t": "Sarcoidosis and bilharzial granuloma"
+}
+],
+"a": "C",
 "ma": [
 "Caseating: TB granuloma",
 "Non-caseating: Sarcoidosis, bilharzial granuloma"
@@ -14495,67 +17132,241 @@
 "id": "f2p-path-10",
 "lec": "path-p3",
 "src": "prac",
-"q": "Identify this repair tissue and describe its gross picture and microscopic components.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This wound bed is red, moist, granular and highly vascular. What is it?",
+"o": [
+{
+"l": "A",
+"t": "Squamous cell papilloma"
+},
+{
+"l": "B",
+"t": "Granulation tissue"
+},
+{
+"l": "C",
+"t": "TB granuloma"
+},
+{
+"l": "D",
+"t": "Hyaline change"
+}
+],
+"a": "B",
+"pics": [
+"img/pp2_p08_gran_gross.webp"
+],
 "ma": [
 "Diagnosis: Granulation tissue",
 "Gross picture: Red, moist, granular, sensitive to touch, highly vascular",
 "Microscopic components: (A) New capillaries / blood vessels, (B) Inflammatory cells, (C) Fibroblasts + collagen type I and III"
 ],
-"x": "Granulation tissue is repair tissue, not a tumour: grossly it is red, moist, granular, sensitive and highly vascular, and microscopically the red circles are new capillaries (A), with inflammatory cells (B) and fibroblasts (C) laying down collagen types I and III.",
+"x": "Granulation tissue is repair tissue, not a tumour: grossly it is red, moist, granular, sensitive and highly vascular, and microscopically the red circles are new capillaries (A), with inflammatory cells (B) and fibroblasts (C) laying down collagen types I and III."
+},
+{
+"id": "f2p-path-10-b",
+"lec": "path-p3",
+"src": "prac",
+"q": "What are the microscopic components of granulation tissue?",
+"o": [
+{
+"l": "A",
+"t": "New capillaries, inflammatory cells and fibroblasts"
+},
+{
+"l": "B",
+"t": "Nests of squamous cells and keratin pearls"
+},
+{
+"l": "C",
+"t": "Epithelioid cells, giant cells and caseation"
+},
+{
+"l": "D",
+"t": "Smooth muscle bundles and fat cells"
+}
+],
+"a": "A",
+"of": "f2p-path-10"
+},
+{
+"id": "f2p-path-10-c",
+"lec": "path-p3",
+"src": "prac",
+"q": "Which collagen types are found in this granulation tissue?",
+"o": [
+{
+"l": "A",
+"t": "Types II and IV"
+},
+{
+"l": "B",
+"t": "Type II only"
+},
+{
+"l": "C",
+"t": "Type IV only"
+},
+{
+"l": "D",
+"t": "Types I and III"
+}
+],
+"a": "D",
 "pics": [
-"img/pp2_p08_gran_gross.webp",
 "img/pp2_p08_gran_micro.webp"
-]
+],
+"of": "f2p-path-10"
 },
 {
 "id": "f2p-path-9",
 "lec": "path-p3",
 "src": "prac",
-"q": "Identify the kidney lesion, type of cell injury, gross picture, and microscopic picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This kidney is enlarged, heavier and pale because water accumulated in its cells. What is the lesion?",
+"o": [
+{
+"l": "A",
+"t": "Hyaline change"
+},
+{
+"l": "B",
+"t": "Fatty change"
+},
+{
+"l": "C",
+"t": "Renal hypertrophy"
+},
+{
+"l": "D",
+"t": "Cloudy swelling"
+}
+],
+"a": "D",
+"pics": [
+"img/pp2_p08_cloudy_gross.webp"
+],
 "ma": [
 "Diagnosis: Cloudy swelling in kidney (reversible cell injury — accumulation of water)",
 "Gross picture: Enlarged, increased weight, pale, rounded, and bulging outside",
 "Microscopic picture: Enlarged swollen tubular epithelial cells with eosinophilic granules in cytoplasm, compressed capillaries, normal nucleus (compare swollen tubules vs normal tubules)"
 ],
-"x": "Cloudy swelling is a reversible accumulation of water: the tubular epithelial cells enlarge, their cytoplasm fills with eosinophilic granules, the capillaries between them are compressed, but the nucleus stays normal. Comparing the swollen tubules with the normal ones in the same field is what the file asks for, and the normal nucleus is how you tell it from necrosis.",
+"x": "Cloudy swelling is a reversible accumulation of water: the tubular epithelial cells enlarge, their cytoplasm fills with eosinophilic granules, the capillaries between them are compressed, but the nucleus stays normal. Comparing the swollen tubules with the normal ones in the same field is what the file asks for, and the normal nucleus is how you tell it from necrosis."
+},
+{
+"id": "f2p-path-9-b",
+"lec": "path-p3",
+"src": "prac",
+"q": "What does the nucleus of the tubular cells look like in cloudy swelling?",
+"o": [
+{
+"l": "A",
+"t": "Pushed to the periphery"
+},
+{
+"l": "B",
+"t": "Cigar-shaped"
+},
+{
+"l": "C",
+"t": "Normal"
+},
+{
+"l": "D",
+"t": "Hyperchromatic and pleomorphic"
+}
+],
+"a": "C",
 "pics": [
-"img/pp2_p08_cloudy_gross.webp",
 "img/pp2_p22_cloudy_extra.webp"
-]
+],
+"of": "f2p-path-9"
 },
 {
 "id": "f2p-path-11",
 "lec": "path-p3",
 "src": "prac",
-"q": "Identify the liver lesion, type of injury, gross picture, and microscopic picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This liver is enlarged, pale yellow, soft and greasy. What is the lesion?",
+"o": [
+{
+"l": "A",
+"t": "Adenocarcinoma"
+},
+{
+"l": "B",
+"t": "Cloudy swelling"
+},
+{
+"l": "C",
+"t": "Fatty change (steatosis)"
+},
+{
+"l": "D",
+"t": "Hyaline change"
+}
+],
+"a": "C",
+"pics": [
+"img/pp2_p09_fatty_gross.webp"
+],
 "ma": [
 "Diagnosis: Fatty change in liver (steatosis — reversible cell injury, accumulation of fat)",
 "Gross picture: Enlarged, tense capsule, pale yellow, soft, greasy, increased weight, rounded edges",
 "Microscopic picture: Swollen cells with clear cytoplasmic vacuoles pushing normal flattened nucleus to periphery (signet-ring appearance), compressed capillaries"
 ],
-"x": "Fatty change is a reversible accumulation of fat: clear vacuoles fill the cytoplasm and push the normal nucleus to the edge, giving the signet-ring appearance, while the cells swell and compress the capillaries. Grossly the liver is enlarged, tense, pale yellow, soft and greasy.",
+"x": "Fatty change is a reversible accumulation of fat: clear vacuoles fill the cytoplasm and push the normal nucleus to the edge, giving the signet-ring appearance, while the cells swell and compress the capillaries. Grossly the liver is enlarged, tense, pale yellow, soft and greasy."
+},
+{
+"id": "f2p-path-11-b",
+"lec": "path-p3",
+"src": "prac",
+"q": "Why do the liver cells have a signet-ring appearance in fatty change?",
+"o": [
+{
+"l": "A",
+"t": "Keratin collects in the center"
+},
+{
+"l": "B",
+"t": "Fat vacuoles push the nucleus to the periphery"
+},
+{
+"l": "C",
+"t": "Water fills the nucleus"
+},
+{
+"l": "D",
+"t": "Hyaline protein surrounds the cell"
+}
+],
+"a": "B",
 "pics": [
-"img/pp2_p09_fatty_gross.webp",
 "img/pp2_p09_fatty_micro2.webp"
-]
+],
+"of": "f2p-path-11"
 },
 {
 "id": "f2p-path-31",
 "lec": "path-p3",
 "src": "prac",
-"q": "List the types of reversible and irreversible cell injury.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which pair contains only reversible cell injury?",
+"o": [
+{
+"l": "A",
+"t": "Cloudy swelling and fatty change"
+},
+{
+"l": "B",
+"t": "Necrosis and apoptosis"
+},
+{
+"l": "C",
+"t": "Fatty change and necrosis"
+},
+{
+"l": "D",
+"t": "Cloudy swelling and apoptosis"
+}
+],
+"a": "A",
 "ma": [
 "Reversible cell injury: Cloudy swelling, fatty change",
 "Irreversible cell injury: Necrosis, apoptosis"
@@ -14566,99 +17377,293 @@
 "id": "f2p-path-12",
 "lec": "path-p3",
 "src": "prac",
-"q": "Identify the spleen lesion (splenic blood vessel / capsule) and describe its microscopic picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is the change in this splenic capsule?",
+"o": [
+{
+"l": "A",
+"t": "Cloudy swelling"
+},
+{
+"l": "B",
+"t": "Caseation"
+},
+{
+"l": "C",
+"t": "Fatty change"
+},
+{
+"l": "D",
+"t": "Hyalinosis"
+}
+],
+"a": "D",
+"pics": [
+"img/pp2_p10_hyalinosis_capsule.webp"
+],
 "ma": [
 "Diagnosis: Hyalinosis of spleen (splenic blood vessel and splenic capsule)",
 "Microscopic picture: Accumulation of hyaline protein appearing as homogeneous, pink, structureless material"
 ],
-"x": "Hyaline is homogeneous pink structureless material, and here it accumulates in the wall of a splenic blood vessel and in the splenic capsule - which is why you see a thick glassy pink layer lying over the darker splenic tissue.",
+"x": "Hyaline is homogeneous pink structureless material, and here it accumulates in the wall of a splenic blood vessel and in the splenic capsule - which is why you see a thick glassy pink layer lying over the darker splenic tissue."
+},
+{
+"id": "f2p-path-12-b",
+"lec": "path-p3",
+"src": "prac",
+"q": "How does hyaline material look in this splenic blood vessel?",
+"o": [
+{
+"l": "A",
+"t": "Eosinophilic granules inside the cells"
+},
+{
+"l": "B",
+"t": "Homogeneous, pink and structureless"
+},
+{
+"l": "C",
+"t": "Horseshoe-shaped nuclei"
+},
+{
+"l": "D",
+"t": "Clear vacuoles inside the cells"
+}
+],
+"a": "B",
 "pics": [
-"img/pp2_p10_hyalinosis_vessel.webp",
-"img/pp2_p10_hyalinosis_capsule.webp"
-]
+"img/pp2_p10_hyalinosis_vessel.webp"
+],
+"of": "f2p-path-12"
 },
 {
 "id": "f2p-path-30",
 "lec": "path-p3",
 "src": "prac",
-"q": "Identify the adaptive renal lesion shown.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which adaptive change does the larger kidney show?",
+"o": [
+{
+"l": "A",
+"t": "Metaplasia"
+},
+{
+"l": "B",
+"t": "Fatty change"
+},
+{
+"l": "C",
+"t": "Hypertrophy"
+},
+{
+"l": "D",
+"t": "Hyalinosis"
+}
+],
+"a": "C",
+"pics": [
+"img/pp2_p10_renal_hypertrophy.webp"
+],
 "ma": [
 "Diagnosis: Renal hypertrophy"
 ],
-"x": "Renal hypertrophy is an adaptive increase in kidney size caused by enlargement of individual nephron cells when functional demand rises (such as compensatory hypertrophy after loss of the contralateral kidney).",
-"pics": [
-"img/pp2_p10_renal_hypertrophy.webp"
-]
+"x": "Renal hypertrophy is an adaptive increase in kidney size caused by enlargement of individual nephron cells when functional demand rises (such as compensatory hypertrophy after loss of the contralateral kidney)."
 },
 {
 "id": "f2p-path-13",
 "lec": "path-p3",
 "src": "prac",
-"q": "Identify the uterine lesion and describe its microscopic picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This endometrium has crowded, back-to-back glands. Which growth disturbance is it?",
+"o": [
+{
+"l": "A",
+"t": "Hypertrophy"
+},
+{
+"l": "B",
+"t": "Hyperplasia"
+},
+{
+"l": "C",
+"t": "Metaplasia"
+}
+],
+"a": "B",
+"pics": [
+"img/pp2_p10_endometrial_hyperplasia.webp"
+],
 "ma": [
 "Diagnosis: Endometrial hyperplasia",
 "Microscopic picture: Proliferation of glandular epithelial cells with increased gland-to-stroma ratio (back-to-back glands)"
 ],
-"x": "The description the file gives is proliferation of the glandular epithelium with a raised gland-to- stroma ratio, and that is what back-to-back glands means: the glands crowd together with almost no stroma left between them.",
-"pics": [
-"img/pp2_p10_endometrial_hyperplasia.webp"
-]
+"x": "The description the file gives is proliferation of the glandular epithelium with a raised gland-to- stroma ratio, and that is what back-to-back glands means: the glands crowd together with almost no stroma left between them."
+},
+{
+"id": "f2p-path-13-b",
+"lec": "path-p3",
+"src": "prac",
+"q": "What happens to the gland-to-stroma ratio in endometrial hyperplasia?",
+"o": [
+{
+"l": "A",
+"t": "It decreases"
+},
+{
+"l": "B",
+"t": "It increases"
+},
+{
+"l": "C",
+"t": "It stays the same"
+}
+],
+"a": "B",
+"of": "f2p-path-13"
 },
 {
 "id": "f2p-path-14",
 "lec": "path-p3",
 "src": "prac",
-"q": "Identify the bronchial wall lesion, state the type of metaplasia, epithelial change, and cause.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which growth disturbance does this bronchial wall show?",
+"o": [
+{
+"l": "A",
+"t": "Intestinal metaplasia"
+},
+{
+"l": "B",
+"t": "Squamous cell papilloma"
+},
+{
+"l": "C",
+"t": "Hypertrophy"
+},
+{
+"l": "D",
+"t": "Squamous metaplasia"
+}
+],
+"a": "D",
+"pics": [
+"img/pp2_p11_bronchi_metaplasia.webp"
+],
 "ma": [
 "Diagnosis: Squamous metaplasia in the wall of bronchi",
 "Type: Epithelial squamous metaplasia",
 "Change: Ciliated columnar epithelium transformed into stratified squamous epithelium",
 "Cause: Chronic irritation (cigarette smoke)"
 ],
-"x": "Metaplasia is one mature epithelium changing into another: the ciliated columnar epithelium of the bronchus becomes stratified squamous epithelium under chronic irritation, and cigarette smoke is the file's example of that irritation.",
-"pics": [
-"img/pp2_p11_bronchi_metaplasia.webp"
-]
+"x": "Metaplasia is one mature epithelium changing into another: the ciliated columnar epithelium of the bronchus becomes stratified squamous epithelium under chronic irritation, and cigarette smoke is the file's example of that irritation."
+},
+{
+"id": "f2p-path-14-b",
+"lec": "path-p3",
+"src": "prac",
+"q": "What causes squamous metaplasia of the bronchi in your file?",
+"o": [
+{
+"l": "A",
+"t": "Trauma of a stone"
+},
+{
+"l": "B",
+"t": "Gastric acid reflux"
+},
+{
+"l": "C",
+"t": "Chronic irritation by cigarette smoke"
+},
+{
+"l": "D",
+"t": "Bilharzial infection"
+}
+],
+"a": "C",
+"of": "f2p-path-14"
 },
 {
 "id": "f2p-path-16",
 "lec": "path-p3",
 "src": "prac",
-"q": "Identify the urinary bladder lesion, state the type of metaplasia, epithelial change, and cause.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is the epithelial change in this urinary bladder?",
+"o": [
+{
+"l": "A",
+"t": "Ciliated columnar to squamous"
+},
+{
+"l": "B",
+"t": "Transitional to keratinized squamous"
+},
+{
+"l": "C",
+"t": "Squamous to columnar"
+},
+{
+"l": "D",
+"t": "Squamous to transitional"
+}
+],
+"a": "B",
+"pics": [
+"img/pp2_p11_bladder_metaplasia.webp"
+],
 "ma": [
 "Diagnosis: Squamous metaplasia in the urinary bladder",
 "Type: Epithelial squamous metaplasia",
 "Change: Transitional epithelium transformed into keratinized squamous epithelium",
 "Cause: Chronic irritation (trauma of calculus / stone or bilharzial cystitis)"
 ],
-"x": "Here the transitional epithelium of the bladder changes into keratinized squamous epithelium, and the cause is again chronic irritation - the file names the trauma of a calculus and bilharzial cystitis.",
-"pics": [
-"img/pp2_p11_bladder_metaplasia.webp"
-]
+"x": "Here the transitional epithelium of the bladder changes into keratinized squamous epithelium, and the cause is again chronic irritation - the file names the trauma of a calculus and bilharzial cystitis."
+},
+{
+"id": "f2p-path-16-b",
+"lec": "path-p3",
+"src": "prac",
+"q": "Which of these causes squamous metaplasia of the urinary bladder in your file?",
+"o": [
+{
+"l": "A",
+"t": "Gastric acid reflux"
+},
+{
+"l": "B",
+"t": "Loss of the other kidney"
+},
+{
+"l": "C",
+"t": "Sun exposure"
+},
+{
+"l": "D",
+"t": "Trauma of a stone"
+}
+],
+"a": "D",
+"of": "f2p-path-16"
 },
 {
 "id": "f2p-path-15",
 "lec": "path-p3",
 "src": "prac",
-"q": "Barrett's esophagus: state the type of metaplasia, epithelial change, and cause.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is the epithelial change in Barrett’s esophagus?",
+"o": [
+{
+"l": "A",
+"t": "Transitional to squamous"
+},
+{
+"l": "B",
+"t": "Columnar to stratified squamous"
+},
+{
+"l": "C",
+"t": "Columnar to transitional"
+},
+{
+"l": "D",
+"t": "Stratified squamous to columnar"
+}
+],
+"a": "D",
 "ma": [
 "Diagnosis: Barrett's esophagus (intestinal / glandular metaplasia)",
 "Change: Esophageal stratified squamous epithelium transformed into columnar epithelium",
@@ -14667,13 +17672,55 @@
 "x": "Barrett's esophagus goes the opposite way from the bronchial and bladder examples: the esophageal squamous epithelium becomes columnar (intestinal/glandular) epithelium, and the cause is gastric acid reflux (GERD) rather than smoke or stone."
 },
 {
+"id": "f2p-path-15-b",
+"lec": "path-p3",
+"src": "prac",
+"q": "What causes Barrett’s esophagus?",
+"o": [
+{
+"l": "A",
+"t": "Trauma of a stone"
+},
+{
+"l": "B",
+"t": "Bilharzial infection"
+},
+{
+"l": "C",
+"t": "Sun exposure"
+},
+{
+"l": "D",
+"t": "Gastric acid reflux (GERD)"
+}
+],
+"a": "D",
+"of": "f2p-path-15"
+},
+{
 "id": "col-path-4",
 "lec": "path-p3",
 "src": "prac",
-"q": "Define metaplasia and give three examples.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Metaplasia is:",
+"o": [
+{
+"l": "A",
+"t": "Transformation of one differentiated cell type to another"
+},
+{
+"l": "B",
+"t": "An increase in the number of cells"
+},
+{
+"l": "C",
+"t": "An accumulation of water inside the cell"
+},
+{
+"l": "D",
+"t": "An increase in the size of cells"
+}
+],
+"a": "A",
 "ma": [
 "Definition: Transformation of one differentiated cell type to another differentiated cell type",
 "1. Squamous metaplasia in the wall of the bronchi (mucus-secreting columnar → squamous)",
@@ -14686,106 +17733,338 @@
 "id": "f2p-path-17",
 "lec": "path-p4",
 "src": "prac",
-"q": "Identify this surface epithelial tumor: behavior/origin, gross picture, and microscopic picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is the diagnosis of this benign, cauliflower-like growth of surface epithelium?",
+"o": [
+{
+"l": "A",
+"t": "Squamous cell papilloma"
+},
+{
+"l": "B",
+"t": "Leiomyoma"
+},
+{
+"l": "C",
+"t": "Adenoma"
+},
+{
+"l": "D",
+"t": "Lipoma"
+}
+],
+"a": "A",
+"pics": [
+"img/pp2_p12_papilloma_gross.webp"
+],
 "ma": [
 "Diagnosis: Squamous cell papilloma",
 "Tumor behavior / origin: Benign epithelial tumor (surface epithelium)",
 "Gross picture: Well-defined, non-capsulated, white-pink cauliflower, papillary or warty growth; homogeneous cut section with no hemorrhage and no necrosis",
 "Microscopic picture: Central fibrovascular connective tissue core covered by benign hyperplastic squamous epithelium resting on an intact basement membrane; hyperplasia of layers: (1) hyperkeratosis, (2) hypergranulosis, (3) acanthosis, (4) basal cell hyperplasia, (5) parakeratosis"
 ],
-"x": "What makes it benign is the architecture: a central fibrovascular connective tissue core covered by hyperplastic squamous epithelium that rests on an intact basement membrane, so nothing breaks through. The hyperplasia is described layer by layer as hyperkeratosis, hypergranulosis, acanthosis and basal cell hyperplasia, and the gross picture fits it - well defined, non-capsulated, white-pink cauliflower-like, with a homogeneous cut section and no hemorrhage or necrosis.",
+"x": "What makes it benign is the architecture: a central fibrovascular connective tissue core covered by hyperplastic squamous epithelium that rests on an intact basement membrane, so nothing breaks through. The hyperplasia is described layer by layer as hyperkeratosis, hypergranulosis, acanthosis and basal cell hyperplasia, and the gross picture fits it - well defined, non-capsulated, white-pink cauliflower-like, with a homogeneous cut section and no hemorrhage or necrosis."
+},
+{
+"id": "f2p-path-17-b",
+"lec": "path-p4",
+"src": "prac",
+"q": "What is the state of the basement membrane in squamous cell papilloma?",
+"o": [
+{
+"l": "A",
+"t": "Intact"
+},
+{
+"l": "B",
+"t": "Replaced by keratin pearls"
+},
+{
+"l": "C",
+"t": "Destroyed by caseation"
+},
+{
+"l": "D",
+"t": "Invaded by malignant nests"
+}
+],
+"a": "A",
 "pics": [
-"img/pp2_p12_papilloma_gross.webp",
 "img/pp2_p12_papilloma_micro.webp"
-]
+],
+"of": "f2p-path-17"
+},
+{
+"id": "f2p-path-17-c",
+"lec": "path-p4",
+"src": "prac",
+"q": "What forms the central core of a squamous cell papilloma?",
+"o": [
+{
+"l": "A",
+"t": "Adult fat cells"
+},
+{
+"l": "B",
+"t": "Caseating necrosis"
+},
+{
+"l": "C",
+"t": "Smooth muscle bundles"
+},
+{
+"l": "D",
+"t": "Fibrovascular connective tissue"
+}
+],
+"a": "D",
+"of": "f2p-path-17"
 },
 {
 "id": "f2p-path-18",
 "lec": "path-p4",
 "src": "prac",
-"q": "Identify this glandular intestinal tumor: behavior/origin, site, and gross picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This is a benign glandular tumor of the intestine. What is it?",
+"o": [
+{
+"l": "A",
+"t": "Adenocarcinoma"
+},
+{
+"l": "B",
+"t": "Leiomyoma"
+},
+{
+"l": "C",
+"t": "Lipoma"
+},
+{
+"l": "D",
+"t": "Adenoma"
+}
+],
+"a": "D",
+"pics": [
+"img/pp2_p12_intestinal_adenoma.webp"
+],
 "ma": [
 "Diagnosis: Intestinal adenoma",
 "Tumor behavior / origin: Benign epithelial tumor (glandular epithelium)",
 "Site: Exocrine and endocrine glands (intestine)",
 "Gross picture: Well-defined, sessile or pedunculated, multiple ovoid polypoid-shaped nodules, non-capsulated, homogeneous cut section with no hemorrhage and no necrosis"
 ],
-"x": "A benign glandular tumour: well defined, non-capsulated, sessile or pedunculated, forming multiple ovoid polypoid nodules, with a homogeneous cut section that has no hemorrhage and no necrosis. The absence of hemorrhage and necrosis is part of why it reads as benign, and the file's site for it is the exocrine and endocrine glands.",
-"pics": [
-"img/pp2_p12_intestinal_adenoma.webp"
-]
+"x": "A benign glandular tumour: well defined, non-capsulated, sessile or pedunculated, forming multiple ovoid polypoid nodules, with a homogeneous cut section that has no hemorrhage and no necrosis. The absence of hemorrhage and necrosis is part of why it reads as benign, and the file's site for it is the exocrine and endocrine glands."
+},
+{
+"id": "f2p-path-18-b",
+"lec": "path-p4",
+"src": "prac",
+"q": "What does the cut section of an intestinal adenoma look like?",
+"o": [
+{
+"l": "A",
+"t": "Fleshy, with extensive hemorrhage and necrosis"
+},
+{
+"l": "B",
+"t": "Whorly and grayish-white"
+},
+{
+"l": "C",
+"t": "Homogeneous, with no hemorrhage or necrosis"
+},
+{
+"l": "D",
+"t": "Pale yellow and greasy"
+}
+],
+"a": "C",
+"of": "f2p-path-18"
 },
 {
 "id": "f2p-path-20",
 "lec": "path-p4",
 "src": "prac",
-"q": "Identify this tubular intestinal tumor: behavior/origin and microscopic picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "These benign-looking glands proliferate in a tubular pattern in the intestine. What is the diagnosis?",
+"o": [
+{
+"l": "A",
+"t": "Leiomyoma"
+},
+{
+"l": "B",
+"t": "Adenocarcinoma"
+},
+{
+"l": "C",
+"t": "Squamous cell papilloma"
+},
+{
+"l": "D",
+"t": "Tubular adenoma"
+}
+],
+"a": "D",
+"pics": [
+"img/pp2_p13_tubular_adenoma.webp"
+],
 "ma": [
 "Diagnosis: Tubular adenoma (intestinal)",
 "Tumor behavior / origin: Benign epithelial tumor (glandular epithelium)",
 "Microscopic picture: Proliferation of glandular epithelium with tubular architecture lined by benign-looking cells; some may be cystically dilated with lumen filled with mucous secretions"
 ],
-"x": "The microscopic clue is the architecture: glands proliferate in a tubular pattern and are lined by benign-looking cells. Some of the glands dilate cystically and their lumen fills with mucous secretions, which is still a benign picture.",
-"pics": [
-"img/pp2_p13_tubular_adenoma.webp"
-]
+"x": "The microscopic clue is the architecture: glands proliferate in a tubular pattern and are lined by benign-looking cells. Some of the glands dilate cystically and their lumen fills with mucous secretions, which is still a benign picture."
+},
+{
+"id": "f2p-path-20-b",
+"lec": "path-p4",
+"src": "prac",
+"q": "What fills the lumen of the cystically dilated glands in a tubular adenoma?",
+"o": [
+{
+"l": "A",
+"t": "Mucous secretions"
+},
+{
+"l": "B",
+"t": "Keratin"
+},
+{
+"l": "C",
+"t": "Pus"
+},
+{
+"l": "D",
+"t": "Caseous material"
+}
+],
+"a": "A",
+"of": "f2p-path-20"
 },
 {
 "id": "f2p-path-19",
 "lec": "path-p4",
 "src": "prac",
-"q": "Identify this fatty tissue tumor: behavior/origin, gross picture, and microscopic picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is the diagnosis of this capsulated, pale yellow, greasy mass?",
+"o": [
+{
+"l": "A",
+"t": "Leiomyoma"
+},
+{
+"l": "B",
+"t": "Lipoma"
+},
+{
+"l": "C",
+"t": "Rhabdomyosarcoma"
+},
+{
+"l": "D",
+"t": "Adenoma"
+}
+],
+"a": "B",
+"pics": [
+"img/pp2_p13_lipoma_gross.webp"
+],
 "ma": [
 "Diagnosis: Lipoma (benign tumor of fatty tissue)",
 "Tumor behavior / origin: Benign mesenchymal tumor (adipose tissue)",
 "Gross picture: Capsulated, single ovoid well-circumscribed lobulated mass, pale yellow, soft, bulging, greasy cut section",
 "Microscopic picture: Connective tissue capsule, trabeculae (fibrovascular septa), adult fat cells with signet-ring appearance"
 ],
-"x": "The tumour is made of adult fat cells with a signet-ring appearance, arranged in lobules separated by thin fibrovascular septa and wrapped in a connective tissue capsule. Grossly that gives a single ovoid, well-circumscribed, capsulated, lobulated pale yellow mass with a soft greasy cut section. The signet- ring fat cell looks like the one in fatty change of the liver, but here it is a tumour.",
+"x": "The tumour is made of adult fat cells with a signet-ring appearance, arranged in lobules separated by thin fibrovascular septa and wrapped in a connective tissue capsule. Grossly that gives a single ovoid, well-circumscribed, capsulated, lobulated pale yellow mass with a soft greasy cut section. The signet- ring fat cell looks like the one in fatty change of the liver, but here it is a tumour."
+},
+{
+"id": "f2p-path-19-b",
+"lec": "path-p4",
+"src": "prac",
+"q": "Which cells make up this tumor?",
+"o": [
+{
+"l": "A",
+"t": "Squamous cells"
+},
+{
+"l": "B",
+"t": "Adult fat cells"
+},
+{
+"l": "C",
+"t": "Rhabdomyoblasts"
+},
+{
+"l": "D",
+"t": "Smooth muscle cells"
+}
+],
+"a": "B",
 "pics": [
-"img/pp2_p13_lipoma_gross.webp",
-"img/pp2_p13_lipoma_micro1.webp",
-"img/pp2_p13_lipoma_micro2.webp"
-]
+"img/pp2_p13_lipoma_micro1.webp"
+],
+"of": "f2p-path-19"
 },
 {
 "id": "f2p-path-34",
 "lec": "path-p4",
 "src": "prac",
-"q": "Identify this pathology jar specimen (S1) and describe the specimen and cut section.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This jar holds a mass covered by a skin ellipse, with yellow lobules separated by thin septa. What is the diagnosis?",
+"o": [
+{
+"l": "A",
+"t": "Subcutaneous lipoma"
+},
+{
+"l": "B",
+"t": "Fibrosarcoma"
+},
+{
+"l": "C",
+"t": "Squamous cell papilloma"
+},
+{
+"l": "D",
+"t": "Leiomyoma"
+}
+],
+"a": "A",
+"pics": [
+"img/pp2_p16_s1_lipoma_jar.webp"
+],
 "ma": [
 "Diagnosis (S1): Subcutaneous lipoma",
 "Specimen: Excisional biopsy of subcutaneous mass",
 "Description: Jar containing a well-defined neoplastic growth (15×9×3 cm) covered by skin ellipse (14×8 cm); yellow tumor mass with nodular surface; cut section reveals solid homogeneous yellowish lobules separated by thin fibrous septa"
 ],
-"x": "The jar is the gross specimen of the same lipoma: a skin ellipse over a well-defined yellow mass with a nodular surface, and a cut section of solid homogeneous yellowish lobules separated by thin fibrous septa. No hemorrhage and no necrosis keeps it in the benign picture.",
-"pics": [
-"img/pp2_p16_s1_lipoma_jar.webp"
-]
+"x": "The jar is the gross specimen of the same lipoma: a skin ellipse over a well-defined yellow mass with a nodular surface, and a cut section of solid homogeneous yellowish lobules separated by thin fibrous septa. No hemorrhage and no necrosis keeps it in the benign picture."
 },
 {
 "id": "f2p-path-21",
 "lec": "path-p4",
 "src": "prac",
-"q": "Identify this smooth muscle tumor: behavior/origin, sites, gross picture, and microscopic picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "These interlacing bundles have long spindle cells with blunt, cigar-shaped nuclei. What is this benign tumor?",
+"o": [
+{
+"l": "A",
+"t": "Lipoma"
+},
+{
+"l": "B",
+"t": "Adenoma"
+},
+{
+"l": "C",
+"t": "Squamous cell papilloma"
+},
+{
+"l": "D",
+"t": "Leiomyoma"
+}
+],
+"a": "D",
+"pics": [
+"img/pp2_p14_leiomyoma_micro.webp"
+],
 "ma": [
 "Diagnosis: Leiomyoma (benign tumor of smooth muscle)",
 "Tumor behavior / origin: Benign mesenchymal tumor (smooth muscle)",
@@ -14793,53 +18072,146 @@
 "Gross picture: Well-defined, well-circumscribed, grayish-white, non-/pseudo-capsulated, firm and bulging, whorly cut section",
 "Microscopic picture: Interlacing bundles of smooth muscle; long spindle-shaped cells with cigar-shaped blunt centrally located nuclei"
 ],
-"x": "The smooth muscle tumour is recognised microscopically by interlacing bundles of smooth muscle cells that are long and spindle shaped with blunt, cigar-shaped, centrally placed nuclei. Grossly it is well defined, grayish-white, firm and bulging with a whorly cut section; the uterus is the common site (fibroid), where it can be intramural, subserous or submucous.",
-"pics": [
-"img/pp2_p14_leiomyoma_micro.webp"
-]
+"x": "The smooth muscle tumour is recognised microscopically by interlacing bundles of smooth muscle cells that are long and spindle shaped with blunt, cigar-shaped, centrally placed nuclei. Grossly it is well defined, grayish-white, firm and bulging with a whorly cut section; the uterus is the common site (fibroid), where it can be intramural, subserous or submucous."
+},
+{
+"id": "f2p-path-21-b",
+"lec": "path-p4",
+"src": "prac",
+"q": "What is the common site of leiomyoma?",
+"o": [
+{
+"l": "A",
+"t": "Urinary bladder"
+},
+{
+"l": "B",
+"t": "Esophagus"
+},
+{
+"l": "C",
+"t": "Skin"
+},
+{
+"l": "D",
+"t": "Uterus"
+}
+],
+"a": "D",
+"of": "f2p-path-21"
 },
 {
 "id": "f2p-path-32",
 "lec": "path-p4",
 "src": "prac",
-"q": "Identify this hysterectomy jar specimen (F5) and describe its gross features.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What does the cut section of this uterine leiomyoma look like?",
+"o": [
+{
+"l": "A",
+"t": "Pale yellow and greasy"
+},
+{
+"l": "B",
+"t": "Red, moist and granular"
+},
+{
+"l": "C",
+"t": "Grayish-white and whorly"
+},
+{
+"l": "D",
+"t": "Fleshy, with hemorrhage and necrosis"
+}
+],
+"a": "C",
+"pics": [
+"img/pp2_p15_f5_leiomyoma_jar.webp"
+],
 "ma": [
 "Diagnosis (F5): Intramural and subserous uterine leiomyomas (fibroid)",
 "Specimen: Hysterectomy specimen",
 "Description: Asymmetrically enlarged uterus (14×8×6 cm); sagittal section shows large intramural well-circumscribed fundal mass (5×5 cm) with grayish-white whorly cut section surrounded by compressed myometrium, plus two small subserous masses (largest 2×1×1 cm)"
 ],
-"x": "The diagnosis comes from the cut surface: a well-circumscribed mass with a grayish-white whorly cut surface surrounded by compressed myometrium. Its position in the wall names it - a mass sitting inside the myometrium is intramural, and the ones bulging under the serosa are subserous.",
-"pics": [
-"img/pp2_p15_f5_leiomyoma_jar.webp"
-]
+"x": "The diagnosis comes from the cut surface: a well-circumscribed mass with a grayish-white whorly cut surface surrounded by compressed myometrium. Its position in the wall names it - a mass sitting inside the myometrium is intramural, and the ones bulging under the serosa are subserous."
+},
+{
+"id": "f2p-path-32-b",
+"lec": "path-p4",
+"src": "prac",
+"q": "A leiomyoma that sits inside the myometrium is called:",
+"o": [
+{
+"l": "A",
+"t": "Submucous"
+},
+{
+"l": "B",
+"t": "Subserous"
+},
+{
+"l": "C",
+"t": "Intramural"
+}
+],
+"a": "C",
+"of": "f2p-path-32"
 },
 {
 "id": "f2p-path-33",
 "lec": "path-p4",
 "src": "prac",
-"q": "Identify this hysterectomy jar specimen (F4) and describe its gross features.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This enlarged uterus has several well-circumscribed, whorly masses. What is the diagnosis?",
+"o": [
+{
+"l": "A",
+"t": "Leiomyosarcoma"
+},
+{
+"l": "B",
+"t": "Multiple uterine leiomyomas"
+},
+{
+"l": "C",
+"t": "Adenocarcinoma"
+},
+{
+"l": "D",
+"t": "Endometrial hyperplasia"
+}
+],
+"a": "B",
+"pics": [
+"img/pp2_p15_f4_leiomyoma_jar.webp"
+],
 "ma": [
 "Diagnosis (F4): Multiple uterine leiomyomas (four intramural well-circumscribed masses in 14×7×6 cm enlarged uterus, largest 4×4 cm, grayish-white whorly cut section surrounded by compressed myometrium)"
 ],
-"x": "Several separate masses in one enlarged uterus, each well-circumscribed with the same grayish-white whorly cut surface and each surrounded by compressed myometrium, is multiple uterine leiomyomas (fibroids).",
-"pics": [
-"img/pp2_p15_f4_leiomyoma_jar.webp"
-]
+"x": "Several separate masses in one enlarged uterus, each well-circumscribed with the same grayish-white whorly cut surface and each surrounded by compressed myometrium, is multiple uterine leiomyomas (fibroids)."
 },
 {
 "id": "col-path-5",
 "lec": "path-p4",
 "src": "prac",
-"q": "Classify benign tumors by tissue of origin, with an example of each.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which benign tumor arises from surface epithelium?",
+"o": [
+{
+"l": "A",
+"t": "Leiomyoma"
+},
+{
+"l": "B",
+"t": "Adenoma"
+},
+{
+"l": "C",
+"t": "Squamous cell papilloma"
+},
+{
+"l": "D",
+"t": "Lipoma"
+}
+],
+"a": "C",
 "ma": [
 "Epithelial — surface epithelium: Squamous cell papilloma",
 "Epithelial — glandular epithelium: Adenoma",
@@ -14849,13 +18221,58 @@
 "x": "Start with epithelial or mesenchymal, then name the exact tissue."
 },
 {
+"id": "col-path-5-b",
+"lec": "path-p4",
+"src": "prac",
+"q": "Which pair contains only benign mesenchymal tumors?",
+"o": [
+{
+"l": "A",
+"t": "Papilloma and adenoma"
+},
+{
+"l": "B",
+"t": "Papilloma and leiomyoma"
+},
+{
+"l": "C",
+"t": "Lipoma and leiomyoma"
+},
+{
+"l": "D",
+"t": "Adenoma and lipoma"
+}
+],
+"a": "C",
+"of": "col-path-5"
+},
+{
 "id": "f2p-path-24",
 "lec": "path-p5",
 "src": "prac",
-"q": "Identify this ulcer of the face: behavior/origin, common site, gross picture, and microscopic picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is the diagnosis of this locally malignant tumor of the face?",
+"o": [
+{
+"l": "A",
+"t": "Adenocarcinoma"
+},
+{
+"l": "B",
+"t": "Squamous cell carcinoma"
+},
+{
+"l": "C",
+"t": "Basal cell carcinoma"
+},
+{
+"l": "D",
+"t": "Fibrosarcoma"
+}
+],
+"a": "C",
+"pics": [
+"img/pp2_p17_bcc_gross.webp"
+],
 "ma": [
 "Diagnosis: Basal cell carcinoma (BCC / Rodent ulcer)",
 "Tumor behavior / origin: Locally malignant epithelial tumor (basal cells)",
@@ -14863,40 +18280,176 @@
 "Gross picture: Papule or nodule, or a malignant ulcer with raised inverted beaded edges, necrotic floor, indurated base",
 "Microscopic picture: Nests of basaloid cells, peripheral palisading, retraction artifact (peritumoral cleft), epidermal connection, atypia and mitoses"
 ],
-"x": "Basal cell carcinoma is locally malignant: it destroys the tissue around it but does not metastasise, which is why it is called a rodent ulcer. Microscopically the nests are of basaloid cells with peripheral palisading, a retraction artifact (peritumoral cleft) and a connection to the epidermis. Grossly the edge is raised and inverted/beaded, which is what separates it from the everted edge of squamous cell carcinoma.",
+"x": "Basal cell carcinoma is locally malignant: it destroys the tissue around it but does not metastasise, which is why it is called a rodent ulcer. Microscopically the nests are of basaloid cells with peripheral palisading, a retraction artifact (peritumoral cleft) and a connection to the epidermis. Grossly the edge is raised and inverted/beaded, which is what separates it from the everted edge of squamous cell carcinoma."
+},
+{
+"id": "f2p-path-24-b",
+"lec": "path-p5",
+"src": "prac",
+"q": "Which microscopic feature points to basal cell carcinoma?",
+"o": [
+{
+"l": "A",
+"t": "Peripheral palisading"
+},
+{
+"l": "B",
+"t": "Strap cells"
+},
+{
+"l": "C",
+"t": "Keratin pearls"
+},
+{
+"l": "D",
+"t": "Herringbone pattern"
+}
+],
+"a": "A",
 "pics": [
-"img/pp2_p17_bcc_gross.webp",
 "img/pp2_p17_bcc_micro.webp"
-]
+],
+"of": "f2p-path-24"
+},
+{
+"id": "f2p-path-24-c",
+"lec": "path-p5",
+"src": "prac",
+"q": "What do the edges of a rodent ulcer look like?",
+"o": [
+{
+"l": "A",
+"t": "Raised and everted"
+},
+{
+"l": "B",
+"t": "Flat and smooth"
+},
+{
+"l": "C",
+"t": "Raised, inverted and beaded"
+}
+],
+"a": "C",
+"of": "f2p-path-24"
 },
 {
 "id": "f2p-path-23",
 "lec": "path-p5",
 "src": "prac",
-"q": "Identify this malignant skin ulcer (everted edges): behavior/origin, gross picture, and microscopic picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This malignant skin ulcer has raised, everted edges. What is the diagnosis?",
+"o": [
+{
+"l": "A",
+"t": "Carbuncle"
+},
+{
+"l": "B",
+"t": "Basal cell carcinoma"
+},
+{
+"l": "C",
+"t": "Squamous cell carcinoma"
+},
+{
+"l": "D",
+"t": "Squamous cell papilloma"
+}
+],
+"a": "C",
+"pics": [
+"img/pp2_p17_scc_one.webp"
+],
 "ma": [
 "Diagnosis: Squamous cell carcinoma (SCC — malignant ulcer)",
 "Tumor behavior / origin: Malignant epithelial tumor (surface epithelium)",
 "Gross picture: Fungating mass, or a malignant ulcer with raised everted edges, necrotic floor (bleeds easily on contact), indurated base",
 "Microscopic picture: Dermis is invaded by nests of malignant epithelial cells with central keratin pearls formation and features of atypia (pleomorphism, loss of orientation, hyperchromasia)"
 ],
-"x": "The everted edge of the ulcer is the gross clue that points to squamous cell carcinoma rather than the inverted beaded edge of basal cell carcinoma. Microscopically nests of malignant squamous cells invade the dermis and form central keratin pearls, and with any malignant description the file says to write the atypia features: pleomorphism, loss of orientation and hyperchromasia.",
+"x": "The everted edge of the ulcer is the gross clue that points to squamous cell carcinoma rather than the inverted beaded edge of basal cell carcinoma. Microscopically nests of malignant squamous cells invade the dermis and form central keratin pearls, and with any malignant description the file says to write the atypia features: pleomorphism, loss of orientation and hyperchromasia."
+},
+{
+"id": "f2p-path-23-b",
+"lec": "path-p5",
+"src": "prac",
+"q": "Which structures form in the center of the nests in squamous cell carcinoma?",
+"o": [
+{
+"l": "A",
+"t": "Caseating necrosis"
+},
+{
+"l": "B",
+"t": "Mucous secretions"
+},
+{
+"l": "C",
+"t": "Keratin pearls"
+},
+{
+"l": "D",
+"t": "Asteroid bodies"
+}
+],
+"a": "C",
 "pics": [
-"img/pp2_p17_scc_one.webp",
 "img/pp2_p17_scc_micro.webp"
-]
+],
+"of": "f2p-path-23"
+},
+{
+"id": "f2p-path-23-c",
+"lec": "path-p5",
+"src": "prac",
+"q": "Which group lists features of atypia?",
+"o": [
+{
+"l": "A",
+"t": "Redness, hotness and swelling"
+},
+{
+"l": "B",
+"t": "Hyperkeratosis, acanthosis and parakeratosis"
+},
+{
+"l": "C",
+"t": "Pleomorphism, loss of orientation and hyperchromasia"
+},
+{
+"l": "D",
+"t": "Epithelioid cells, giant cells and fibroblasts"
+}
+],
+"a": "C",
+"of": "f2p-path-23"
 },
 {
 "id": "f2p-path-25",
 "lec": "path-p5",
 "src": "prac",
-"q": "Identify this colon tumor: behavior/origin, site, gross types, and microscopic picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "What is the diagnosis of this malignant colon mass?",
+"o": [
+{
+"l": "A",
+"t": "Tubular adenoma"
+},
+{
+"l": "B",
+"t": "Adenocarcinoma"
+},
+{
+"l": "C",
+"t": "Squamous cell carcinoma"
+},
+{
+"l": "D",
+"t": "Leiomyosarcoma"
+}
+],
+"a": "B",
+"pics": [
+"img/pp2_p18_adeno_fungating.webp"
+],
 "ma": [
 "Diagnosis: Adenocarcinoma of colon",
 "Tumor behavior / origin: Malignant epithelial tumor (glandular epithelium)",
@@ -14904,60 +18457,211 @@
 "Gross picture: (1) Malignant ulcer (raised everted edges, indurated base, necrotic floor) OR (2) Fungating polypoid cauliflower mass with necrosis OR (3) Infiltrative",
 "Microscopic picture: Upper part = normal colon; lower part = proliferating malignant glandular cells showing loss of polarity, pleomorphism, increased N/C ratio, hyperchromasia, and increased mitotic division"
 ],
-"x": "A malignant tumour of the glandular epithelium: it can present as a malignant ulcer with raised everted edges, indurated base and necrotic floor, or as a fungating polypoid cauliflower mass with necrosis. Microscopically the upper part is normal colon and the lower part is proliferating malignant glands showing loss of polarity, pleomorphism, an increased N/C ratio, hyperchromasia and increased mitotic division.",
+"x": "A malignant tumour of the glandular epithelium: it can present as a malignant ulcer with raised everted edges, indurated base and necrotic floor, or as a fungating polypoid cauliflower mass with necrosis. Microscopically the upper part is normal colon and the lower part is proliferating malignant glands showing loss of polarity, pleomorphism, an increased N/C ratio, hyperchromasia and increased mitotic division."
+},
+{
+"id": "f2p-path-25-b",
+"lec": "path-p5",
+"src": "prac",
+"q": "What happens to the N/C ratio of the malignant glandular cells in adenocarcinoma?",
+"o": [
+{
+"l": "A",
+"t": "It decreases"
+},
+{
+"l": "B",
+"t": "It stays normal"
+},
+{
+"l": "C",
+"t": "It increases"
+}
+],
+"a": "C",
 "pics": [
-"img/pp2_p18_adeno_ulcer.webp",
-"img/pp2_p18_adeno_fungating.webp",
 "img/pp2_p18_adeno_micro1.webp"
-]
+],
+"of": "f2p-path-25"
+},
+{
+"id": "f2p-path-25-c",
+"lec": "path-p5",
+"src": "prac",
+"q": "Which of these is NOT a gross picture of adenocarcinoma of the colon?",
+"o": [
+{
+"l": "A",
+"t": "Fungating polypoid mass"
+},
+{
+"l": "B",
+"t": "Infiltrative type"
+},
+{
+"l": "C",
+"t": "Malignant ulcer"
+},
+{
+"l": "D",
+"t": "Capsulated greasy mass"
+}
+],
+"a": "D",
+"of": "f2p-path-25"
 },
 {
 "id": "f2p-path-26",
 "lec": "path-p5",
 "src": "prac",
-"q": "Identify this skeletal muscle sarcoma: behavior/origin, gross picture, and microscopic picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This malignant tumor shows skeletal muscle differentiation. What is it?",
+"o": [
+{
+"l": "A",
+"t": "Fibrosarcoma"
+},
+{
+"l": "B",
+"t": "Rhabdomyosarcoma"
+},
+{
+"l": "C",
+"t": "Leiomyoma"
+},
+{
+"l": "D",
+"t": "Leiomyosarcoma"
+}
+],
+"a": "B",
+"pics": [
+"img/pp2_p19_rhabdo_gross.webp"
+],
 "ma": [
 "Diagnosis: Rhabdomyosarcoma",
 "Tumor behavior / origin: Malignant mesenchymal tumor with skeletal muscle differentiation",
 "Gross picture: Large fleshy grayish-white mass with extensive hemorrhage and necrosis",
 "Microscopic picture: Subepithelial proliferation of malignant cells showing rhabdomyoblastic differentiation (strap cells, tadpole cells, or tennis-racket cells) with eccentric nuclei, eosinophilic cytoplasm, and striations"
 ],
-"x": "The cells show skeletal muscle differentiation: strap cells, tadpole cells or tennis-racket cells with eccentric nuclei, eosinophilic cytoplasm and striations, proliferating under the epithelium. Grossly it is a fleshy grayish-white mass with extensive hemorrhage and necrosis, which is what a sarcoma looks like next to a benign tumour.",
+"x": "The cells show skeletal muscle differentiation: strap cells, tadpole cells or tennis-racket cells with eccentric nuclei, eosinophilic cytoplasm and striations, proliferating under the epithelium. Grossly it is a fleshy grayish-white mass with extensive hemorrhage and necrosis, which is what a sarcoma looks like next to a benign tumour."
+},
+{
+"id": "f2p-path-26-b",
+"lec": "path-p5",
+"src": "prac",
+"q": "Which cells are typical of rhabdomyosarcoma?",
+"o": [
+{
+"l": "A",
+"t": "Basaloid cells with palisading"
+},
+{
+"l": "B",
+"t": "Langhans giant cells"
+},
+{
+"l": "C",
+"t": "Strap, tadpole and tennis-racket cells"
+},
+{
+"l": "D",
+"t": "Epithelioid cells"
+}
+],
+"a": "C",
 "pics": [
-"img/pp2_p19_rhabdo_gross.webp",
 "img/pp2_p19_rhabdo_micro1.webp"
-]
+],
+"of": "f2p-path-26"
 },
 {
 "id": "f2p-path-27",
 "lec": "path-p5",
 "src": "prac",
-"q": "Identify this uterine smooth muscle sarcoma: behavior/origin, gross picture, and microscopic picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "This is a malignant smooth muscle tumor of the uterus. What is it?",
+"o": [
+{
+"l": "A",
+"t": "Leiomyoma"
+},
+{
+"l": "B",
+"t": "Leiomyosarcoma"
+},
+{
+"l": "C",
+"t": "Adenocarcinoma"
+},
+{
+"l": "D",
+"t": "Rhabdomyosarcoma"
+}
+],
+"a": "B",
+"pics": [
+"img/pp2_p20_leiosarc_gross.webp"
+],
 "ma": [
 "Diagnosis: Leiomyosarcoma",
 "Tumor behavior / origin: Malignant mesenchymal tumor with smooth muscle differentiation",
 "Gross picture: Fleshy mass in fundus of uterus with hemorrhage and necrosis",
 "Microscopic picture: Intersecting fascicles of malignant spindle-shaped cells with eosinophilic cytoplasm and large dark cigar-shaped nuclei, atypia (↑N/C ratio, pleomorphism, hyperchromasia, prominent nucleoli, numerous abnormal mitoses), and coagulative tumor cell necrosis"
 ],
-"x": "It is the malignant counterpart of the leiomyoma: intersecting fascicles of malignant spindle cells with eosinophilic cytoplasm and large dark cigar-shaped nuclei, marked atypia and numerous abnormal mitoses, plus coagulative tumour cell necrosis. Grossly the fleshy mass with hemorrhage and necrosis is the other half of the difference from the benign leiomyoma.",
-"pics": [
-"img/pp2_p20_leiosarc_gross.webp"
-]
+"x": "It is the malignant counterpart of the leiomyoma: intersecting fascicles of malignant spindle cells with eosinophilic cytoplasm and large dark cigar-shaped nuclei, marked atypia and numerous abnormal mitoses, plus coagulative tumour cell necrosis. Grossly the fleshy mass with hemorrhage and necrosis is the other half of the difference from the benign leiomyoma."
+},
+{
+"id": "f2p-path-27-b",
+"lec": "path-p5",
+"src": "prac",
+"q": "Which finding separates leiomyosarcoma from leiomyoma?",
+"o": [
+{
+"l": "A",
+"t": "Spindle-shaped cells"
+},
+{
+"l": "B",
+"t": "Smooth muscle origin"
+},
+{
+"l": "C",
+"t": "Cigar-shaped nuclei"
+},
+{
+"l": "D",
+"t": "Tumor necrosis and abnormal mitoses"
+}
+],
+"a": "D",
+"of": "f2p-path-27"
 },
 {
 "id": "f2p-path-28",
 "lec": "path-p5",
 "src": "prac",
-"q": "Identify this fibrous soft-tissue sarcoma: behavior/origin, gross picture, pattern, and microscopic picture.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Which malignant tumor shows this herringbone pattern of spindle cells?",
+"o": [
+{
+"l": "A",
+"t": "Fibrosarcoma"
+},
+{
+"l": "B",
+"t": "Rhabdomyosarcoma"
+},
+{
+"l": "C",
+"t": "Leiomyosarcoma"
+},
+{
+"l": "D",
+"t": "Squamous cell carcinoma"
+}
+],
+"a": "A",
+"pics": [
+"img/pp2_p21_fibro_micro2.webp"
+],
 "ma": [
 "Diagnosis: Fibrosarcoma",
 "Tumor behavior / origin: Malignant mesenchymal tumor (soft-tissue sarcoma of fibroblasts of fibrous tissue)",
@@ -14965,19 +18669,58 @@
 "Pattern: Herringbone pattern",
 "Microscopic picture: Malignant spindle-shaped cells with long tapering dark nuclei arranged in a classic herringbone pattern"
 ],
-"x": "The signature is the herringbone pattern of long tapering dark spindle nuclei, which is why the question asks for the pattern by name. It is a sarcoma of the fibroblasts of fibrous tissue: the adult type appears after 10 years, usually at 40-55, in the deep soft tissue of the lower limbs or trunk, and the infantile type appears before age 2 in the axial regions or extremities.",
-"pics": [
-"img/pp2_p21_fibro_micro2.webp"
-]
+"x": "The signature is the herringbone pattern of long tapering dark spindle nuclei, which is why the question asks for the pattern by name. It is a sarcoma of the fibroblasts of fibrous tissue: the adult type appears after 10 years, usually at 40-55, in the deep soft tissue of the lower limbs or trunk, and the infantile type appears before age 2 in the axial regions or extremities."
+},
+{
+"id": "f2p-path-28-b",
+"lec": "path-p5",
+"src": "prac",
+"q": "Fibrosarcoma arises from:",
+"o": [
+{
+"l": "A",
+"t": "Skeletal muscle"
+},
+{
+"l": "B",
+"t": "Fibroblasts of fibrous tissue"
+},
+{
+"l": "C",
+"t": "Fat cells"
+},
+{
+"l": "D",
+"t": "Smooth muscle"
+}
+],
+"a": "B",
+"of": "f2p-path-28"
 },
 {
 "id": "col-path-6",
 "lec": "path-p5",
 "src": "prac",
-"q": "Classify malignant tumors by tissue of origin, with an example of each.",
-"w": 1,
-"o": [],
-"a": "",
+"q": "Malignant mesenchymal tumors are called:",
+"o": [
+{
+"l": "A",
+"t": "Papillomas"
+},
+{
+"l": "B",
+"t": "Carcinomas"
+},
+{
+"l": "C",
+"t": "Adenomas"
+},
+{
+"l": "D",
+"t": "Sarcomas"
+}
+],
+"a": "D",
 "ma": [
 "Epithelial — surface epithelium: Basal cell carcinoma (locally malignant), squamous cell carcinoma",
 "Epithelial — glandular epithelium: Adenocarcinoma",
@@ -14986,6 +18729,32 @@
 "Mesenchymal — fibrous tissue: Fibrosarcoma"
 ],
 "x": "Malignant epithelial tumors are carcinomas and malignant mesenchymal tumors are sarcomas."
+},
+{
+"id": "col-path-6-b",
+"lec": "path-p5",
+"src": "prac",
+"q": "Which malignant tumor arises from glandular epithelium?",
+"o": [
+{
+"l": "A",
+"t": "Fibrosarcoma"
+},
+{
+"l": "B",
+"t": "Adenocarcinoma"
+},
+{
+"l": "C",
+"t": "Basal cell carcinoma"
+},
+{
+"l": "D",
+"t": "Squamous cell carcinoma"
+}
+],
+"a": "B",
+"of": "col-path-6"
 },
 {
 "id": "f2e-ph-1",
@@ -20526,6 +24295,811 @@
 "B (NOT blocked even by BOTH phentolamine + propranolol): Unknown is a Direct spasmolytic drug (e.g., Papaverine)"
 ],
 "x": "With phentolamine and propranolol both present, alpha and beta receptors are blocked, so an unknown that still inhibits the muscle cannot be acting on either receptor and must be a direct spasmolytic such as papaverine. The one that loses its effect only when both blockers are present was stimulating both receptor types, which is adrenaline."
+},
+{
+"id": "f2p-phm-1",
+"lec": "phar-p1",
+"src": "prac",
+"q": "Which tablet resists gastric acid and releases the drug in the intestine?",
+"o": [
+{
+"l": "A",
+"t": "Chewable"
+},
+{
+"l": "B",
+"t": "Effervescent"
+},
+{
+"l": "C",
+"t": "Enteric-coated"
+},
+{
+"l": "D",
+"t": "Sugar-coated"
+}
+],
+"a": "C"
+},
+{
+"id": "f2p-phm-2",
+"lec": "phar-p1",
+"src": "prac",
+"q": "Which tablet is dissolved in water first?",
+"o": [
+{
+"l": "A",
+"t": "Sublingual"
+},
+{
+"l": "B",
+"t": "Enteric-coated"
+},
+{
+"l": "C",
+"t": "Sustained-release"
+},
+{
+"l": "D",
+"t": "Effervescent"
+}
+],
+"a": "D"
+},
+{
+"id": "f2p-phm-3",
+"lec": "phar-p1",
+"src": "prac",
+"q": "Failure of which tablet causes dose dumping and toxicity?",
+"o": [
+{
+"l": "A",
+"t": "Lozenges"
+},
+{
+"l": "B",
+"t": "Sugar-coated"
+},
+{
+"l": "C",
+"t": "Conventional"
+},
+{
+"l": "D",
+"t": "Sustained-release"
+}
+],
+"a": "D"
+},
+{
+"id": "f2p-phm-4",
+"lec": "phar-p1",
+"src": "prac",
+"q": "Which topical form suits oozing lesions?",
+"o": [
+{
+"l": "A",
+"t": "Ointment"
+},
+{
+"l": "B",
+"t": "Suppository"
+},
+{
+"l": "C",
+"t": "Talc powder"
+},
+{
+"l": "D",
+"t": "Cream"
+}
+],
+"a": "D"
+},
+{
+"id": "f2p-phm-5",
+"lec": "phar-p1",
+"src": "prac",
+"q": "Which topical form is greasy and used for dry lesions?",
+"o": [
+{
+"l": "A",
+"t": "Ointment"
+},
+{
+"l": "B",
+"t": "Gel"
+},
+{
+"l": "C",
+"t": "Spirit"
+},
+{
+"l": "D",
+"t": "Cream"
+}
+],
+"a": "A"
+},
+{
+"id": "f2p-phm-6",
+"lec": "phar-p1",
+"src": "prac",
+"q": "Which liquid form has undissolved solid particles and must be shaken before use?",
+"o": [
+{
+"l": "A",
+"t": "Solution"
+},
+{
+"l": "B",
+"t": "Tincture"
+},
+{
+"l": "C",
+"t": "Syrup"
+},
+{
+"l": "D",
+"t": "Suspension"
+}
+],
+"a": "D"
+},
+{
+"id": "f2p-phm-7",
+"lec": "phar-p1",
+"src": "prac",
+"q": "A drug extracted with alcohol is called:",
+"o": [
+{
+"l": "A",
+"t": "Emulsion"
+},
+{
+"l": "B",
+"t": "Syrup"
+},
+{
+"l": "C",
+"t": "Decoction"
+},
+{
+"l": "D",
+"t": "Tincture"
+}
+],
+"a": "D"
+},
+{
+"id": "f2p-phm-8",
+"lec": "phar-p1",
+"src": "prac",
+"q": "“Acetylsalicylic acid” is which name of aspirin?",
+"o": [
+{
+"l": "A",
+"t": "Chemical name"
+},
+{
+"l": "B",
+"t": "Generic name"
+},
+{
+"l": "C",
+"t": "Trade name"
+}
+],
+"a": "A"
+},
+{
+"id": "f2p-phm-9",
+"lec": "phar-p1",
+"src": "prac",
+"q": "Which of these is a controlled substance?",
+"o": [
+{
+"l": "A",
+"t": "Antihistaminics"
+},
+{
+"l": "B",
+"t": "Antacids"
+},
+{
+"l": "C",
+"t": "Morphine"
+},
+{
+"l": "D",
+"t": "Laxatives"
+}
+],
+"a": "C"
+},
+{
+"id": "f2p-phm-10",
+"lec": "phar-p2",
+"src": "prac",
+"q": "Washing of the stomach is called:",
+"o": [
+{
+"l": "A",
+"t": "IV infusion"
+},
+{
+"l": "B",
+"t": "Gastric lavage"
+},
+{
+"l": "C",
+"t": "Enema"
+},
+{
+"l": "D",
+"t": "Gastric gavage"
+}
+],
+"a": "B"
+},
+{
+"id": "f2p-phm-11",
+"lec": "phar-p2",
+"src": "prac",
+"q": "Which route is the fastest and most certain?",
+"o": [
+{
+"l": "A",
+"t": "Intravenous (IV)"
+},
+{
+"l": "B",
+"t": "Oral"
+},
+{
+"l": "C",
+"t": "Subcutaneous (SC)"
+},
+{
+"l": "D",
+"t": "Intramuscular (IM)"
+}
+],
+"a": "A"
+},
+{
+"id": "f2p-phm-12",
+"lec": "phar-p2",
+"src": "prac",
+"q": "Which route is used to diagnose allergy and give vaccines?",
+"o": [
+{
+"l": "A",
+"t": "Rectal"
+},
+{
+"l": "B",
+"t": "Intradermal (ID)"
+},
+{
+"l": "C",
+"t": "Intravenous (IV)"
+},
+{
+"l": "D",
+"t": "Sublingual"
+}
+],
+"a": "B"
+},
+{
+"id": "f2p-phm-13",
+"lec": "phar-p2",
+"src": "prac",
+"q": "Insulin and heparin are given in small volumes, with possible self-injection, by which route?",
+"o": [
+{
+"l": "A",
+"t": "Subcutaneous (SC)"
+},
+{
+"l": "B",
+"t": "Intradermal (ID)"
+},
+{
+"l": "C",
+"t": "Rectal"
+},
+{
+"l": "D",
+"t": "Sublingual"
+}
+],
+"a": "A"
+},
+{
+"id": "f2p-phm-14",
+"lec": "phar-p2",
+"src": "prac",
+"q": "Which route should be avoided in patients on anticoagulants because of hematoma?",
+"o": [
+{
+"l": "A",
+"t": "Oral"
+},
+{
+"l": "B",
+"t": "Inhalation"
+},
+{
+"l": "C",
+"t": "Sublingual"
+},
+{
+"l": "D",
+"t": "Intramuscular (IM)"
+}
+],
+"a": "D"
+},
+{
+"id": "f2p-phm-15",
+"lec": "phar-p3",
+"src": "prac",
+"q": "Which part of the prescription is “Rx”?",
+"o": [
+{
+"l": "A",
+"t": "Inscription"
+},
+{
+"l": "B",
+"t": "Transcription"
+},
+{
+"l": "C",
+"t": "Subscription"
+},
+{
+"l": "D",
+"t": "Superscription"
+}
+],
+"a": "D"
+},
+{
+"id": "f2p-phm-16",
+"lec": "phar-p3",
+"src": "prac",
+"q": "Which part of the prescription has the full drug name, concentration and dosage form?",
+"o": [
+{
+"l": "A",
+"t": "Inscription"
+},
+{
+"l": "B",
+"t": "Refill"
+},
+{
+"l": "C",
+"t": "Superscription"
+},
+{
+"l": "D",
+"t": "Subscription"
+}
+],
+"a": "A"
+},
+{
+"id": "f2p-phm-17",
+"lec": "phar-p3",
+"src": "prac",
+"q": "Which part of the prescription gives directions to the pharmacist?",
+"o": [
+{
+"l": "A",
+"t": "Superscription"
+},
+{
+"l": "B",
+"t": "Inscription"
+},
+{
+"l": "C",
+"t": "Subscription"
+},
+{
+"l": "D",
+"t": "Transcription"
+}
+],
+"a": "C"
+},
+{
+"id": "f2p-phm-18",
+"lec": "phar-p3",
+"src": "prac",
+"q": "How is the dose written in a narcotic prescription?",
+"o": [
+{
+"l": "A",
+"t": "In letters only"
+},
+{
+"l": "B",
+"t": "In numbers only"
+},
+{
+"l": "C",
+"t": "In both numbers and letters"
+}
+],
+"a": "C"
+},
+{
+"id": "f2p-phm-19",
+"lec": "phar-p4",
+"src": "prac",
+"q": "Order: 2.5 mg morphine IV. The vial has 10 mg in 1 ml. What volume do you give?",
+"o": [
+{
+"l": "A",
+"t": "0.5 ml"
+},
+{
+"l": "B",
+"t": "0.25 ml"
+},
+{
+"l": "C",
+"t": "4 ml"
+},
+{
+"l": "D",
+"t": "2.5 ml"
+}
+],
+"a": "B"
+},
+{
+"id": "f2p-phm-20",
+"lec": "phar-p4",
+"src": "prac",
+"q": "Order: IV saline 100 ml/hr with a 15 gtt/ml set. How many drops per minute?",
+"o": [
+{
+"l": "A",
+"t": "25 drops/min"
+},
+{
+"l": "B",
+"t": "100 drops/min"
+},
+{
+"l": "C",
+"t": "30 drops/min"
+},
+{
+"l": "D",
+"t": "15 drops/min"
+}
+],
+"a": "A"
+},
+{
+"id": "f2p-phm-21",
+"lec": "phar-p5",
+"src": "prac",
+"q": "The therapeutic index equals:",
+"o": [
+{
+"l": "A",
+"t": "LD50 / ED50"
+},
+{
+"l": "B",
+"t": "ED50 / LD50"
+},
+{
+"l": "C",
+"t": "ED99 / LD1"
+},
+{
+"l": "D",
+"t": "LD1 / ED99"
+}
+],
+"a": "A"
+},
+{
+"id": "f2p-phm-22",
+"lec": "phar-p5",
+"src": "prac",
+"q": "The safety index equals:",
+"o": [
+{
+"l": "A",
+"t": "LD1 / ED99"
+},
+{
+"l": "B",
+"t": "ED50 / LD50"
+},
+{
+"l": "C",
+"t": "LD50 / ED50"
+},
+{
+"l": "D",
+"t": "ED99 / LD1"
+}
+],
+"a": "A"
+},
+{
+"id": "f2p-phm-23",
+"lec": "phar-p5",
+"src": "prac",
+"q": "Which curve is used for all-or-none responses in a population?",
+"o": [
+{
+"l": "A",
+"t": "Graded dose-response curve"
+},
+{
+"l": "B",
+"t": "Quantal dose-response curve"
+}
+],
+"a": "B"
+},
+{
+"id": "f2p-phm-24",
+"lec": "phar-p5",
+"src": "prac",
+"q": "What does a competitive antagonist do to the agonist’s dose-response curve?",
+"o": [
+{
+"l": "A",
+"t": "Shift to the left"
+},
+{
+"l": "B",
+"t": "Parallel shift to the right"
+},
+{
+"l": "C",
+"t": "No change"
+},
+{
+"l": "D",
+"t": "Downward shift"
+}
+],
+"a": "B"
+},
+{
+"id": "f2p-phm-25",
+"lec": "phar-p5",
+"src": "prac",
+"q": "What does a non-competitive antagonist do to Emax?",
+"o": [
+{
+"l": "A",
+"t": "Keeps it constant"
+},
+{
+"l": "B",
+"t": "Decreases it"
+},
+{
+"l": "C",
+"t": "Increases it"
+}
+],
+"a": "B"
+},
+{
+"id": "f2p-phm-26",
+"lec": "phar-p5",
+"src": "prac",
+"q": "Which drug is a partial agonist?",
+"o": [
+{
+"l": "A",
+"t": "Picrotoxin"
+},
+{
+"l": "B",
+"t": "Pindolol"
+},
+{
+"l": "C",
+"t": "Atropine"
+},
+{
+"l": "D",
+"t": "Acetylcholine"
+}
+],
+"a": "B"
+},
+{
+"id": "f2p-phm-27",
+"lec": "phar-p6",
+"src": "prac",
+"q": "A stimulatory unknown still contracts the jejunum after atropine. What is it?",
+"o": [
+{
+"l": "A",
+"t": "Barium chloride"
+},
+{
+"l": "B",
+"t": "Papaverine"
+},
+{
+"l": "C",
+"t": "Acetylcholine"
+},
+{
+"l": "D",
+"t": "Phenylephrine"
+}
+],
+"a": "A"
+},
+{
+"id": "f2p-phm-28",
+"lec": "phar-p6",
+"src": "prac",
+"q": "The inhibition caused by an unknown on the jejunum is blocked by phentolamine. What is it?",
+"o": [
+{
+"l": "A",
+"t": "Barium chloride"
+},
+{
+"l": "B",
+"t": "Papaverine"
+},
+{
+"l": "C",
+"t": "Phenylephrine"
+},
+{
+"l": "D",
+"t": "Isoprenaline"
+}
+],
+"a": "C"
+},
+{
+"id": "f2p-phm-29",
+"lec": "phar-p6",
+"src": "prac",
+"q": "The inhibition caused by an unknown on the jejunum is blocked by propranolol. What is it?",
+"o": [
+{
+"l": "A",
+"t": "Papaverine"
+},
+{
+"l": "B",
+"t": "Phenylephrine"
+},
+{
+"l": "C",
+"t": "Barium chloride"
+},
+{
+"l": "D",
+"t": "Isoprenaline"
+}
+],
+"a": "D"
+},
+{
+"id": "f2p-phm-30",
+"lec": "phar-p6",
+"src": "prac",
+"q": "An unknown still inhibits the jejunum after both phentolamine and propranolol. What is it?",
+"o": [
+{
+"l": "A",
+"t": "Isoprenaline"
+},
+{
+"l": "B",
+"t": "Adrenaline"
+},
+{
+"l": "C",
+"t": "Papaverine"
+},
+{
+"l": "D",
+"t": "Phenylephrine"
+}
+],
+"a": "C"
+},
+{
+"id": "f2p-phm-31",
+"lec": "phar-p6",
+"src": "prac",
+"q": "Which physiological solution keeps the isolated rabbit jejunum viable?",
+"o": [
+{
+"l": "A",
+"t": "Distilled water"
+},
+{
+"l": "B",
+"t": "D5W"
+},
+{
+"l": "C",
+"t": "Normal saline"
+},
+{
+"l": "D",
+"t": "Tyrode solution"
+}
+],
+"a": "D"
+},
+{
+"id": "f2p-phm-32",
+"lec": "phar-p4",
+"src": "prac",
+"q": "Order: 5 mg/kg Bretylium IV for a patient weighing 176 lb. The syringe has 500 mg in 10 ml. What volume do you give?",
+"o": [
+{
+"l": "A",
+"t": "8 ml"
+},
+{
+"l": "B",
+"t": "10 ml"
+},
+{
+"l": "C",
+"t": "17.6 ml"
+},
+{
+"l": "D",
+"t": "4 ml"
+}
+],
+"a": "A"
+},
+{
+"id": "f2p-phm-33",
+"lec": "phar-p4",
+"src": "prac",
+"q": "Order: Lidocaine 2 mg/min from a bag of 1 g in 250 ml, with a 60 gtt/ml set. How many drops per minute?",
+"o": [
+{
+"l": "A",
+"t": "15 drops/min"
+},
+{
+"l": "B",
+"t": "60 drops/min"
+},
+{
+"l": "C",
+"t": "30 drops/min"
+},
+{
+"l": "D",
+"t": "120 drops/min"
+}
+],
+"a": "C"
 }
 ]
 }

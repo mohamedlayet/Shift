@@ -10,6 +10,7 @@ const B = { lecs: new Set(), type: 'all', status: 'all', n: 20, mode: 'practice'
 // written answers: compare questions show their table, the rest a list with the label in bold
 const maHtml = q => q.tbl ? `<div class="tw matb"><table><thead><tr>${q.tbl.h.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${q.tbl.r.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`
   : `<ul style="margin:0;padding-left:18px">${(q.ma || []).map(m => `<li>${esc(m).replace(/^([^:;.]{2,48}): /, '<b>$1:</b> ')}</li>`).join('')}</ul>`;
+const full = q => q.w ? null : q.ma ? q : QI[q.of] || null; // the file's whole answer behind a choice question
 function vBank(r) {
   const sid = SUBJ[r.p[0]] ? r.p[0] : (S.last && LEC[S.last.lec] ? LEC[S.last.lec].s : 'micro');
   const pre = r.q.get('l'); if (r.q.get('mode') === 'exam') B.mode = 'exam'; if (GRP[r.q.get('g')]) B.g = r.q.get('g'); if (pre && LEC[pre]) B.g = LEC[pre].g;
@@ -71,6 +72,7 @@ function optOrder(q) {
 function vSession() {
   const s = SES; if (!s) return go('#/bank'); if (s.finished) return go('#/results');
   const id = s.ids[s.i], q = QI[id], l = LEC[q.lec], exam = s.mode === 'exam';
+  if (!q.w && s.ans[id] && s.ans[id].pick === undefined) delete s.ans[id]; // answered in writing before it became a choice question
   const a = s.ans[id], answered = !!a && !exam && (!q.w || a.res);
   const opts = q.w ? [] : optOrder(q); const multi = q.a && q.a.length > 1;
   const disp = L => { const k = opts.findIndex(o => o.l === L); return k < 0 ? L : 'ABCDEFG'[k]; };
@@ -90,7 +92,7 @@ function vSession() {
   let fb = '';
   if (answered && !q.w) {
     const r = a.res; const right = q.a.split('').map(L => `${disp(L)}. ${q.o.find(o => o.l === L).t}`).join(' · ');
-    fb = `<div class="fb ${r}"><h4>${r === 'ok' ? `${ic('check', 2.6)} صح!${a.combo >= 3 ? `<span class="combo">🔥 ${a.combo} صح ورا بعض</span>` : ''}` : r === 'g' ? `${ic('check', 2.6)} صح، بس كنت بتخمّن` : a.idk ? `${ic('qs', 2.4)} ولا يهمك، دي الإجابة` : `${ic('x', 2.6)} غلط`}</h4>${r !== 'ok' ? `<div class="li-s">${r === 'g' ? 'هيرجعلك في المراجعة عشان تثبّته.' : a.idk ? 'اتضاف للمراجعة وهيظهرلك تاني على طول. الإجابة الصح:' : 'الإجابة الصح:'}</div>` : ''}${r === 'bad' ? `<div class="x" style="font-weight:600;color:var(--ink)">${esc(right)}</div>` : ''}${q.x ? `<div class="x">${esc(q.x)}</div>` : ''}${q.ai ? `<div class="ai">${ic('sparkle')} الإجابة دي مقترحة من Claude، مش من الكي الرسمي. راجعها على المحاضرة.</div>` : ''}</div>`;
+    fb = `<div class="fb ${r}"><h4>${r === 'ok' ? `${ic('check', 2.6)} صح!${a.combo >= 3 ? `<span class="combo">🔥 ${a.combo} صح ورا بعض</span>` : ''}` : r === 'g' ? `${ic('check', 2.6)} صح، بس كنت بتخمّن` : a.idk ? `${ic('qs', 2.4)} ولا يهمك، دي الإجابة` : `${ic('x', 2.6)} غلط`}</h4>${r !== 'ok' ? `<div class="li-s">${r === 'g' ? 'هيرجعلك في المراجعة عشان تثبّته.' : a.idk ? 'اتضاف للمراجعة وهيظهرلك تاني على طول. الإجابة الصح:' : 'الإجابة الصح:'}</div>` : ''}${r === 'bad' ? `<div class="x" style="font-weight:600;color:var(--ink)">${esc(right)}</div>` : ''}${q.x ? `<div class="x">${esc(q.x)}</div>` : ''}${q.ai ? `<div class="ai">${ic('sparkle')} الإجابة دي مقترحة من Claude، مش من الكي الرسمي. راجعها على المحاضرة.</div>` : ''}${full(q) ? `<details class="fbd"><summary>كل اللي في الملف عن الموضوع ده</summary><div class="model">${maHtml(full(q))}</div></details>` : ''}</div>`;
   }
   const done = s.ids.filter(x => s.ans[x] && (exam || !QI[x].w || s.ans[x].res)).length;
   const el = view(`<div class="ses" data-s="${l.s}">
