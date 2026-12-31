@@ -22,44 +22,58 @@ function scStart(s, list) {
   }
   SC = { s, L: shuffle(list), i: 0, ans: [] }; go('#/scope/run');
 }
-/* at the microscope: it stands on the bench, you lean in, then the slide fills the round field. Drag moves the slide, the two buttons turn the lens.
-   img/mic: l00-l23 = leaning in, s00-s59 = once around it (drawn with tools/micro3d.js) */
-const MICF = {}, micF = n => { if (!MICF[n]) { const i = MICF[n] = new Image(); i.src = `img/mic/${n}.webp`; i.onerror = () => { delete MICF[n]; }; } return MICF[n]; };
-const micN = n => String(n).padStart(2, '0'), micPre = () => { SCP.path.forEach(x => { const u = x.pics[0]; if (!MICF[u]) { MICF[u] = new Image(); MICF[u].src = u; } }); for (let i = 0; i < 24; i++) micF('l' + micN(i)); }, nap = ms => new Promise(f => setTimeout(f, ms));
+/* at the microscope: it stands on the bench, you lean in to the eyepiece, then the slide fills the round field. Drag moves the slide, the two buttons turn the lens.
+   img/mic: far = the whole microscope, near = the eyepieces from the same spot, four times closer (drawn with tools/micro3d.js).
+   MIC_E: the lens you can see in "far" (its middle, and its right and up directions, measured from "near"), in picture widths from the middle, y up */
+const MIC_E = { e: [-0.10854, 0.35946], a: [0.018888, 0.005883], b: [0.005883, 0.017271] };
+const MICP = {}, nap = ms => new Promise(f => setTimeout(f, ms));
+const micGet = u => MICP[u] = MICP[u] || (async () => { for (let n = 0; ; n++) { const i = new Image(); i.src = u + (n ? '?r=' + n : ''); try { await Promise.race([i.decode(), nap(5000).then(() => { throw 0; })]); return window.createImageBitmap ? await createImageBitmap(i) : i; } catch (x) { if (n > 2) { delete MICP[u]; return null; } } } })(); // a stuck download is asked for again
+const micPre = () => ['img/mic/far.webp', 'img/mic/near.webp', ...SCP.path.map(x => x.pics[0])].map(micGet);
+/* one frame of the move: k 0 = standing, 1 = eye on the lens */
+function micDraw(cx, k, far, near, photo) {
+  const N = cx.canvas.width, { e, a, b } = MIC_E, ss = (p, q, x) => { x = Math.max(0, Math.min(1, (x - p) / (q - p))); return x * x * (3 - 2 * x); }, t = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const det = a[0] * b[1] - b[0] * a[1], S = .44 / Math.sqrt(det), L = [b[1], -b[0], -a[1], a[0]].map(v => v * .44 / det / S), z = Math.exp(t * Math.log(S)), m = ss(.45, 1, t), A = [1, 0, 0, 1].map((v, i) => z * (v + (L[i] - v) * m)), g = (1 / z - 1 / S) / (1 - 1 / S) * z; // the tilted lens turns into a full circle on the way
+  const X = N * (.5 + e[0] * g), Y = N * (.5 - e[1] * g); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1; cx.fillStyle = '#050505'; cx.fillRect(0, 0, N, N);
+  cx.setTransform(N * A[0], -N * A[2], -N * A[1], N * A[3], X, Y); if (far) cx.drawImage(far, -.5 - e[0], -.5 + e[1], 1, 1); if (near && z > 1.05) { cx.globalAlpha = ss(1.05, 1.9, z); cx.drawImage(near, -.125 - .1023 - e[0], -.125 - .3522 + e[1], .25, .25); }
+  if (t > .7) { cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = ss(.72, .98, t); cx.fillRect(0, 0, N, N); }
+  if (photo && t > .3) { const px = v => [N * (A[0] * v[0] + A[1] * v[1]), -N * (A[2] * v[0] + A[3] * v[1])], [ax, ay] = px(a), [bx, by] = px(b); cx.setTransform(ax, ay, -bx, -by, X, Y); cx.globalAlpha = ss(.3, .66, t); cx.save(); cx.beginPath(); cx.arc(0, 0, 1, 0, 7); cx.clip(); cx.drawImage(photo, -1.4, -1.4, 2.8, 2.8); cx.restore(); }
+  cx.globalAlpha = 1;
+}
 function eyepiece(el, x, ready) {
-  const box = $('.mic', el), f = $('.mic-f', el), im = $('.mic-f img', el), lean = $('#m-lean', el), cx = $('.mic canvas', el).getContext('2d'), calm = CALM(), t0 = performance.now();
-  let k = calm ? 1 : 0, to = k, turn = 0, raf = 0, last = 0, told = false, open = false, z = 1, tx = 0, ty = 0, px = 0, py = 0, pz = 1, held = false, gone = false, auto = 0, late = 0, shown = '';
+  const box = $('.mic', el), f = $('.mic-f', el), im = $('.mic-f img', el), lean = $('#m-lean', el), cv = $('.mic canvas', el), cx = cv.getContext('2d', { alpha: false }), calm = CALM(), t0 = performance.now();
+  let k = calm ? 1 : 0, to = k, raf = 0, last = 0, told = false, open = false, z = 1, tx = 0, ty = 0, px = 0, py = 0, pz = 1, gone = false, auto = 0, late = 0, B = [];
   const lim = () => { const R = f.clientWidth * (.7 * z - .5), d = Math.hypot(tx, ty); if (d > R) { tx *= R / d; ty *= R / d; } }; // never past the edge of the photo
   const put = () => { im.style.transform = `translate(-50%,-50%) translate(${px}px,${py}px) scale(${pz})`; };
   const start = () => { if (!told) { told = true; if (ready) ready(); } };
-  const inside = () => { const inn = to === 1 && k === 1; box.classList.toggle('in', inn && open); lean.innerHTML = to ? `${ic('eye')} ارفع راسك` : `${ic('eye')} بص في العدسة`; $$('[data-z]', el).forEach(b => b.disabled = !to); if (inn && open) start(); };
-  const frame = () => { const n = turn && k === 0 ? 's' + micN((Math.round(turn) % 60 + 60) % 60) : 'l' + micN(Math.round(k * 23)); if (n === shown) return; const i = micF(n); if (i.complete && i.naturalWidth) { cx.drawImage(i, 0, 0, 640, 640); shown = n; } else i.addEventListener('load', kick, { once: true }); };
-  const loop = t => { raf = 0; const dt = last ? Math.min(400, t - last) : 16; last = t; let more = false;
-    if (to && k === 0 && turn) { const h = ((turn + 30) % 60 + 60) % 60 - 30, s = dt * .06; turn = Math.abs(h) <= s ? 0 : h - Math.sign(h) * s; more = true; } // walk back to the front first
-    else if (k !== to) { k = to > k ? Math.min(1, k + dt / 1300) : Math.max(0, k - dt / 1000); more = true; inside(); }
-    if (k < 1 || to < 1) frame();
-    const c = Math.min(1, dt / 90), dx = tx - px, dy = ty - py; if (Math.abs(dx) + Math.abs(dy) > .2) { px += dx * c; py += dy * c; more = true; } else { px = tx; py = ty; } put();
+  const inside = () => { const inn = to === 1 && k === 1 && open; box.classList.toggle('in', inn); lean.innerHTML = to ? `${ic('eye')} ارفع راسك` : `${ic('eye')} بص في العدسة`; $$('[data-z]', el).forEach(b => b.disabled = !to); if (inn) start(); };
+  const loop = t => { raf = 0; const dt = last ? Math.min(100, t - last) : 16; last = t; let more = false;
+    if (k !== to) { k = to > k ? Math.min(1, k + dt / 1500) : Math.max(0, k - dt / 1100); more = true; micDraw(cx, k, ...B); if (k === to) inside(); }
+    const c = Math.min(1, dt / 70), dx = tx - px, dy = ty - py; if (Math.abs(dx) + Math.abs(dy) > .2) { px += dx * c; py += dy * c; more = true; put(); } else if (px !== tx || py !== ty) { px = tx; py = ty; put(); }
     if (more) kick(); else last = 0; };
   function kick() { if (!raf && !gone) raf = requestAnimationFrame(loop); }
   const go1 = v => { clearTimeout(auto); to = v; inside(); kick(); };
-  // lean in by itself once the photo is fully there, never onto a half-loaded slide; a slow connection is not waited for longer than 6 s
-  lean.disabled = true; lean.hidden = calm; if (!calm) micPre();
-  const got = new Promise(y => { const ok = () => im.complete && im.naturalWidth && y(); im.onload = ok; ok(); [2000, 4000].forEach(d => setTimeout(() => { if (!gone && !(im.complete && im.naturalWidth)) im.src = x.pics[0] + '?r=' + d; }, d)); }); // a stuck download is asked for again
-  Promise.race([got.then(() => im.decode()).catch(() => {}), nap(6000)]).then(() => { if (gone) return; open = true; lean.disabled = false; inside(); if (calm) return;
-    const w = Math.max(0, 1200 - (performance.now() - t0)); auto = setTimeout(() => { if (!held) go1(1); }, w); late = setTimeout(start, w + 2700); }); // the clock starts even if they never lean in
+  const size = () => { const n = Math.min(900, Math.round(box.clientWidth * Math.min(2, devicePixelRatio || 1))); if (n && cv.width !== n) { cv.width = cv.height = n; micDraw(cx, k, ...B); } };
+  // lean in by itself once everything is ready, never onto a half-loaded slide; a very slow connection is not waited for longer than 8 s
+  lean.disabled = true; lean.hidden = calm; box.classList.add('wait');
+  const [far, near] = ['far', 'near'].map(n => micGet(`img/mic/${n}.webp`)), photo = micGet(x.pics[0]);
+  far.then(v => { if (gone) return; B[0] = v; micDraw(cx, k, ...B); });
+  Promise.race([Promise.all([far, near, photo, photo.then(() => im.decode()).catch(() => {})]), nap(8000)]).then(v => { if (gone) return; if (v) B = v.slice(0, 3); open = true; lean.disabled = false; box.classList.remove('wait'); micDraw(cx, k, ...B); inside(); if (calm) return;
+    const w = Math.max(150, 700 - (performance.now() - t0)); auto = setTimeout(() => go1(1), w); late = setTimeout(start, w + 3000); }); // the clock starts even if they never lean in
   lean.onclick = () => go1(to ? 0 : 1);
   $$('[data-z]', el).forEach(b => b.onclick = () => { const n = +b.dataset.z; if (n === z) return; $$('[data-z]', el).forEach(o => o.classList.toggle('on', o === b)); f.classList.remove('turn'); void f.offsetWidth; f.classList.add('turn'); setTimeout(() => { tx *= n / z; ty *= n / z; z = pz = n; lim(); px = tx; py = ty; put(); }, calm ? 0 : 210); });
-  let p = null, moved = 0;
-  box.onpointerdown = e => { if (e.target.closest('button')) return; try { box.setPointerCapture(e.pointerId); } catch (q) {} p = [e.clientX, e.clientY]; moved = 0; if (!to) { held = true; clearTimeout(auto); for (let i = 0; i < 60; i++) micF('s' + micN(i)); } };
-  box.onpointermove = e => { if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; p = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy); if (to) { tx += dx; ty += dy; lim(); } else if (k === 0) turn -= dx * .11; kick(); };
-  box.onpointerup = box.onpointercancel = e => { if (p && moved < 6 && !to && open && e.type === 'pointerup') go1(1); p = null; held = false; kick(); };
-  box.onkeydown = e => { const m = { ArrowLeft: [26, 0], ArrowRight: [-26, 0], ArrowUp: [0, 26], ArrowDown: [0, -26] }[e.key]; if (!m) return; e.preventDefault(); if (to) { tx += m[0]; ty += m[1]; lim(); } else if (k === 0) turn += Math.sign(m[0]); kick(); };
-  const ro = new ResizeObserver(() => { lim(); kick(); }); ro.observe(box); cleanup.push(() => { gone = true; ro.disconnect(); cancelAnimationFrame(raf); clearTimeout(auto); clearTimeout(late); }); inside(); put(); kick();
+  let p = null;
+  box.onpointerdown = e => { if (!to) return; try { box.setPointerCapture(e.pointerId); } catch (q) {} p = [e.clientX, e.clientY]; };
+  box.onpointermove = e => { if (!p) return; tx += e.clientX - p[0]; ty += e.clientY - p[1]; p = [e.clientX, e.clientY]; lim(); kick(); };
+  box.onpointerup = box.onpointercancel = () => { p = null; }; box.onclick = () => { if (!to && open) go1(1); };
+  box.onkeydown = e => { const m = { ArrowLeft: [26, 0], ArrowRight: [-26, 0], ArrowUp: [0, 26], ArrowDown: [0, -26] }[e.key]; if (!m || !to) return; e.preventDefault(); tx += m[0]; ty += m[1]; lim(); kick(); };
+  const ro = new ResizeObserver(() => { size(); lim(); kick(); }); ro.observe(box); cleanup.push(() => { gone = true; ro.disconnect(); cancelAnimationFrame(raf); clearTimeout(auto); clearTimeout(late); }); size(); inside(); put();
 }
-const eyeHtml = x => `<div class="card lstage"><div class="mic" tabindex="0" role="group" aria-label="المايكروسكوب، حرّك السلايد بالأسهم"><canvas width="640" height="640"></canvas><div class="mic-v"><div class="mic-f"><img src="${x.pics[0]}" alt="السلايد من العدسة" draggable="false"></div></div></div>
+// everything the microscope needs is fetched quietly once the site is open, so no slide starts by loading
+addEventListener('load', () => setTimeout(() => { const c = navigator.connection; if (!(c && c.saveData)) micPre(); }, 1200));
+const eyeHtml = x => `<div class="card lstage"><div class="mic" tabindex="0" role="group" aria-label="المايكروسكوب، حرّك السلايد بالأسهم"><canvas width="640" height="640"></canvas><div class="mic-v"><div class="mic-f"><img src="${x.pics[0]}" alt="السلايد من العدسة" decoding="async" draggable="false"></div></div></div>
       <div class="ltools"><button data-z="1" class="on">العدسة الصغرى</button><button data-z="2">العدسة الكبرى</button><button id="m-lean" style="margin-inline-start:auto"></button></div></div>`;
 function vScope(r) {
-  if (!CALM()) micPre();
+  micPre();
   if (SOON.includes('para') && SOON.includes('path')) return void view(`<div class="ph"><div><span class="eyebrow">Microscope</span><h1>المايكروسكوب</h1><p>هيتفتح لما نعرف إيه اللي هييجي في البارا والباثو.</p></div></div><div class="grid g2">${['path', 'para'].map(s => `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<h3 style="flex:1">${SCN[s]}</h3><i class="soon">قريباً</i></div></div>`).join('')}</div><a class="btn pri" style="margin-top:16px" href="#/lab">${ic('eye')} أطباق المايكرو 3D</a>`);
   if (r.p[0] === 'run') return SC ? vScRun() : go('#/scope');
   const card = s => { if (!READY[s]) return `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<div style="flex:1;min-width:0"><h3>${SCN[s]}</h3><p class="li-s">3 محطات في الامتحان، هتتفتح لما ينزل ملف العملي</p></div><i class="soon">قريباً</i></div></div>`; const a = agg(SCP[s].map(x => x.id)), bad = SCP[s].filter(x => ['bad', 'g'].includes(st(x.id))), n = s === 'path' ? new Set(SCP[s].map(x => x.g)).size : SCP[s].length; return `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<div style="flex:1;min-width:0"><h3>${SCN[s]}</h3><p class="li-s">${s === 'path' ? `${n} سلايدات نزلت، والباقي قريباً` : `${n} عينة بتيجي تحت المايكروسكوب`}</p></div></div>

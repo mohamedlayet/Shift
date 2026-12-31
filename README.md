@@ -31,3 +31,6 @@ Progress is saved in the browser's localStorage (`mmr-v3`), so it stays on each 
 
 ## Passcode page
 `python tools/passcode.py` sets a new code and publishes; `--off` opens the site. It hides the site from visitors, but this repository is still public, so it is not real protection.
+
+## Visitor count
+`src/7-visits.js` sends a random number per device once a day to the sync Worker (`/v1/visits`, table `v`). `#/visitors` shows the totals and is not linked anywhere.

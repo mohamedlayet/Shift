@@ -135,7 +135,7 @@ const app = () => $('#app');
 function render() {
   cleanup.forEach(f => f()); cleanup = [];
   const r = route();
-  const V = { '': vHome, sums: vSums, sum: vSum, bank: vBank, session: vSession, results: vResults, review: vReview, cards: vCards, mistakes: vMistakes, saved: vSaved, dash: vDash, settings: vSettings, more: vMore, break: vBreak, duel: vDuel, lobby: vLobby, lab: vLab, osce: vOsce, scope: vScope };
+  const V = { '': vHome, sums: vSums, sum: vSum, bank: vBank, session: vSession, results: vResults, review: vReview, cards: vCards, mistakes: vMistakes, saved: vSaved, dash: vDash, settings: vSettings, more: vMore, break: vBreak, duel: vDuel, lobby: vLobby, lab: vLab, osce: vOsce, scope: vScope, visitors: vVisitors };
   if (r.v !== 'session' && SES && !SES.finished && SES.mode !== 'exam') SES = SES; // keep practice resumable
   document.body.classList.toggle('in-session', r.v === 'session' || r.v === 'cards' || (r.v === 'osce' && r.p[0] === 'run'));
   $('#rbar').style.width = '0';

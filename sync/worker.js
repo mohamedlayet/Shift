@@ -4,15 +4,32 @@ const MAX = 600000, SNAP = 6 * 36e5, KEEP = 6;
 const CODE = /^[0-9A-HJKMNP-TV-Z]{12}$/;
 const hash = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('mmr:' + s)))].map(b => b.toString(16).padStart(2, '0')).join('');
 
+// Visitor count: a random number per device, at most one row per device per day (UTC+3). Nothing about the person, and the address is only used for the rate limit.
+const day = (n = 0) => new Date(Date.now() + 3 * 36e5 - n * 864e5).toISOString().slice(0, 10);
+async function visits(req, env, out) {
+  try {
+    if (!(await env.RL.limit({ key: 'v:' + (req.headers.get('CF-Connecting-IP') || '') })).success) return out(429, { e: 'slow' });
+    if (req.method === 'POST') {
+      const id = (await req.text()).slice(0, 40); if (!/^[0-9a-f]{16}$/.test(id)) return out(400, { e: 'id' });
+      await env.DB.prepare('INSERT OR IGNORE INTO v (d, id) VALUES (?, ?)').bind(day(), id).run(); return out(200, { ok: 1 });
+    }
+    if (req.method !== 'GET') return out(405, { e: 'method' });
+    const [a, w, l] = await env.DB.batch([env.DB.prepare('SELECT COUNT(DISTINCT id) n FROM v'), env.DB.prepare('SELECT COUNT(DISTINCT id) n FROM v WHERE d > ?').bind(day(7)), env.DB.prepare('SELECT d, COUNT(*) n FROM v WHERE d > ? GROUP BY d ORDER BY d').bind(day(14))]);
+    return out(200, { today: day(), all: a.results[0].n, week: w.results[0].n, days: l.results });
+  } catch (e) { console.error(e); return out(500, { e: 'server' }); }
+}
+
 export default {
   async fetch(req, env) {
     const o = req.headers.get('Origin') || '';
     const h = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Vary': 'Origin' };
-    if (ORIGINS.includes(o)) Object.assign(h, { 'Access-Control-Allow-Origin': o, 'Access-Control-Allow-Methods': 'GET, PUT, OPTIONS', 'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-Rev', 'Access-Control-Max-Age': '86400' });
+    if (ORIGINS.includes(o)) Object.assign(h, { 'Access-Control-Allow-Origin': o, 'Access-Control-Allow-Methods': 'GET, PUT, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-Rev', 'Access-Control-Max-Age': '86400' });
     const out = (s, b) => new Response(JSON.stringify(b), { status: s, headers: h });
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
-    if (new URL(req.url).pathname !== '/v1') return out(404, { e: 'path' });
+    const path = new URL(req.url).pathname;
+    if (path !== '/v1' && path !== '/v1/visits') return out(404, { e: 'path' });
     if (!ORIGINS.includes(o)) return out(403, { e: 'origin' });
+    if (path === '/v1/visits') return visits(req, env, out);
     const code = (req.headers.get('Authorization') || '').replace(/^Bearer /, '');
     if (!CODE.test(code)) return out(400, { e: 'code' });
     const id = await hash(code), rev = parseInt(req.headers.get('X-Rev') || '0', 10) || 0;
