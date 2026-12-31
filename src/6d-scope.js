@@ -1,15 +1,15 @@
 /* ---------- microscope: real slide photos behind an eyepiece ----------
    Patho and Para practical slides. Answers count in the same bank questions, so mistakes come back in review. */
-const SC_PATH = { 'Fibrosarcoma': 28, 'Acute appendicitis': 5, 'Granulation tissue': 10, 'Squamous cell carcinoma': 23, 'Fatty change': 11, 'Squamous cell papilloma': 17, 'Cloudy swelling': 9, 'Leiomyoma': 21, 'Basal cell carcinoma': 24, 'Intestinal adenoma': 20, 'Hyalinosis': 12, 'Tuberculosis': 6, 'Lipoma': 19, 'Adenocarcinoma': 25 };
-// fields without the specimen's name printed on the photo
-const SC_PARA = { 1: '12', 3: '12', 12: '12', 15: '12', 16: '12', 17: '12', 19: '12', 20: '12', 28: '12', 50: '12', 29: '12', 30: '12', 31: '12', 32: '12', 51: '12', 34: '12', 35: '1', 53: '1', 36: '1', 38: '12', 39: '12', 42: '12' };
+// Patho: the 12 microscopic slides listed at the end of the college's practical revision, with the photos from that file
+const SC_PATH = { 5: ['Acute suppurative appendicitis', 'p05_appendicitis_micro'], 10: ['Granulation tissue', 'p08_gran_micro'], 9: ['Cloudy swelling, kidney', 'p22_cloudy_extra'], 11: ['Fatty change, liver', 'p09_fatty_micro2'], 12: ['Hyaline change, spleen', 'p10_hyalinosis_vessel'],
+  17: ['Squamous cell papilloma', 'p12_papilloma_micro'], 20: ['Tubular adenoma', 'p13_tubular_adenoma'], 19: ['Lipoma', 'p13_lipoma_micro1', 'p13_lipoma_micro2'], 21: ['Leiomyoma', 'p14_leiomyoma_micro'], 24: ['Basal cell carcinoma', 'p17_bcc_micro'], 23: ['Squamous cell carcinoma', 'p17_scc_micro'], 25: ['Adenocarcinoma, colon', 'p18_adeno_micro1'] };
 const SCP = {
-  path: Q.filter(q => q.lec === 'path-p6').map(q => { const n = q.ma[0].replace('Diagnosis: ', ''), k = Object.keys(SC_PATH).find(x => n.startsWith(x)), f = QI['f2p-path-' + SC_PATH[k]]; return { id: q.id, n, g: k, pics: q.pics, facts: f ? f.ma.filter(m => /^Microscopic/.test(m)) : [] }; }),
-  para: Object.keys(SC_PARA).filter(k => QI['f2p-pa-' + k]).map(k => { const q = QI['f2p-pa-' + k]; return { id: q.id, g: q.lec, n: q.ma[0].replace('Identify: ', '').replace(/\s*\([^)]*Cards[^)]*\)/, ''), pics: [...SC_PARA[k]].map(i => `img/pa2_${k}_${i}.webp`), facts: q.ma.slice(1) }; }),
+  path: Object.keys(SC_PATH).map(k => { const q = QI['f2p-path-' + k], [n, ...pics] = SC_PATH[k]; return { id: q.id, g: k, n, pics: pics.map(p => `img/pp2_${p}.webp`), facts: q.ma.filter(m => /^Microscopic/.test(m)) }; }),
+  para: [], // waits for the college's Para practical file
 };
 const SCN = { path: 'Pathology', para: 'Parasitology' };
-// which exam subjects are open. Para and Patho wait until the student knows what will come: set to 1 to open them everywhere
-const READY = { micro: 1, para: 0, path: 0 }, SOON = Object.keys(READY).filter(k => !READY[k]);
+// which subjects have lab stations here. Para waits for the college's own specimens: set to 1 once SCP.para is filled
+const READY = { micro: 1, para: 0, path: 1 }, SOON = Object.keys(READY).filter(k => !READY[k]);
 let SC = null;
 
 function scStart(s, list) {
@@ -52,10 +52,10 @@ const eyeHtml = x => `<div class="card lstage eye"><div class="eye-f" tabindex="
 function vScope(r) {
   if (SOON.includes('para') && SOON.includes('path')) return void view(`<div class="ph"><div><span class="eyebrow">Microscope</span><h1>المايكروسكوب</h1><p>هيتفتح لما نعرف إيه اللي هييجي في البارا والباثو.</p></div></div><div class="grid g2">${['path', 'para'].map(s => `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<h3 style="flex:1">${SCN[s]}</h3><i class="soon">قريباً</i></div></div>`).join('')}</div><a class="btn pri" style="margin-top:16px" href="#/lab">${ic('eye')} أطباق المايكرو 3D</a>`);
   if (r.p[0] === 'run') return SC ? vScRun() : go('#/scope');
-  const card = s => { const a = agg(SCP[s].map(x => x.id)), bad = SCP[s].filter(x => ['bad', 'g'].includes(st(x.id))), n = s === 'path' ? new Set(SCP[s].map(x => x.g)).size : SCP[s].length; return `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<div style="flex:1;min-width:0"><h3>${SCN[s]}</h3><p class="li-s">${s === 'path' ? `${SCP[s].length} سلايد · ${n} تشخيص` : `${n} عينة بتيجي تحت المايكروسكوب`}</p></div></div>
+  const card = s => { if (!READY[s]) return `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<div style="flex:1;min-width:0"><h3>${SCN[s]}</h3><p class="li-s">3 محطات في الامتحان، هتتفتح لما ينزل ملف العملي</p></div><i class="soon">قريباً</i></div></div>`; const a = agg(SCP[s].map(x => x.id)), bad = SCP[s].filter(x => ['bad', 'g'].includes(st(x.id))), n = s === 'path' ? new Set(SCP[s].map(x => x.g)).size : SCP[s].length; return `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<div style="flex:1;min-width:0"><h3>${SCN[s]}</h3><p class="li-s">${s === 'path' ? `الـ${n} سلايد اللي في ملف العملي` : `${n} عينة بتيجي تحت المايكروسكوب`}</p></div></div>
     <div class="sc-pics">${shuffle(SCP[s]).slice(0, 3).map(x => `<img src="${x.pics[0]}" alt="" loading="lazy">`).join('')}</div>${stack(a)}<small class="li-s">حليت ${a.done} من ${a.n}</small>
     <div class="lacts"><button class="btn pri" data-sc="${s}">${ic('play')} ابدأ · ${n} ${n <= 10 ? 'سلايدات' : 'سلايد'}</button>${bad.length ? `<button class="btn" data-scb="${s}">${ic('mist')} الغلط (${bad.length})</button>` : ''}</div></div>`; };
-  const m = labSet(), el = view(`<div class="ph"><div><span class="eyebrow">Microscope</span><h1>المايكروسكوب</h1><p>صور سلايدات حقيقية من ورا العدسة. حرّك السلايد، ظبط الفوكس، غيّر القوة، وقول دي إيه.</p></div></div>
+  const m = labSet(), el = view(`<div class="ph"><div><span class="eyebrow">Microscope</span><h1>المايكروسكوب</h1><p>صور السلايدات اللي في ملف العملي بتاعك من ورا العدسة. حرّك السلايد، ظبط الفوكس، غيّر القوة، وقول دي إيه.</p></div></div>
     <div class="row" style="margin-bottom:14px"><div class="seg" id="lm"><button data-m="pick" class="${m === 'pick' ? 'on' : ''}">اختيارات</button><button data-m="say" class="${m === 'say' ? 'on' : ''}">من دماغي</button></div></div><div class="grid g2">${card('path')}${card('para')}</div>`);
   $$('#lm button', el).forEach(b => b.onclick = () => { S.set.labm = b.dataset.m; save(); $$('#lm button', el).forEach(x => x.classList.toggle('on', x === b)); });
   $$('[data-sc]', el).forEach(b => b.onclick = () => scStart(b.dataset.sc)); $$('[data-scb]', el).forEach(b => b.onclick = () => scStart(b.dataset.scb, SCP[b.dataset.scb].filter(x => ['bad', 'g'].includes(st(x.id)))));

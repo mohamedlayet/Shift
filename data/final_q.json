@@ -273,14 +273,6 @@
 "title": "Malignant Tumors"
 },
 {
-"id": "path-p6",
-"s": "path",
-"g": "prac",
-"label": "Practical 6",
-"badge": "P6",
-"title": "Microscope Slide Identification"
-},
-{
 "id": "phar-1",
 "s": "phar",
 "g": "final",
@@ -7541,10 +7533,7 @@
 "5. Decolorize with 95% alcohol → wash immediately with water",
 "6. Add basic fuchsin / safranin (counterstain) for 1 minute → wash with water"
 ],
-"x": "The order is what carries the marks: smear, heat fixation, crystal violet as the primary stain for 1 minute, iodine for 1 minute as the mordant/fixation, alcohol 95% to decolorize with immediate washing, then basic fuchsin for 1 minute as the counter stain.",
-"pics": [
-"img/ml2_1_p09_gram_steps.webp"
-]
+"x": "The order is what carries the marks: smear, heat fixation, crystal violet as the primary stain for 1 minute, iodine for 1 minute as the mordant/fixation, alcohol 95% to decolorize with immediate washing, then basic fuchsin for 1 minute as the counter stain."
 },
 {
 "id": "f2p-ml-5",
@@ -7577,10 +7566,7 @@
 "D. Selective & differential media: TCBS, MacConkey’s agar, Mannitol Salt Agar (MSA)",
 "E. Anaerobic media: Robertson cooked meat, Deep agar, Anaerobic gas pack jar"
 ],
-"x": "Simple media (peptone water, nutrient broth, nutrient agar), enriched media that add nutrition (blood agar, chocolate agar, Löffler's serum), selective media for isolating one pathogen (L-J), and the combinations of selective and differential media that pick a group then separate it (TCBS, MacConkey, MSA).",
-"pics": [
-"img/ml2_1_p11_media_types.webp"
-]
+"x": "Simple media (peptone water, nutrient broth, nutrient agar), enriched media that add nutrition (blood agar, chocolate agar, Löffler's serum), selective media for isolating one pathogen (L-J), and the combinations of selective and differential media that pick a group then separate it (TCBS, MacConkey, MSA)."
 },
 {
 "id": "f2p-ml-6",
@@ -7776,7 +7762,7 @@
 ],
 "x": "MSA is selective by its high salt, 7.5% NaCl, which only the salt-tolerant staphylococci survive, and differential by mannitol with phenol red. That is why its job is differentiating the staphylococci.",
 "pics": [
-"img/ml2_1_p25_msa.webp"
+"img/ml2_1_p34_msa_pos1.webp"
 ]
 },
 {
@@ -8214,10 +8200,7 @@
 "4. After touching a patient",
 "5. After touching patient surroundings"
 ],
-"x": "The five moments are before touching a patient, before a clean/aseptic procedure, after body fluid exposure risk, after touching a patient, and after touching patient surroundings.",
-"pics": [
-"img/ml2_2_p24_5moments.webp"
-]
+"x": "The five moments are before touching a patient, before a clean/aseptic procedure, after body fluid exposure risk, after touching a patient, and after touching patient surroundings."
 },
 {
 "id": "f2p-ml-36",
@@ -8251,7 +8234,6 @@
 ],
 "x": "Dry heat in the hot air oven: 180°C for 1 hour or 170°C for 2 hours, for glassware such as test tubes and Petri dishes and for heat-resistant oils and powders. Its efficiency is tested by a thermocouple thermometer, Browne's sterilization control tubes, and a spore indicator (Bacillus subtilis).",
 "pics": [
-"img/ml2_2_p26_oven1.webp",
 "img/ml2_2_p26_oven2.webp",
 "img/ml2_2_p27_oven3.webp"
 ]
@@ -8286,7 +8268,6 @@
 ],
 "x": "The Seitz filter sterilizes biological fluids - serum, hormones, antibiotics, vaccines - because they contain proteins that heat would destroy. The other filters are the membrane filter, the syringe filter and the HEPA filter, which decontaminates the air of operating rooms and of areas with dangerous pathogens.",
 "pics": [
-"img/ml2_2_p29_seitz1.webp",
 "img/ml2_2_p29_seitz2.webp"
 ]
 },
@@ -8305,8 +8286,7 @@
 ],
 "x": "The plasma sterilizer uses H2O2 gas plasma, a gaseous method, for objects that heat would destroy, endoscopes being the example.",
 "pics": [
-"img/ml2_2_p31_plasma1.webp",
-"img/ml2_2_p32_plasma2.webp"
+"img/ml2_2_p31_plasma1.webp"
 ]
 },
 {
@@ -8860,39 +8840,6 @@
 "x": "Heterophyes needs a snail, a fish and a final host (man, cat, dog); a cyclops is not part of its cycle."
 },
 {
-"id": "f2e-pa-23",
-"lec": "para-2",
-"src": "final",
-"q": "Which of the following intermediate hosts is essential for the life cycle of the shown parasite?",
-"o": [
-{
-"l": "A",
-"t": "Cattle"
-},
-{
-"l": "B",
-"t": "Lymnaea cailliaudi"
-},
-{
-"l": "C",
-"t": "Pigs"
-},
-{
-"l": "D",
-"t": "Pirenella conica"
-},
-{
-"l": "E",
-"t": "Shrimps"
-}
-],
-"a": "D",
-"x": "The figure shows the egg of Heterophyes heterophyes, whose 1st intermediate host is the brackish-water snail Pirenella conica (the 2nd intermediate hosts are the Boury and Bolty fish).",
-"pics": [
-"img/ef_pa_23.webp"
-]
-},
-{
 "id": "f2e-pa-24",
 "lec": "para-2",
 "src": "final",
@@ -9037,40 +8984,6 @@
 ],
 "a": "E",
 "x": "In Hymenolepis nana man can be both definitive host (adult worm) and intermediate host (cysticercoid in the villi)."
-},
-{
-"id": "f2e-pa-28",
-"lec": "para-3",
-"src": "final",
-"q": "Which of the following parasites is shown in the figure?",
-"tag": "Final 45",
-"o": [
-{
-"l": "A",
-"t": "Pumpkin seed tapeworm"
-},
-{
-"l": "B",
-"t": "Rat tapeworm"
-},
-{
-"l": "C",
-"t": "Dwarf tapeworm"
-},
-{
-"l": "D",
-"t": "Beef tapeworm"
-},
-{
-"l": "E",
-"t": "Pork tapeworm"
-}
-],
-"a": "A",
-"x": "The figure shows egg packets of Dipylidium caninum (5-30 eggs per packet); D. caninum is the dog tapeworm, also called the pumpkin seed tapeworm because its gravid proglottids are pumpkin-seed shaped.",
-"pics": [
-"img/ef_pa_28.webp"
-]
 },
 {
 "id": "f2e-pa-29",
@@ -9257,127 +9170,6 @@
 ],
 "a": "E",
 "x": "Hymenolepis nana is the classic cestode capable of autoinfection because its eggs are immediately infective without needing an intermediate host."
-},
-{
-"id": "f2e-pa-35",
-"lec": "para-3",
-"src": "final",
-"q": "The following egg is the diagnostic stage of which one of the following parasites.",
-"tag": "End & Final 43",
-"o": [
-{
-"l": "A",
-"t": "Ascaris lumbricoides"
-},
-{
-"l": "B",
-"t": "Dipylidium caninum"
-},
-{
-"l": "C",
-"t": "Heterophyes heterophyes"
-},
-{
-"l": "D",
-"t": "Hymenolepis nana"
-},
-{
-"l": "E",
-"t": "Trichomonas vaginalis"
-}
-],
-"a": "D",
-"x": "Hymenolepis nana eggs are spherical and colorless with an inner embryophore bearing polar thickenings and thread-like polar filaments.",
-"pics": [
-"img/ef_pa_35.webp"
-]
-},
-{
-"id": "f2e-pa-37",
-"lec": "para-3",
-"src": "final",
-"q": "A 10 year old boy complained of anorexia, headache, and dizziness. He gave a history of having a dog. Stool examination showed this egg. Diagnosis is?",
-"o": [
-{
-"l": "A",
-"t": "Hymenolepis diminuta"
-},
-{
-"l": "B",
-"t": "Dipylidium caninum"
-},
-{
-"l": "C",
-"t": "Hymenolepis nana"
-}
-],
-"a": "C",
-"x": "The egg shown has the characteristic polar filaments and 6-hooked oncosphere of Hymenolepis nana, making H. nana the diagnosis.",
-"pics": [
-"img/ef_pa_37.webp"
-]
-},
-{
-"id": "f2e-pa-39",
-"lec": "para-3",
-"src": "final",
-"q": "A seven years old boy came to the pediatric clinic with his mother; he was suffering from severe fatigue and dizziness due to consecutive episodes of severe colic and diarrhea. On clinical examination, there was severe wasting and stool analysis showed the egg in the picture. Which parasite is it?",
-"o": [
-{
-"l": "A",
-"t": "Ancylostoma duodenale"
-},
-{
-"l": "B",
-"t": "Hymenolepis nana"
-},
-{
-"l": "C",
-"t": "Taenia saginata"
-},
-{
-"l": "D",
-"t": "Trichostrongylus colubriformis"
-}
-],
-"a": "B",
-"x": "Hymenolepiasis presents in children with diarrhea, dizziness and headache, and is diagnosed by the characteristic egg in stool, which is the picture described here.",
-"pics": [
-"img/ef_pa_39.webp"
-]
-},
-{
-"id": "f2e-pa-40",
-"lec": "para-3",
-"src": "final",
-"q": "Which of the following insects is responsible for infection with shown parasite?",
-"o": [
-{
-"l": "A",
-"t": "Anopheles"
-},
-{
-"l": "B",
-"t": "Flea"
-},
-{
-"l": "C",
-"t": "Simulium"
-},
-{
-"l": "D",
-"t": "Soft tick"
-},
-{
-"l": "E",
-"t": "Stomoxys"
-}
-],
-"a": "B",
-"x": "The parasite shown is transmitted by the flea.",
-"pics": [
-"img/ef_pa_40.webp"
-]
 },
 {
 "id": "f2e-pa-41",
@@ -10078,68 +9870,6 @@
 "x": "Culture is the gold standard diagnostic method for Trichomonas vaginalis because of its high sensitivity and specificity."
 },
 {
-"id": "para-proto-30",
-"lec": "para-5",
-"src": "week",
-"q": "Humans acquire the protozoan in the figure through:",
-"o": [
-{
-"l": "A",
-"t": "ingestion of mature cyst"
-},
-{
-"l": "B",
-"t": "ingestion of the mature oocyst"
-},
-{
-"l": "C",
-"t": "inhalation of oocyst"
-},
-{
-"l": "D",
-"t": "using of contaminated towels"
-}
-],
-"a": "D",
-"x": "The figure is Trichomonas vaginalis trophozoites. Sexual contact is the main route; shared towels is the only route offered.",
-"pics": [
-"img/pw3_29_0.webp"
-]
-},
-{
-"id": "para-proto-31",
-"lec": "para-5",
-"src": "week",
-"q": "The parasite having the stage in the figure is characterized by:",
-"o": [
-{
-"l": "A",
-"t": "Autoinfection never occur"
-},
-{
-"l": "B",
-"t": "Low secretory IgA is predisposing to infection"
-},
-{
-"l": "C",
-"t": "Mainly inhabits large intestine"
-},
-{
-"l": "D",
-"t": "Sexual transmission may occur"
-},
-{
-"l": "E",
-"t": "Transplacental transmission may occur"
-}
-],
-"a": "B",
-"x": "Low secretory IgA in the gut predisposes to Giardia infection.",
-"pics": [
-"img/pw3_30_0.webp"
-]
-},
-{
 "id": "para-proto-32",
 "lec": "para-5",
 "src": "week",
@@ -10171,69 +9901,6 @@
 "x": "Sporozoa move by gliding to enter host cells."
 },
 {
-"id": "para-proto-33",
-"lec": "para-5",
-"src": "week",
-"q": "A 6-year-old child has recurrent attacks of abdominal pain and diarrhoea. The figure was found in his stool. What is the mode of transmission of this infection?",
-"o": [
-{
-"l": "A",
-"t": "blood transmission"
-},
-{
-"l": "B",
-"t": "eating contaminated green vegetables"
-},
-{
-"l": "C",
-"t": "eating undercooked meat"
-},
-{
-"l": "D",
-"t": "walking bare footed in contaminated soil"
-}
-],
-"a": "B",
-"x": "The infection shown is Giardia, spread by eating contaminated green vegetables (cysts on unwashed food).",
-"pics": [
-"img/pw3_33_0.webp"
-]
-},
-{
-"id": "para-proto-34",
-"lec": "para-5",
-"src": "week",
-"q": "This is a diagnostic stage for which one of the following parasites",
-"tag": "Final 44",
-"o": [
-{
-"l": "A",
-"t": "Giardia lamblia"
-},
-{
-"l": "B",
-"t": "Heterophyes heterophyes"
-},
-{
-"l": "C",
-"t": "Hymenolepis nana"
-},
-{
-"l": "D",
-"t": "Trichomonas vaginalis"
-},
-{
-"l": "E",
-"t": "Entamoeba histolytica"
-}
-],
-"a": "D",
-"x": "Trichomonas vaginalis has no cyst stage; its pear-shaped flagellated trophozoite is both the diagnostic and infective stage.",
-"pics": [
-"img/pw3_33_0.webp"
-]
-},
-{
 "id": "para-proto-35",
 "lec": "para-5",
 "src": "week",
@@ -10247,35 +9914,6 @@
 "C) Sanitary faecal disposal and safe food; health education to prevent transmission"
 ],
 "x": "Mucoid diarrhea progressing to steatorrhea and weight loss in a child is classic for Giardia lamblia, diagnosed by finding cysts (oval, 4 nuclei) or trophozoites in stool."
-},
-{
-"id": "para-proto-36",
-"lec": "para-5",
-"src": "week",
-"q": "A 2-year-old child presents with diarrhea. The shown figure appeared in his stool sample. Which of the following modes of infection is the cause of this condition?",
-"o": [
-{
-"l": "A",
-"t": "Ingestion of encysted metacercaria."
-},
-{
-"l": "B",
-"t": "Ingestion of larvae."
-},
-{
-"l": "C",
-"t": "Ingestion of mature quadri-nucleated cyst"
-},
-{
-"l": "D",
-"t": "Skin penetration by larvae"
-}
-],
-"a": "C",
-"x": "Corrected: Ingestion of mature quadri-nucleated cyst (Giardia).",
-"pics": [
-"img/pw3_35_0.webp"
-]
 },
 {
 "id": "para-proto-37",
@@ -10364,43 +10002,10 @@
 "x": "Trichomoniasis is a sexually transmitted disease caused by a protozoon."
 },
 {
-"id": "para-proto-40",
-"lec": "para-5",
-"src": "week",
-"q": "Which one of the following is the best treatment of this parasite",
-"o": [
-{
-"l": "A",
-"t": "nitazoxanide"
-},
-{
-"l": "B",
-"t": "triclabendazole"
-},
-{
-"l": "C",
-"t": "mebendazole"
-},
-{
-"l": "D",
-"t": "praziquantel"
-},
-{
-"l": "E",
-"t": "spiramycin"
-}
-],
-"a": "A",
-"x": "Nitazoxanide is the drug named in the key for this parasite.",
-"pics": [
-"img/pw3_39_0.webp"
-]
-},
-{
 "id": "para-proto-41",
 "lec": "para-5",
 "src": "week",
-"q": "A 6-year-old child has recurrent abdominal pain and diarrhoea. The figure was found in his stool, with excess fat and mucus but no blood. A) Most likely causative organism? B) Enumerate its infective and diagnostic stages. C) Enumerate other diagnostic stages. D) Enumerate treatment lines.",
+"q": "A 6-year-old child has recurrent abdominal pain and diarrhoea. His stool has excess fat and mucus but no blood. A) Most likely causative organism? B) Enumerate its infective and diagnostic stages. C) Enumerate other diagnostic stages. D) Enumerate treatment lines.",
 "w": 1,
 "o": [],
 "a": "",
@@ -10410,10 +10015,7 @@
 "C) Other diagnostic stage: cyst",
 "D) Metronidazole (Flagyl) 15 mg/kg/day orally in three doses for 5–10 days; tinidazole (Fasigyn)"
 ],
-"x": "Greasy, fatty, non-bloody diarrhea in a child indicates Giardia lamblia; cysts are infective, trophozoites/cysts are diagnostic, and metronidazole or tinidazole is the treatment.",
-"pics": [
-"img/pw3_40_0.webp"
-]
+"x": "Greasy, fatty, non-bloody diarrhea in a child indicates Giardia lamblia; cysts are infective, trophozoites/cysts are diagnostic, and metronidazole or tinidazole is the treatment."
 },
 {
 "id": "para-arth-1",
@@ -11289,12 +10891,11 @@
 "id": "f2p-pa-1",
 "lec": "para-p1",
 "src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
+"q": "Heterophyes heterophyes: state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Heterophyes heterophyes — adult (Microscope + Cards)",
 "Habitat: Small intestine",
 "Definitive Host (D.H.): Man and fish-eating animals (e.g., dogs & cats)",
 "1st Intermediate Host: Pirenella conica snail",
@@ -11303,1202 +10904,297 @@
 "Diagnostic Stage (D.S.): Mature egg in stool",
 "Infective Stage (I.S.): Encysted metacercaria in boury & bolty fish",
 "Mode of Infection (MOI): Ingestion of raw or undercooked fish containing encysted metacercaria"
-],
-"x": "The adult is the specimen that has eggs inside it, is pear-shaped, and shows two repeated sections - the file's mnemonic is that the shape repeats twice to remind you of the name Heterophyes. Its whole exam answer hangs on the life cycle: Pirenella conica is the first intermediate host, boury and bolty fish the second, and man gets it by eating raw or undercooked fish carrying the encysted metacercaria.",
-"pics": [
-"img/pa2_1_1.webp",
-"img/pa2_1_2.webp",
-"img/pa2_1_3.webp",
-"img/pa2_1_4.webp",
-"img/pa2_1_5.webp"
-]
-},
-{
-"id": "f2p-pa-2",
-"lec": "para-p1",
-"src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Heterophyes heterophyes — egg (Cards only)",
-"Habitat: Small intestine",
-"Definitive Host (D.H.): Man and fish-eating animals (e.g., dogs & cats)",
-"1st Intermediate Host: Pirenella conica snail",
-"2nd Intermediate Host: Boury & Bolty fish",
-"Reservoir Host (R.H.): Fish-eating animals (dogs & cats)",
-"Diagnostic Stage (D.S.): Mature egg in stool",
-"Infective Stage (I.S.): Encysted metacercaria in boury & bolty fish",
-"Mode of Infection (MOI): Ingestion of raw or undercooked fish containing encysted metacercaria"
-],
-"x": "The egg looks like a sesame seed, and the file's trick is that the two repeated sections in it remind you of the name Heterophyes. Because the egg is the diagnostic stage it is the one found in stool, while the infective stage for man is the encysted metacercaria in fish.",
-"pics": [
-"img/pa2_2_1.webp",
-"img/pa2_2_2.webp",
-"img/pa2_2_3.webp"
-]
-},
-{
-"id": "f2p-pa-3",
-"lec": "para-p1",
-"src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Encysted metacercaria of H. heterophyes in fish muscle (Microscope + Cards)",
-"Habitat: Small intestine",
-"Definitive Host (D.H.): Man and fish-eating animals (e.g., dogs & cats)",
-"1st Intermediate Host: Pirenella conica snail",
-"2nd Intermediate Host: Boury & Bolty fish",
-"Reservoir Host (R.H.): Fish-eating animals (dogs & cats)",
-"Diagnostic Stage (D.S.): Mature egg in stool",
-"Infective Stage (I.S.): Encysted metacercaria in boury & bolty fish",
-"Mode of Infection (MOI): Ingestion of raw or undercooked fish containing encysted metacercaria"
-],
-"x": "Here the cysts are clearly visible inside the fish muscle, which is what makes it the metacercaria and not the adult or the egg. That is the infective stage, and it is why the mode of infection is eating raw or undercooked fish.",
-"pics": [
-"img/pa2_3_1.webp",
-"img/pa2_3_2.webp",
-"img/pa2_3_3.webp",
-"img/pa2_3_4.webp",
-"img/pa2_3_5.webp"
 ]
 },
 {
 "id": "f2p-pa-4",
 "lec": "para-p1",
 "src": "prac",
-"q": "Identify the snail shown and state its medical importance.",
+"q": "Pirenella conica snail: state its medical importance.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Pirenella conica snail (Cards only)",
 "Medical importance: Serves as the 1st intermediate host of Heterophyes heterophyes"
-],
-"x": "The shell looks like an umbrella, and the opening sits on the right side - that is the Pirenella shape. Its only exam importance is being the first intermediate host of Heterophyes heterophyes.",
-"pics": [
-"img/pa2_4_1.webp",
-"img/pa2_4_2.webp"
 ]
 },
 {
 "id": "f2p-pa-5",
 "lec": "para-p1",
 "src": "prac",
-"q": "Identify the snail shown and state its medical importance.",
+"q": "Bulinus truncatus snail: state its medical importance.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Bulinus truncatus snail (Cards only)",
 "Medical importance: Serves as the intermediate host for Schistosoma haematobium"
-],
-"x": "Bulinus is the snail shaped like an elephant's trunk, with the opening on the left. That shape ties it to Schistosoma haematobium as its intermediate host.",
-"pics": [
-"img/pa2_5_1.webp",
-"img/pa2_5_2.webp"
 ]
 },
 {
 "id": "f2p-pa-6",
 "lec": "para-p1",
 "src": "prac",
-"q": "Identify the snail shown and state its medical importance.",
+"q": "Biomphalaria alexandrina snail: state its medical importance.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Biomphalaria alexandrina snail (Cards only)",
 "Medical importance: Serves as the intermediate host for Schistosoma mansoni"
-],
-"x": "Biomphalaria is the one that reminds you of Alexandria and of sea waves, with the opening on the left. It is the intermediate host of Schistosoma mansoni.",
-"pics": [
-"img/pa2_6_1.webp",
-"img/pa2_6_2.webp"
 ]
 },
 {
 "id": "f2p-pa-7",
 "lec": "para-p1",
 "src": "prac",
-"q": "Identify the snail shown and state its medical importance.",
+"q": "Lymnaea cailliaudi snail: state its medical importance.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Lymnaea cailliaudi snail (Cards only)",
 "Medical importance: Serves as the intermediate host of Fasciola gigantica"
-],
-"x": "Lymnaea looks like a lemon, with the opening on the right, which is how you separate it from the other three snails. It is the intermediate host of Fasciola gigantica.",
-"pics": [
-"img/pa2_7_1.webp",
-"img/pa2_7_2.webp"
 ]
 },
 {
 "id": "f2p-pa-8",
 "lec": "para-p2",
 "src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
+"q": "Hymenolepis nana: state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Hymenolepis nana — mature segment (Cards only)",
 "Habitat: Small intestine",
 "D.H.: Man | R.H.: Rat",
 "I.H.: Man, and sometimes rat flea larva",
 "Diagnostic Stage (D.S.): Mature egg and gravid segment in stool",
 "Infective Stage (I.S.): Mature eggs or cysticercoid larva of Hymenolepis nana",
 "MOI: Ingestion of eggs (autoinfection) or cysticercoid with rodent fleas"
-],
-"x": "In the mature segment of H. nana the circles take up a large part of the segment's area - the file's hint is the small nana size. Its practical point is that man is both definitive host and intermediate host, so the egg can cause autoinfection.",
-"pics": [
-"img/pa2_8_1.webp",
-"img/pa2_8_2.webp"
-]
-},
-{
-"id": "f2p-pa-9",
-"lec": "para-p2",
-"src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Hymenolepis nana — gravid segment (Cards only)",
-"Habitat: Small intestine",
-"D.H.: Man | R.H.: Rat",
-"I.H.: Man, and sometimes rat flea larva",
-"Diagnostic Stage (D.S.): Mature egg and gravid segment in stool",
-"Infective Stage (I.S.): Mature eggs or cysticercoid larva of Hymenolepis nana",
-"MOI: Ingestion of eggs (autoinfection) or cysticercoid with rodent fleas"
-],
-"x": "The gravid segment of H. nana is the small one that looks like gravel, which is how you tell it from the diminuta gravid segment. Both the gravid segment and the mature egg are diagnostic stages in stool.",
-"pics": [
-"img/pa2_9_1.webp",
-"img/pa2_9_2.webp"
-]
-},
-{
-"id": "f2p-pa-10",
-"lec": "para-p2",
-"src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Hymenolepis nana — egg (Cards only)",
-"Habitat: Small intestine",
-"D.H.: Man | R.H.: Rat",
-"I.H.: Man, and sometimes rat flea larva",
-"Diagnostic Stage (D.S.): Mature egg and gravid segment in stool",
-"Infective Stage (I.S.): Mature eggs or cysticercoid larva of Hymenolepis nana",
-"MOI: Ingestion of eggs (autoinfection) or cysticercoid with rodent fleas"
-],
-"x": "The H. nana egg is small and transparent, which is why it is easy to miss on the card. The infective stage can be this mature egg (autoinfection) or the cysticercoid larva in the rat flea.",
-"pics": [
-"img/pa2_10_1.webp",
-"img/pa2_10_2.webp",
-"img/pa2_10_3.webp"
 ]
 },
 {
 "id": "f2p-pa-11",
 "lec": "para-p2",
 "src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
+"q": "Hymenolepis diminuta: state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Hymenolepis diminuta — mature segment (Cards only)",
 "Habitat: Small intestine",
 "D.H.: Rats, mice, and rarely humans",
 "I.H.: Rat flea larva | R.H.: Rat & mice",
 "Diagnostic Stage (D.S.): Mature egg in stool & gravid segments",
 "Infective Stage (I.S.): Cysticercoid larva of H. diminuta",
 "MOI / MOT: Ingestion of rat fleas containing cysticercoid larva with contaminated food or water"
-],
-"x": "H. diminuta is larger than nana and leaves more empty space in the segment, so the segment looks less crowded. Its hosts are different too: rats and mice are the definitive host and the rat flea larva is the intermediate host, with man only rarely infected.",
-"pics": [
-"img/pa2_11_1.webp",
-"img/pa2_11_2.webp"
-]
-},
-{
-"id": "f2p-pa-12",
-"lec": "para-p2",
-"src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Hymenolepis diminuta — gravid segment (Microscope + Cards)",
-"Habitat: Small intestine",
-"D.H.: Rats, mice, and rarely humans",
-"I.H.: Rat flea larva | R.H.: Rat & mice",
-"Diagnostic Stage (D.S.): Mature egg in stool & gravid segments",
-"Infective Stage (I.S.): Cysticercoid larva of H. diminuta",
-"MOI / MOT: Ingestion of rat fleas containing cysticercoid larva with contaminated food or water"
-],
-"x": "The gravid segment of H. diminuta is broad and visibly bigger than the nana gravid segment, which is the feature to compare on the slide. Diagnosis in humans is by the mature egg in stool and the gravid segments.",
-"pics": [
-"img/pa2_12_1.webp",
-"img/pa2_12_2.webp",
-"img/pa2_12_3.webp",
-"img/pa2_12_4.webp",
-"img/pa2_12_5.webp"
-]
-},
-{
-"id": "f2p-pa-13",
-"lec": "para-p2",
-"src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Hymenolepis diminuta — egg (Cards only)",
-"Habitat: Small intestine",
-"D.H.: Rats, mice, and rarely humans",
-"I.H.: Rat flea larva | R.H.: Rat & mice",
-"Diagnostic Stage (D.S.): Mature egg in stool & gravid segments",
-"Infective Stage (I.S.): Cysticercoid larva of H. diminuta",
-"MOI / MOT: Ingestion of rat fleas containing cysticercoid larva with contaminated food or water"
-],
-"x": "The H. diminuta egg is the only pink egg in the set - the file's nickname for it is the little girl - so the colour alone identifies it. Infection comes from ingesting rat fleas carrying the cysticercoid larva with contaminated food or water.",
-"pics": [
-"img/pa2_13_1.webp",
-"img/pa2_13_2.webp"
-]
-},
-{
-"id": "f2p-pa-14",
-"lec": "para-p2",
-"src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Hymenolepis diminuta — cysticercoid larva (Cards only)",
-"Habitat: Small intestine",
-"D.H.: Rats, mice, and rarely humans",
-"I.H.: Rat flea larva | R.H.: Rat & mice",
-"Diagnostic Stage (D.S.): Mature egg in stool & gravid segments",
-"Infective Stage (I.S.): Cysticercoid larva of H. diminuta",
-"MOI / MOT: Ingestion of rat fleas containing cysticercoid larva with contaminated food or water"
-],
-"x": "The cysticercoid larva looks like an avocado and the letter d reminds you of diminuta, with the cyst clearly visible. That larva inside the rat flea is the infective stage.",
-"pics": [
-"img/pa2_14_1.webp",
-"img/pa2_14_2.webp",
-"img/pa2_14_3.webp"
 ]
 },
 {
 "id": "f2p-pa-15",
 "lec": "para-p2",
 "src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
+"q": "Dipylidium caninum: state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Dipylidium caninum — scolex (Microscope + Cards)",
 "Habitat: Small intestine",
 "D.H.: Dogs, cats, and occasionally man",
 "I.H.: Dog flea larva, cat flea larva",
 "Diagnostic Stage (D.S.): Egg packets (capsules) and gravid segments in stool",
 "Infective Stage (I.S.): Cryptocystic cysticercoid",
 "MOI: Ingestion of dog or cat flea containing cysticercoid larva with contaminated food or water"
-],
-"x": "Dipylidium caninum is the only specimen in the set with a scolex, which is why the scolex alone gives the diagnosis. Its definitive hosts are dogs and cats (man only occasionally), and the intermediate hosts are the dog and cat flea larvae.",
-"pics": [
-"img/pa2_15_1.webp",
-"img/pa2_15_2.webp",
-"img/pa2_15_3.webp",
-"img/pa2_15_4.webp",
-"img/pa2_15_5.webp"
-]
-},
-{
-"id": "f2p-pa-16",
-"lec": "para-p2",
-"src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Dipylidium caninum — mature segment (Microscope + Cards)",
-"Habitat: Small intestine",
-"D.H.: Dogs, cats, and occasionally man",
-"I.H.: Dog flea larva, cat flea larva",
-"Diagnostic Stage (D.S.): Egg packets (capsules) and gravid segments in stool",
-"Infective Stage (I.S.): Cryptocystic cysticercoid",
-"MOI: Ingestion of dog or cat flea containing cysticercoid larva with contaminated food or water"
-],
-"x": "The mature segment of Dipylidium is round rather than rectangular like the other two, so the shape is the clue. The diagnostic stage is the egg packets (capsules) and gravid segments in stool.",
-"pics": [
-"img/pa2_16_1.webp",
-"img/pa2_16_2.webp",
-"img/pa2_16_3.webp",
-"img/pa2_16_4.webp"
-]
-},
-{
-"id": "f2p-pa-17",
-"lec": "para-p2",
-"src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Dipylidium caninum — gravid segment (Microscope + Cards)",
-"Habitat: Small intestine",
-"D.H.: Dogs, cats, and occasionally man",
-"I.H.: Dog flea larva, cat flea larva",
-"Diagnostic Stage (D.S.): Egg packets (capsules) and gravid segments in stool",
-"Infective Stage (I.S.): Cryptocystic cysticercoid",
-"MOI: Ingestion of dog or cat flea containing cysticercoid larva with contaminated food or water"
-],
-"x": "The gravid segment of Dipylidium looks completely different from the other two, which is the point of showing it. It carries the egg packets, and that is what is looked for in stool.",
-"pics": [
-"img/pa2_17_1.webp",
-"img/pa2_17_2.webp",
-"img/pa2_17_3.webp",
-"img/pa2_17_4.webp",
-"img/pa2_17_5.webp"
 ]
 },
 {
 "id": "f2p-pa-18",
 "lec": "para-p3",
 "src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
+"q": "Ascaris lumbricoides: state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Ascaris lumbricoides — anterior end (Cards only)",
 "Habitat: Small intestine",
 "D.H.: Man only (No R.H.) | I.H.: No intermediate host",
 "Diagnostic Stage (D.S.): Un-embryonated eggs (fertilized, unfertilized, decorticated eggs) in stool",
 "Infective Stage (I.S.): Mature (embryonated) egg containing 2nd-stage rhabditiform larva",
 "MOI: Ingestion of contaminated food or water containing infective 2nd-stage rhabditiform larva (or indirect contamination by housefly)"
-],
-"x": "The anterior end of Ascaris has the Mercedes-sign shape, and the brown colour is the file's reminder of an army uniform. Ascaris is the nematode with no intermediate host and no reservoir: man only, with un-embryonated eggs in stool and the embryonated egg as the infective stage.",
-"pics": [
-"img/pa2_18_1.webp",
-"img/pa2_18_2.webp",
-"img/pa2_18_3.webp"
-]
-},
-{
-"id": "f2p-pa-19",
-"lec": "para-p3",
-"src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Ascaris lumbricoides — posterior end, female (Microscope + Cards)",
-"Habitat: Small intestine",
-"D.H.: Man only (No R.H.) | I.H.: No intermediate host",
-"Diagnostic Stage (D.S.): Un-embryonated eggs (fertilized, unfertilized, decorticated eggs) in stool",
-"Infective Stage (I.S.): Mature (embryonated) egg containing 2nd-stage rhabditiform larva",
-"MOI: Ingestion of contaminated food or water containing infective 2nd-stage rhabditiform larva (or indirect contamination by housefly)"
-],
-"x": "The posterior end of the female is shaped like the letter A, and it is the posterior end that is shown, not the anterior. Everything else on the answer comes from the same Ascaris cycle: man the only definitive host, no intermediate host.",
-"pics": [
-"img/pa2_19_1.webp",
-"img/pa2_19_2.webp",
-"img/pa2_19_3.webp",
-"img/pa2_19_4.webp",
-"img/pa2_19_5.webp"
-]
-},
-{
-"id": "f2p-pa-20",
-"lec": "para-p3",
-"src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Ascaris lumbricoides — cut section, male (Microscope + Cards)",
-"Habitat: Small intestine",
-"D.H.: Man only (No R.H.) | I.H.: No intermediate host",
-"Diagnostic Stage (D.S.): Un-embryonated eggs (fertilized, unfertilized, decorticated eggs) in stool",
-"Infective Stage (I.S.): Mature (embryonated) egg containing 2nd-stage rhabditiform larva",
-"MOI: Ingestion of contaminated food or water containing infective 2nd-stage rhabditiform larva (or indirect contamination by housefly)"
-],
-"x": "In the cut section the male is the one with no white heart, because the white structure is the female's uterus. That is the only thing separating the two cut sections.",
-"pics": [
-"img/pa2_20_1.webp",
-"img/pa2_20_2.webp",
-"img/pa2_20_3.webp",
-"img/pa2_20_4.webp"
-]
-},
-{
-"id": "f2p-pa-21",
-"lec": "para-p3",
-"src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Ascaris lumbricoides — cut section, female (Cards only)",
-"Habitat: Small intestine",
-"D.H.: Man only (No R.H.) | I.H.: No intermediate host",
-"Diagnostic Stage (D.S.): Un-embryonated eggs (fertilized, unfertilized, decorticated eggs) in stool",
-"Infective Stage (I.S.): Mature (embryonated) egg containing 2nd-stage rhabditiform larva",
-"MOI: Ingestion of contaminated food or water containing infective 2nd-stage rhabditiform larva (or indirect contamination by housefly)"
-],
-"x": "The female cut section is the one with the white heart - the uterus - which the male lacks. Whenever the specimen is shown cut into circles, it is a cut section and the presence or absence of that white structure decides the sex.",
-"pics": [
-"img/pa2_21_1.webp",
-"img/pa2_21_2.webp",
-"img/pa2_21_3.webp"
-]
-},
-{
-"id": "f2p-pa-22",
-"lec": "para-p3",
-"src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Ascaris lumbricoides — egg (Cards only)",
-"Habitat: Small intestine",
-"D.H.: Man only (No R.H.) | I.H.: No intermediate host",
-"Diagnostic Stage (D.S.): Un-embryonated eggs (fertilized, unfertilized, decorticated eggs) in stool",
-"Infective Stage (I.S.): Mature (embryonated) egg containing 2nd-stage rhabditiform larva",
-"MOI: Ingestion of contaminated food or water containing infective 2nd-stage rhabditiform larva (or indirect contamination by housefly)"
-],
-"x": "The Ascaris egg is clear, regular in shape and brown, and the file's reminder is the brown of an army uniform. It is the un-embryonated egg (fertilized, unfertilized or decorticated) that is passed in stool, while the embryonated egg containing the second-stage rhabditiform larva is the infective stage.",
-"pics": [
-"img/pa2_22_1.webp",
-"img/pa2_22_2.webp",
-"img/pa2_22_3.webp"
-]
-},
-{
-"id": "f2p-pa-48",
-"lec": "para-p3",
-"src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Intestinal obstruction due to ascariasis (Ascaris lumbricoides)",
-"Habitat: Small intestine",
-"D.H.: Man only (No R.H.) | I.H.: No intermediate host",
-"Diagnostic Stage (D.S.): Un-embryonated eggs (fertilized, unfertilized, decorticated eggs) in stool",
-"Infective Stage (I.S.): Mature (embryonated) egg containing 2nd-stage rhabditiform larva",
-"MOI: Ingestion of contaminated food or water containing infective 2nd-stage rhabditiform larva (or indirect contamination by housefly)"
-],
-"x": "This is the complication rather than a stage of the parasite: a mass of Ascaris worms obstructing the intestine. The exam answer is still the same Ascaris data, because the worm causing the obstruction is Ascaris lumbricoides.",
-"pics": [
-"img/pa2_48_1.webp"
 ]
 },
 {
 "id": "f2p-pa-23",
 "lec": "para-p3",
 "src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
+"q": "Giardia lamblia: state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Giardia lamblia — trophozoite (Cards only)",
 "Habitat: Small intestine (duodenum) and sometimes bile duct and gall bladder",
 "D.H.: Man | I.H.: No intermediate host",
 "Diagnostic Stage (D.S.): Mature quadri-nucleated cyst & trophozoite in stool",
 "Infective Stage (I.S.): Mature quadri-nucleated cyst",
 "MOI: Ingestion of mature quadri-nucleated Giardia cysts, via infected housefly, or autoinfection"
-],
-"x": "The Giardia trophozoite is recognised by the two eyes - the nuclei - and its falling-teardrop shape, and it is the stage that lives in the duodenum. The cyst is the diagnostic stage, so the trophozoite is found in diarrhoeic stool rather than formed stool.",
-"pics": [
-"img/pa2_23_1.webp",
-"img/pa2_23_2.webp",
-"img/pa2_23_3.webp",
-"img/pa2_23_4.webp"
-]
-},
-{
-"id": "f2p-pa-24",
-"lec": "para-p3",
-"src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Giardia lamblia — cyst (Cards only)",
-"Habitat: Small intestine (duodenum) and sometimes bile duct and gall bladder",
-"D.H.: Man | I.H.: No intermediate host",
-"Diagnostic Stage (D.S.): Mature quadri-nucleated cyst & trophozoite in stool",
-"Infective Stage (I.S.): Mature quadri-nucleated cyst",
-"MOI: Ingestion of mature quadri-nucleated Giardia cysts, via infected housefly, or autoinfection"
-],
-"x": "The Giardia cyst has the same eyes as the trophozoite and looks fluid-filled, which is how you tell it from the trophozoite. It is the mature quadri-nucleated cyst that is the diagnostic stage.",
-"pics": [
-"img/pa2_24_1.webp",
-"img/pa2_24_2.webp",
-"img/pa2_24_3.webp",
-"img/pa2_24_4.webp",
-"img/pa2_24_5.webp",
-"img/pa2_24_6.webp"
 ]
 },
 {
 "id": "f2p-pa-25",
 "lec": "para-p3",
 "src": "prac",
-"q": "Identify the specimen shown and state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
+"q": "Trichomonas vaginalis: state its practical details (Habitat, D.H., I.H., D.S., I.S., MOI).",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Trichomonas vaginalis — trophozoite (Cards only)",
 "Habitat: Female lower genital tract, or male urethra and prostate",
 "D.H.: Human | I.H.: No intermediate host",
 "Diagnostic Stage (D.S.): Trichomonas vaginalis trophozoite",
 "Infective Stage (I.S.): Trichomonas vaginalis trophozoite",
 "MOI: Sexual transmission or vertical transmission"
-],
-"x": "Trichomonas vaginalis is the one that looks like it is wearing glasses, and T.V. is the file's shorthand for it. It has no intermediate host and no cyst stage: the trophozoite is the diagnostic stage, living in the female lower genital tract or the male urethra and prostate.",
-"pics": [
-"img/pa2_25_1.webp",
-"img/pa2_25_2.webp",
-"img/pa2_25_3.webp",
-"img/pa2_25_4.webp"
 ]
 },
 {
 "id": "f2p-pa-26",
 "lec": "para-p4",
 "src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
+"q": "Culex: state its medical importance / diseases transmitted.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Culex — adult (Cards only; rests parallel to surface)",
 "Medical importance: Transmits Wuchereria bancrofti (elephantiasis), Rift Valley fever virus, Japanese encephalitis, and bird malaria",
 "Disease transmission: (1) Wuchereria bancrofti (elephantiasis), (2) Rift Valley virus"
-],
-"x": "Culex rests parallel to the surface - no angle - which is exactly what separates it from Anopheles. Its medical importance follows from that identification: Wuchereria bancrofti, Rift Valley fever, Japanese encephalitis and bird malaria.",
-"pics": [
-"img/pa2_26_1.webp",
-"img/pa2_26_2.webp",
-"img/pa2_26_3.webp",
-"img/pa2_26_4.webp"
 ]
 },
 {
 "id": "f2p-pa-49",
 "lec": "para-p4",
 "src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
+"q": "Anopheles: state its medical importance / diseases transmitted.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Anopheles — adult (Cards only; rests at 45° angle)",
 "Medical importance: Transmits human malaria, Wuchereria bancrofti, and Wuchereria (Brugia) malayi",
 "Disease transmission: (1) Malaria, (2) Wuchereria bancrofti"
-],
-"x": "Anopheles is the mosquito that rests at a 45-degree angle, and the angle in the name is the reminder. It transmits human malaria, Wuchereria bancrofti and Brugia malayi.",
-"pics": [
-"img/pa2_49_1.webp",
-"img/pa2_49_2.webp"
 ]
 },
 {
 "id": "f2p-pa-27",
 "lec": "para-p4",
 "src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
+"q": "Aedes: state its medical importance / diseases transmitted.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Aedes — adult (Cards only; black & white striped)",
 "Medical importance: Transmits Yellow fever, Dengue fever, and Wuchereria bancrofti",
 "Disease transmission: Yellow fever, Dengue fever, Wuchereria bancrofti"
-],
-"x": "Aedes is the black and white striped mosquito, so the stripes on the legs and body give it away. It transmits yellow fever, dengue fever and Wuchereria bancrofti.",
-"pics": [
-"img/pa2_27_1.webp",
-"img/pa2_27_2.webp",
-"img/pa2_27_3.webp"
-]
-},
-{
-"id": "f2p-pa-28",
-"lec": "para-p4",
-"src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Culex — wing (Microscope + Cards; plain / unspotted)",
-"Medical importance: Transmits Wuchereria bancrofti (elephantiasis), Rift Valley fever virus, Japanese encephalitis, and bird malaria",
-"Disease transmission: (1) Wuchereria bancrofti (elephantiasis), (2) Rift Valley virus"
-],
-"x": "The Culex wing is plain, with no spots - culex is the plain one. The wing is shown because the wing pattern is what separates the three mosquitoes, and the diseases then follow the genus.",
-"pics": [
-"img/pa2_28_1.webp",
-"img/pa2_28_2.webp",
-"img/pa2_28_3.webp",
-"img/pa2_28_4.webp"
-]
-},
-{
-"id": "f2p-pa-50",
-"lec": "para-p4",
-"src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Anopheles — wing (Microscope + Cards; spotted along upper margin)",
-"Medical importance: Transmits human malaria, Wuchereria bancrofti, and Wuchereria (Brugia) malayi",
-"Disease transmission: (1) Malaria, (2) Wuchereria bancrofti"
-],
-"x": "The Anopheles wing is spotted along the upper margin, which is the opposite of the plain Culex wing. Spots on the wing plus the 45-degree resting position are the two Anopheles markers.",
-"pics": [
-"img/pa2_50_1.webp",
-"img/pa2_50_2.webp",
-"img/pa2_50_3.webp",
-"img/pa2_50_4.webp"
-]
-},
-{
-"id": "f2p-pa-29",
-"lec": "para-p4",
-"src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Anopheles — egg (Microscope + Cards; boat-shaped with lateral air floats)",
-"Medical importance: Transmits human malaria, Wuchereria bancrofti, and Wuchereria (Brugia) malayi",
-"Disease transmission: (1) Malaria, (2) Wuchereria bancrofti"
-],
-"x": "The Anopheles egg is boat-shaped with lateral air floats - the file's comparison is to okra - and malaria is the disease it reminds you of. The floats are what tell it apart from the Aedes egg and the Culex raft.",
-"pics": [
-"img/pa2_29_1.webp",
-"img/pa2_29_2.webp",
-"img/pa2_29_3.webp",
-"img/pa2_29_4.webp",
-"img/pa2_29_5.webp",
-"img/pa2_29_6.webp"
-]
-},
-{
-"id": "f2p-pa-30",
-"lec": "para-p4",
-"src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Aedes — egg (Microscope + Cards; single, black, oval/spindle-shaped)",
-"Medical importance: Transmits Yellow fever, Dengue fever, and Wuchereria bancrofti",
-"Disease transmission: Yellow fever, Dengue fever, Wuchereria bancrofti"
-],
-"x": "The Aedes egg is single, black and oval or spindle-shaped, laid on its own rather than in a raft. That single black egg is the difference from Culex, which lays a raft.",
-"pics": [
-"img/pa2_30_1.webp",
-"img/pa2_30_2.webp",
-"img/pa2_30_3.webp",
-"img/pa2_30_4.webp",
-"img/pa2_30_5.webp",
-"img/pa2_30_6.webp"
-]
-},
-{
-"id": "f2p-pa-31",
-"lec": "para-p4",
-"src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Culex — egg raft (Microscope + Cards; clustered raft)",
-"Medical importance: Transmits Wuchereria bancrofti (elephantiasis), Rift Valley fever virus, Japanese encephalitis, and bird malaria",
-"Disease transmission: (1) Wuchereria bancrofti (elephantiasis), (2) Rift Valley virus"
-],
-"x": "Culex lays its eggs as a cluster, the raft, which is why the specimen is a block rather than one egg. The diseases are the Culex set: Wuchereria bancrofti, Rift Valley fever, Japanese encephalitis and bird malaria.",
-"pics": [
-"img/pa2_31_1.webp",
-"img/pa2_31_2.webp",
-"img/pa2_31_3.webp",
-"img/pa2_31_4.webp",
-"img/pa2_31_5.webp",
-"img/pa2_31_6.webp"
-]
-},
-{
-"id": "f2p-pa-32",
-"lec": "para-p4",
-"src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Culex — larva (Microscope + Cards; long narrow breathing siphon)",
-"Medical importance: Transmits Wuchereria bancrofti (elephantiasis), Rift Valley fever virus, Japanese encephalitis, and bird malaria",
-"Disease transmission: (1) Wuchereria bancrofti (elephantiasis), (2) Rift Valley virus"
-],
-"x": "The Culex larva has a long siphon, and the file's rule is that a long siphon with a clear length- to-width difference is Culex. The siphon is the breathing tube, which is why the larva hangs from the surface.",
-"pics": [
-"img/pa2_32_1.webp",
-"img/pa2_32_2.webp",
-"img/pa2_32_3.webp",
-"img/pa2_32_4.webp"
-]
-},
-{
-"id": "f2p-pa-51",
-"lec": "para-p4",
-"src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Aedes — larva (Microscope + Cards; short stout/barrel-shaped siphon)",
-"Medical importance: Transmits Yellow fever, Dengue fever, and Wuchereria bancrofti",
-"Disease transmission: Yellow fever, Dengue fever, Wuchereria bancrofti"
-],
-"x": "The Aedes larva has a short siphon and a stouter, barrel-like shape, so the length-to-width proportion is the clue against Culex. The genus then decides the diseases: yellow fever, dengue and Wuchereria bancrofti.",
-"pics": [
-"img/pa2_51_1.webp",
-"img/pa2_51_2.webp",
-"img/pa2_51_3.webp",
-"img/pa2_51_4.webp"
-]
-},
-{
-"id": "f2p-pa-33",
-"lec": "para-p4",
-"src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Anopheles — larva (Cards only; NO siphon, lies parallel to water surface)",
-"Medical importance: Transmits human malaria, Wuchereria bancrofti, and Wuchereria (Brugia) malayi",
-"Disease transmission: (1) Malaria, (2) Wuchereria bancrofti"
-],
-"x": "The Anopheles larva has no siphon at all and lies parallel to the water surface, while the other two lie at an angle so they can put the siphon out to breathe. No siphon means Anopheles.",
-"pics": [
-"img/pa2_33_1.webp",
-"img/pa2_33_2.webp"
 ]
 },
 {
 "id": "f2p-pa-34",
 "lec": "para-p5",
 "src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
+"q": "Fleas (e.g. Pulex irritans): state its medical importance / diseases transmitted.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Pulex irritans — female (Microscope + Cards; no comb, brown, spermatheca, no coiled aedeagus)",
 "Medical importance: (1) Flea bite, (2) Disease transmission — Murine typhus, Plague, Salmonella infection, and cestodes (Dipylidium caninum, H. diminuta, H. nana)",
 "Diseases transmitted: Murine typhus, Plague, Salmonella"
-],
-"x": "Pulex irritans has no comb and is brown, and the sex is read from the posterior end: the male has a coiled aedeagus there, the female does not. Its importance is the flea bite plus murine typhus, plague, Salmonella infection and the cestodes Dipylidium caninum and Hymenolepis diminuta.",
-"pics": [
-"img/pa2_34_1.webp",
-"img/pa2_34_2.webp",
-"img/pa2_34_3.webp"
-]
-},
-{
-"id": "f2p-pa-52",
-"lec": "para-p5",
-"src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Pulex irritans — male (Cards only; no comb, brown, coiled aedeagus at posterior end)",
-"Medical importance: (1) Flea bite, (2) Disease transmission — Murine typhus, Plague, Salmonella infection, and cestodes (Dipylidium caninum, H. diminuta, H. nana)",
-"Diseases transmitted: Murine typhus, Plague, Salmonella"
-],
-"x": "The male Pulex is the one with the coiled aedeagus at the posterior end - the file compares it to a moustache. No comb and a brown body still put it in Pulex rather than Ctenocephalides or Xenopsylla.",
-"pics": [
-"img/pa2_52_1.webp",
-"img/pa2_52_2.webp"
-]
-},
-{
-"id": "f2p-pa-35",
-"lec": "para-p5",
-"src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Ctenocephalides — male (Microscope + Cards; genal & pronotal combs present, coiled aedeagus)",
-"Medical importance: (1) Flea bite, (2) Disease transmission — Murine typhus, Plague, Salmonella infection, and cestodes (Dipylidium caninum, H. diminuta, H. nana)",
-"Diseases transmitted: Murine typhus, Plague, Salmonella"
-],
-"x": "Ctenocephalides is the flea with combs - both genal and pronotal - and the male carries the coiled aedeagus. That comb is the only thing separating it from Pulex and Xenopsylla on a card.",
-"pics": [
-"img/pa2_35_1.webp",
-"img/pa2_35_2.webp",
-"img/pa2_35_3.webp"
-]
-},
-{
-"id": "f2p-pa-53",
-"lec": "para-p5",
-"src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Ctenocephalides — female (Microscope + Cards; genal & pronotal combs present, no aedeagus)",
-"Medical importance: (1) Flea bite, (2) Disease transmission — Murine typhus, Plague, Salmonella infection, and cestodes (Dipylidium caninum, H. diminuta, H. nana)",
-"Diseases transmitted: Murine typhus, Plague, Salmonella"
-],
-"x": "The Ctenocephalides female has the same combs but no aedeagus, so the combs identify the species and the posterior end identifies the sex. The diseases are the same flea-borne set as the other fleas.",
-"pics": [
-"img/pa2_53_1.webp",
-"img/pa2_53_2.webp",
-"img/pa2_53_3.webp"
-]
-},
-{
-"id": "f2p-pa-36",
-"lec": "para-p5",
-"src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Xenopsylla cheopis — female (Microscope + Cards; no comb, yellowish, no aedeagus)",
-"Medical importance: (1) Flea bite, (2) Disease transmission — Murine typhus, Plague, Salmonella infection, and cestodes (Dipylidium caninum, H. diminuta, H. nana)",
-"Diseases transmitted: Murine typhus, Plague, Salmonella"
-],
-"x": "Xenopsylla cheopis has no comb and is yellowish rather than brown, which is how you separate it from Pulex by colour alone. The female has no aedeagus at the posterior end.",
-"pics": [
-"img/pa2_36_1.webp",
-"img/pa2_36_2.webp",
-"img/pa2_36_3.webp"
-]
-},
-{
-"id": "f2p-pa-54",
-"lec": "para-p5",
-"src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Xenopsylla cheopis — male (Cards only; no comb, yellowish, coiled aedeagus)",
-"Medical importance: (1) Flea bite, (2) Disease transmission — Murine typhus, Plague, Salmonella infection, and cestodes (Dipylidium caninum, H. diminuta, H. nana)",
-"Diseases transmitted: Murine typhus, Plague, Salmonella"
-],
-"x": "The Xenopsylla male is no comb, yellow body, and a coiled aedeagus at the posterior end. Colour plus the aedeagus is the whole identification on the card.",
-"pics": [
-"img/pa2_54_1.webp",
-"img/pa2_54_2.webp"
 ]
 },
 {
 "id": "f2p-pa-37",
 "lec": "para-p5",
 "src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
+"q": "Lice (Pediculus): state its medical importance / diseases transmitted.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Pediculus — adult Male (Cards only; claws, rounded/pointed posterior end with aedeagus)",
 "Medical importance: (1) Pediculosis, (2) Disease transmission — Epidemic typhus, Trench fever, Epidemic relapsing fever (Borrelia recurrentis)",
 "Diseases transmitted: Epidemic typhus, Trench fever, Epidemic relapsing fever"
-],
-"x": "Pediculus is recognised by its claws, which are the adaptation for clinging to hair. The male's posterior end is rounded and pointed with an aedeagus, while the female's is notched and bilobed.",
-"pics": [
-"img/pa2_37_1.webp",
-"img/pa2_37_2.webp"
-]
-},
-{
-"id": "f2p-pa-55",
-"lec": "para-p5",
-"src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Pediculus — adult Female (Cards only; claws, notched / bilobed posterior end)",
-"Medical importance: (1) Pediculosis, (2) Disease transmission — Epidemic typhus, Trench fever, Epidemic relapsing fever (Borrelia recurrentis)",
-"Diseases transmitted: Epidemic typhus, Trench fever, Epidemic relapsing fever"
-],
-"x": "The female Pediculus has the notched, bilobed posterior end, against the male's pointed end with the aedeagus. Its importance is pediculosis plus epidemic typhus, trench fever and epidemic relapsing fever.",
-"pics": [
-"img/pa2_55_1.webp",
-"img/pa2_55_2.webp"
-]
-},
-{
-"id": "f2p-pa-38",
-"lec": "para-p5",
-"src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Pediculus — nymph (Microscope + Cards; smaller, paler than adult, immature)",
-"Medical importance: (1) Pediculosis, (2) Disease transmission — Epidemic typhus, Trench fever, Epidemic relapsing fever (Borrelia recurrentis)",
-"Diseases transmitted: Epidemic typhus, Trench fever, Epidemic relapsing fever"
-],
-"x": "The nymph looks like the adult but is smaller and paler, and no sex can be told from it - which is exactly how you recognise a nymph rather than an adult louse. The diseases are the same as the adult Pediculus.",
-"pics": [
-"img/pa2_38_1.webp",
-"img/pa2_38_2.webp",
-"img/pa2_38_3.webp"
-]
-},
-{
-"id": "f2p-pa-39",
-"lec": "para-p5",
-"src": "prac",
-"q": "Identify the arthropod specimen shown and state its medical importance / diseases transmitted.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Pediculus — egg / nit (Microscope + Cards; operculated egg cemented to hair shaft)",
-"Medical importance: (1) Pediculosis, (2) Disease transmission — Epidemic typhus, Trench fever, Epidemic relapsing fever (Borrelia recurrentis)",
-"Diseases transmitted: Epidemic typhus, Trench fever, Epidemic relapsing fever"
-],
-"x": "The nit is an operculated egg cemented to a hair shaft, which is why the slide shows it attached to hair. It is the stage found glued to the hair rather than on the skin.",
-"pics": [
-"img/pa2_39_1.webp",
-"img/pa2_39_2.webp",
-"img/pa2_39_3.webp"
 ]
 },
 {
 "id": "f2p-pa-40",
 "lec": "para-p5",
 "src": "prac",
-"q": "Identify the specimen shown and state its habitat, medical importance, and disease transmission.",
+"q": "Bed bug (Cimex lectularius): state its habitat, medical importance, and disease transmission.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Bed bug (Cimex lectularius) — adult Male (Cards only; pointed posterior)",
 "Habitat: Bed / Mattress (sleeping area)",
 "Medical importance: Bed bug bites causing discomfort, itching, anxiety, and insomnia (especially at night); mechanical transmission of Chagas disease and Epidemic relapsing fever",
 "Disease transmission: Chagas disease, Epidemic relapsing fever"
-],
-"x": "The bed bug is the one with the striped, bee-like body, and the male has a pointed posterior end. Its habitat is the bed or mattress, and its importance is the bites causing itching, anxiety and insomnia plus mechanical transmission of Chagas disease.",
-"pics": [
-"img/pa2_40_1.webp",
-"img/pa2_40_2.webp"
-]
-},
-{
-"id": "f2p-pa-56",
-"lec": "para-p5",
-"src": "prac",
-"q": "Identify the specimen shown and state its habitat, medical importance, and disease transmission.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Bed bug (Cimex lectularius) — adult Female (Cards only; rounded posterior)",
-"Habitat: Bed / Mattress (sleeping area)",
-"Medical importance: Bed bug bites causing discomfort, itching, anxiety, and insomnia (especially at night); mechanical transmission of Chagas disease and Epidemic relapsing fever",
-"Disease transmission: Chagas disease, Epidemic relapsing fever"
-],
-"x": "The female bed bug has a rounded posterior end, against the male's pointed one, and the striped body identifies the species. The rest of the answer is the same bed bug data: bed/mattress habitat, bites, and mechanical transmission.",
-"pics": [
-"img/pa2_56_1.webp",
-"img/pa2_56_2.webp"
-]
-},
-{
-"id": "f2p-pa-41",
-"lec": "para-p5",
-"src": "prac",
-"q": "Identify the specimen shown and state its habitat, medical importance, and disease transmission.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Bed bug — nymph (Cards only; smaller and paler than adult)",
-"Habitat: Bed / Mattress (sleeping area)",
-"Medical importance: Bed bug bites causing discomfort, itching, anxiety, and insomnia (especially at night); mechanical transmission of Chagas disease and Epidemic relapsing fever",
-"Disease transmission: Chagas disease, Epidemic relapsing fever"
-],
-"x": "The nymph is smaller and paler than the adult and shows no sex, which is how you recognise it. Its medical importance is the same as the adult bed bug's.",
-"pics": [
-"img/pa2_41_1.webp",
-"img/pa2_41_2.webp"
-]
-},
-{
-"id": "f2p-pa-42",
-"lec": "para-p5",
-"src": "prac",
-"q": "Identify the specimen shown and state its habitat, medical importance, and disease transmission.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Identify: Bed bug — egg (Microscope + Cards)",
-"Habitat: Bed / Mattress (sleeping area)",
-"Medical importance: Bed bug bites causing discomfort, itching, anxiety, and insomnia (especially at night); mechanical transmission of Chagas disease and Epidemic relapsing fever",
-"Disease transmission: Chagas disease, Epidemic relapsing fever"
-],
-"x": "The bed bug egg is the one the file compares to an aubergine - small and elongated - which is the only egg in this group with that shape. It completes the bed bug stages: egg, nymph, adult.",
-"pics": [
-"img/pa2_42_1.webp",
-"img/pa2_42_2.webp",
-"img/pa2_42_3.webp"
 ]
 },
 {
 "id": "f2p-pa-43",
 "lec": "para-p5",
 "src": "prac",
-"q": "Name the disease shown, its causative organism, and mode of transmission.",
+"q": "Scabies: name the causative organism and mode of transmission.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Disease: Scabies — skin lesions (Cards only)",
 "Caused by: Sarcoptes scabiei",
 "Mode of transmission: Direct contact with patient and sexual intercourse"
-],
-"x": "The skin lesions are the sample of scabies, caused by Sarcoptes scabiei, and transmission is by direct contact with the patient and by sexual intercourse. The lesions are what is shown, not the mite.",
-"pics": [
-"img/pa2_43_1.webp",
-"img/pa2_43_2.webp",
-"img/pa2_43_3.webp"
 ]
 },
 {
 "id": "f2p-pa-44",
 "lec": "para-p5",
 "src": "prac",
-"q": "Name the disease shown, causative organism, mode of infection, and who is most affected.",
+"q": "Crusted (Norwegian) scabies: state the causative organism, mode of infection, and who is most affected.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Disease: Crusted (Norwegian) scabies (Cards only)",
 "Caused by: Sarcoptes scabiei",
 "Mode of infection: Direct contact with patient and sexual intercourse",
 "Happens most in: Immunocompromised people"
-],
-"x": "Crusted (Norwegian) scabies is the form with the crust clearly visible on the outside, which is why it looks so different from ordinary scabies. It happens mostly in immunocompromised people, and the cause is still Sarcoptes scabiei.",
-"pics": [
-"img/pa2_44_1.webp",
-"img/pa2_44_2.webp"
 ]
 },
 {
 "id": "f2p-pa-45",
 "lec": "para-p5",
 "src": "prac",
-"q": "Identify the slide shown, its habitat / most common sites, and mode of infection.",
+"q": "Sarcoptes scabiei: state its habitat / most common sites and mode of infection.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Sarcoptes scabiei — adult (Cards only)",
 "Habitat / most common sites: Upper layers of epidermis, interdigital webs, popliteal folds, wrist, infra-mammary folds",
 "Mode of infection: Direct contact with infected persons, contact with contaminated objects (clothing), sexual transmission"
-],
-"x": "The adult Sarcoptes looks like a cauliflower - the file's reminder is the word sarcopete - which separates it from the other mites. Its sites are the upper epidermis, interdigital webs, popliteal folds, wrist and infra-mammary folds.",
-"pics": [
-"img/pa2_45_1.webp",
-"img/pa2_45_2.webp"
 ]
 },
 {
 "id": "f2p-pa-46",
 "lec": "para-p5",
 "src": "prac",
-"q": "Identify the slide shown and state its medical importance.",
+"q": "House dust mite: state its medical importance.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: House dust mite (Cards only)",
 "Medical importance: House dust mite allergy, bronchial asthma, allergic rhinitis, allergic conjunctivitis, atopic dermatitis"
-],
-"x": "The house dust mite is recognised by its dust-like colours and distinctive shape, and it is not a parasite of the skin at all: its importance is allergy - asthma, allergic rhinitis, allergic conjunctivitis and atopic dermatitis.",
-"pics": [
-"img/pa2_46_1.webp",
-"img/pa2_46_2.webp"
 ]
 },
 {
 "id": "f2p-pa-47",
 "lec": "para-p5",
 "src": "prac",
-"q": "Identify the slide shown, state its habitat, and name the disease it causes.",
+"q": "Demodex folliculorum: state its habitat and the disease it causes.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Identify: Demodex folliculorum mite (Cards only)",
 "Habitat: Where hair is located (naso-labial folds, hair follicles, around mouth and eyes)",
 "Disease caused: Demodicosis (skin and ocular)"
-],
-"x": "Demodex folliculorum is the mite found in the hair follicle and has the same elongated shape as the follicle itself. Its habitat is where hair is - naso-labial folds, hair follicles, around the mouth and eyes - and it causes demodicosis of the skin and eye.",
-"pics": [
-"img/pa2_47_1.webp",
-"img/pa2_47_2.webp",
-"img/pa2_47_3.webp"
 ]
 },
 {
@@ -14227,7 +12923,7 @@
 "id": "f2e-pt-60",
 "lec": "path-5",
 "src": "final",
-"q": "Male patient 50 years presented with inflamed and swollen joint presented in the supplied image Uric acid level is above the normal range What is the underlying mechanism explaining the above condition?",
+"q": "Male patient, 50 years old, presented with an inflamed and swollen joint. His uric acid level is above the normal range. What is the underlying mechanism explaining this condition?",
 "tag": "End & Final 43",
 "o": [
 {
@@ -14252,10 +12948,7 @@
 }
 ],
 "a": "D",
-"x": "Gout is a disorder of purine metabolism: uric acid crystals deposit in the joint.",
-"pics": [
-"img/ef_pt_gout.webp"
-]
+"x": "Gout is a disorder of purine metabolism: uric acid crystals deposit in the joint."
 },
 {
 "id": "f2e-pt-61",
@@ -15661,8 +14354,7 @@
 ],
 "x": "What separates a carbuncle from an abscess is that it is not one cavity: several deep subcutaneous abscesses communicate and open onto the skin through multiple sinuses at hair-follicle sites, and that is the feature the question is asking you to spot. The sites follow hair distribution - nape of the neck, scalp, buttocks - and the organism is still Staphylococcus aureus.",
 "pics": [
-"img/pp2_p03_carbuncle.webp",
-"img/pp2_p22_carbuncle.webp"
+"img/pp2_p03_carbuncle.webp"
 ]
 },
 {
@@ -15688,19 +14380,17 @@
 "id": "f2p-path-5",
 "lec": "path-p1",
 "src": "prac",
-"q": "Identify the appendix slide and gross specimen, and describe the microscopic picture.",
+"q": "Identify the appendix slide and describe the microscopic picture.",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
 "Diagnosis: Acute suppurative appendicitis (inflamed appendix)",
-"Gross appearance: Left = normal appendix; Right = inflamed, swollen, congested appendix",
 "Microscopic picture: Lumen contains neutrophils and necrotic debris; transmural inflammation; ulceration of mucosa"
 ],
 "x": "The inflamed appendix is recognised from inside out: the lumen contains neutrophils and necrotic debris, the inflammation runs through the whole wall (transmural) and the mucosa is ulcerated. On the gross specimen the inflamed appendix is swollen and congested next to the normal one.",
 "pics": [
-"img/pp2_p05_appendicitis_micro.webp",
-"img/pp2_p05_appendicitis_gross.webp"
+"img/pp2_p05_appendicitis_micro.webp"
 ]
 },
 {
@@ -15746,8 +14436,7 @@
 ],
 "x": "A caseating granuloma has a centre of structureless eosinophilic material - the file's hint is a pale, smudged area in the middle with no nuclei - surrounded by epithelioid cells, Langhans giant cells with horseshoe-shaped nuclei, plasma cells, lymphocytes and fibroblasts, which is why the whole thing looks like a tumour mass. Because it is caused by a bacterium and has caseation it is a chronic specific infective caseating granuloma.",
 "pics": [
-"img/pp2_p06_tb_1.webp",
-"img/pp2_p06_tb_2.webp"
+"img/pp2_p06_tb_1.webp"
 ]
 },
 {
@@ -15818,8 +14507,7 @@
 "x": "Granulation tissue is repair tissue, not a tumour: grossly it is red, moist, granular, sensitive and highly vascular, and microscopically the red circles are new capillaries (A), with inflammatory cells (B) and fibroblasts (C) laying down collagen types I and III.",
 "pics": [
 "img/pp2_p08_gran_gross.webp",
-"img/pp2_p08_gran_micro.webp",
-"img/pp2_p22_gran_extra.webp"
+"img/pp2_p08_gran_micro.webp"
 ]
 },
 {
@@ -15838,7 +14526,6 @@
 "x": "Cloudy swelling is a reversible accumulation of water: the tubular epithelial cells enlarge, their cytoplasm fills with eosinophilic granules, the capillaries between them are compressed, but the nucleus stays normal. Comparing the swollen tubules with the normal ones in the same field is what the file asks for, and the normal nucleus is how you tell it from necrosis.",
 "pics": [
 "img/pp2_p08_cloudy_gross.webp",
-"img/pp2_p08_cloudy_micro.webp",
 "img/pp2_p22_cloudy_extra.webp"
 ]
 },
@@ -15858,9 +14545,7 @@
 "x": "Fatty change is a reversible accumulation of fat: clear vacuoles fill the cytoplasm and push the normal nucleus to the edge, giving the signet-ring appearance, while the cells swell and compress the capillaries. Grossly the liver is enlarged, tense, pale yellow, soft and greasy.",
 "pics": [
 "img/pp2_p09_fatty_gross.webp",
-"img/pp2_p09_fatty_micro1.webp",
-"img/pp2_p09_fatty_micro2.webp",
-"img/pp2_p22_fatty_extra.webp"
+"img/pp2_p09_fatty_micro2.webp"
 ]
 },
 {
@@ -15970,7 +14655,7 @@
 "id": "f2p-path-15",
 "lec": "path-p3",
 "src": "prac",
-"q": "Identify the esophageal lesion, state the type of metaplasia, epithelial change, and cause.",
+"q": "Barrett's esophagus: state the type of metaplasia, epithelial change, and cause.",
 "w": 1,
 "o": [],
 "a": "",
@@ -15979,10 +14664,7 @@
 "Change: Esophageal stratified squamous epithelium transformed into columnar epithelium",
 "Cause: Gastric acid reflux (GERD)"
 ],
-"x": "Barrett's esophagus goes the opposite way from the bronchial and bladder examples: the esophageal squamous epithelium becomes columnar (intestinal/glandular) epithelium, and the cause is gastric acid reflux (GERD) rather than smoke or stone.",
-"pics": [
-"img/pp2_p11_barretts.webp"
-]
+"x": "Barrett's esophagus goes the opposite way from the bronchial and bladder examples: the esophageal squamous epithelium becomes columnar (intestinal/glandular) epithelium, and the cause is gastric acid reflux (GERD) rather than smoke or stone."
 },
 {
 "id": "col-path-4",
@@ -16017,8 +14699,7 @@
 "x": "What makes it benign is the architecture: a central fibrovascular connective tissue core covered by hyperplastic squamous epithelium that rests on an intact basement membrane, so nothing breaks through. The hyperplasia is described layer by layer as hyperkeratosis, hypergranulosis, acanthosis and basal cell hyperplasia, and the gross picture fits it - well defined, non-capsulated, white-pink cauliflower-like, with a homogeneous cut section and no hemorrhage or necrosis.",
 "pics": [
 "img/pp2_p12_papilloma_gross.webp",
-"img/pp2_p12_papilloma_micro.webp",
-"img/pp2_p23_papilloma_extra.webp"
+"img/pp2_p12_papilloma_micro.webp"
 ]
 },
 {
@@ -16114,9 +14795,7 @@
 ],
 "x": "The smooth muscle tumour is recognised microscopically by interlacing bundles of smooth muscle cells that are long and spindle shaped with blunt, cigar-shaped, centrally placed nuclei. Grossly it is well defined, grayish-white, firm and bulging with a whorly cut section; the uterus is the common site (fibroid), where it can be intramural, subserous or submucous.",
 "pics": [
-"img/pp2_p14_leiomyoma_gross.webp",
-"img/pp2_p14_leiomyoma_micro.webp",
-"img/pp2_p23_leiomyoma_extra.webp"
+"img/pp2_p14_leiomyoma_micro.webp"
 ]
 },
 {
@@ -16187,8 +14866,7 @@
 "x": "Basal cell carcinoma is locally malignant: it destroys the tissue around it but does not metastasise, which is why it is called a rodent ulcer. Microscopically the nests are of basaloid cells with peripheral palisading, a retraction artifact (peritumoral cleft) and a connection to the epidermis. Grossly the edge is raised and inverted/beaded, which is what separates it from the everted edge of squamous cell carcinoma.",
 "pics": [
 "img/pp2_p17_bcc_gross.webp",
-"img/pp2_p17_bcc_micro.webp",
-"img/pp2_p23_bcc_extra.webp"
+"img/pp2_p17_bcc_micro.webp"
 ]
 },
 {
@@ -16207,9 +14885,8 @@
 ],
 "x": "The everted edge of the ulcer is the gross clue that points to squamous cell carcinoma rather than the inverted beaded edge of basal cell carcinoma. Microscopically nests of malignant squamous cells invade the dermis and form central keratin pearls, and with any malignant description the file says to write the atypia features: pleomorphism, loss of orientation and hyperchromasia.",
 "pics": [
-"img/pp2_p17_scc_gross.webp",
-"img/pp2_p17_scc_micro.webp",
-"img/pp2_p23_scc_extra.webp"
+"img/pp2_p17_scc_one.webp",
+"img/pp2_p17_scc_micro.webp"
 ]
 },
 {
@@ -16231,8 +14908,7 @@
 "pics": [
 "img/pp2_p18_adeno_ulcer.webp",
 "img/pp2_p18_adeno_fungating.webp",
-"img/pp2_p18_adeno_micro1.webp",
-"img/pp2_p18_adeno_micro2.webp"
+"img/pp2_p18_adeno_micro1.webp"
 ]
 },
 {
@@ -16252,8 +14928,7 @@
 "x": "The cells show skeletal muscle differentiation: strap cells, tadpole cells or tennis-racket cells with eccentric nuclei, eosinophilic cytoplasm and striations, proliferating under the epithelium. Grossly it is a fleshy grayish-white mass with extensive hemorrhage and necrosis, which is what a sarcoma looks like next to a benign tumour.",
 "pics": [
 "img/pp2_p19_rhabdo_gross.webp",
-"img/pp2_p19_rhabdo_micro1.webp",
-"img/pp2_p19_rhabdo_micro2.webp"
+"img/pp2_p19_rhabdo_micro1.webp"
 ]
 },
 {
@@ -16272,10 +14947,7 @@
 ],
 "x": "It is the malignant counterpart of the leiomyoma: intersecting fascicles of malignant spindle cells with eosinophilic cytoplasm and large dark cigar-shaped nuclei, marked atypia and numerous abnormal mitoses, plus coagulative tumour cell necrosis. Grossly the fleshy mass with hemorrhage and necrosis is the other half of the difference from the benign leiomyoma.",
 "pics": [
-"img/pp2_p20_leiosarc_gross.webp",
-"img/pp2_p20_leiosarc_micro1.webp",
-"img/pp2_p20_leiosarc_mitoses.webp",
-"img/pp2_p20_leiosarc_vs_leio.webp"
+"img/pp2_p20_leiosarc_gross.webp"
 ]
 },
 {
@@ -16295,7 +14967,6 @@
 ],
 "x": "The signature is the herringbone pattern of long tapering dark spindle nuclei, which is why the question asks for the pattern by name. It is a sarcoma of the fibroblasts of fibrous tissue: the adult type appears after 10 years, usually at 40-55, in the deep soft tissue of the lower limbs or trunk, and the infantile type appears before age 2 in the axial regions or extremities.",
 "pics": [
-"img/pp2_p21_fibro_micro1.webp",
 "img/pp2_p21_fibro_micro2.webp"
 ]
 },
@@ -16315,1026 +14986,6 @@
 "Mesenchymal — fibrous tissue: Fibrosarcoma"
 ],
 "x": "Malignant epithelial tumors are carcinomas and malignant mesenchymal tumors are sarcomas."
-},
-{
-"id": "f2p-pm-01",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Fibrosarcoma"
-],
-"x": "Malignant spindle cells in a classic herringbone pattern.",
-"pics": [
-"img/pm_01.webp"
-]
-},
-{
-"id": "f2p-pm-02",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Acute appendicitis"
-],
-"x": "Lumen with neutrophils/debris and transmural inflammation.",
-"pics": [
-"img/pm_02.webp"
-]
-},
-{
-"id": "f2p-pm-03",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Granulation tissue"
-],
-"x": "New capillaries, fibroblasts, and inflammatory cells.",
-"pics": [
-"img/pm_03.webp"
-]
-},
-{
-"id": "f2p-pm-04",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Squamous cell carcinoma (SCC)"
-],
-"x": "Invasive nests of malignant squamous cells with keratin pearls.",
-"pics": [
-"img/pm_04.webp"
-]
-},
-{
-"id": "f2p-pm-05",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Fatty change in liver"
-],
-"x": "Clear cytoplasmic lipid vacuoles displacing nuclei (signet-ring).",
-"pics": [
-"img/pm_05.webp"
-]
-},
-{
-"id": "f2p-pm-06",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Squamous cell papilloma"
-],
-"x": "Papillary squamous fronds around a fibrovascular core.",
-"pics": [
-"img/pm_06.webp"
-]
-},
-{
-"id": "f2p-pm-07",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Cloudy swelling (kidney)"
-],
-"x": "Swollen pale tubular cells compressing capillary spaces.",
-"pics": [
-"img/pm_07.webp"
-]
-},
-{
-"id": "f2p-pm-08",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Fibrosarcoma"
-],
-"x": "Intersecting fascicles of spindle cells in herringbone pattern.",
-"pics": [
-"img/pm_08.webp"
-]
-},
-{
-"id": "f2p-pm-09",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Leiomyoma"
-],
-"x": "Benign interlacing bundles of smooth muscle with blunt cigar nuclei.",
-"pics": [
-"img/pm_09.webp"
-]
-},
-{
-"id": "f2p-pm-10",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Basal cell carcinoma (BCC)"
-],
-"x": "Basaloid nests with peripheral palisading and retraction clefts.",
-"pics": [
-"img/pm_10.webp"
-]
-},
-{
-"id": "f2p-pm-11",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Intestinal adenoma"
-],
-"x": "Proliferating benign glandular epithelium forming polypoid tubules.",
-"pics": [
-"img/pm_11.webp"
-]
-},
-{
-"id": "f2p-pm-12",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Intestinal adenoma"
-],
-"x": "Benign tubular glands lined by uniform epithelial cells.",
-"pics": [
-"img/pm_12.webp"
-]
-},
-{
-"id": "f2p-pm-13",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Granulation tissue"
-],
-"x": "Proliferating thin-walled capillaries in loose fibrous stroma.",
-"pics": [
-"img/pm_13.webp"
-]
-},
-{
-"id": "f2p-pm-14",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Hyalinosis of spleen"
-],
-"x": "Homogeneous pink structureless hyaline protein material.",
-"pics": [
-"img/pm_14.webp"
-]
-},
-{
-"id": "f2p-pm-15",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Tuberculosis (TB granuloma)"
-],
-"x": "Caseating necrosis surrounded by epithelioid and Langhans giant cells.",
-"pics": [
-"img/pm_15.webp"
-]
-},
-{
-"id": "f2p-pm-16",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Acute appendicitis"
-],
-"x": "Neutrophils filling lumen with mucosal ulceration.",
-"pics": [
-"img/pm_16.webp"
-]
-},
-{
-"id": "f2p-pm-17",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Intestinal adenoma"
-],
-"x": "Crowded benign glandular tubules with mucin.",
-"pics": [
-"img/pm_17.webp"
-]
-},
-{
-"id": "f2p-pm-18",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Squamous cell carcinoma (SCC)"
-],
-"x": "Dermal invasion by atypical squamous nests and keratin pearls.",
-"pics": [
-"img/pm_18.webp"
-]
-},
-{
-"id": "f2p-pm-19",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Fibrosarcoma"
-],
-"x": "Malignant spindle fibroblasts in herringbone arrangement.",
-"pics": [
-"img/pm_19.webp"
-]
-},
-{
-"id": "f2p-pm-20",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Leiomyoma"
-],
-"x": "Uniform pink whorling smooth muscle bundles.",
-"pics": [
-"img/pm_20.webp"
-]
-},
-{
-"id": "f2p-pm-21",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Basal cell carcinoma (BCC)"
-],
-"x": "Nests of dark basaloid cells with peritumoral clefting.",
-"pics": [
-"img/pm_21.webp"
-]
-},
-{
-"id": "f2p-pm-22",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Granulation tissue"
-],
-"x": "Abundant small blood vessels with fibroblasts and inflammation.",
-"pics": [
-"img/pm_22.webp"
-]
-},
-{
-"id": "f2p-pm-23",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Lipoma"
-],
-"x": "Mature signet-ring adipocytes separated by thin fibrous septa.",
-"pics": [
-"img/pm_23.webp"
-]
-},
-{
-"id": "f2p-pm-24",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Fatty change in liver"
-],
-"x": "Hepatocytes distended by clear lipid vacuoles.",
-"pics": [
-"img/pm_24.webp"
-]
-},
-{
-"id": "f2p-pm-25",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Basal cell carcinoma (BCC)"
-],
-"x": "Peripheral palisading basaloid tumor nests in dermis.",
-"pics": [
-"img/pm_25.webp"
-]
-},
-{
-"id": "f2p-pm-26",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Adenocarcinoma"
-],
-"x": "Irregular infiltrating malignant glands with hyperchromatic nuclei.",
-"pics": [
-"img/pm_26.webp"
-]
-},
-{
-"id": "f2p-pm-27",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Fibrosarcoma"
-],
-"x": "Cellular malignant spindle cells forming herringbone fascicles.",
-"pics": [
-"img/pm_27.webp"
-]
-},
-{
-"id": "f2p-pm-28",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Granulation tissue"
-],
-"x": "Vascular repair tissue with dilated new capillaries.",
-"pics": [
-"img/pm_28.webp"
-]
-},
-{
-"id": "f2p-pm-29",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Tuberculosis (TB granuloma)"
-],
-"x": "Central pink caseation with rim of lymphocytes and giant cells.",
-"pics": [
-"img/pm_29.webp"
-]
-},
-{
-"id": "f2p-pm-30",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Hyalinosis of spleen"
-],
-"x": "Thickened glassy pink hyaline wall in splenic vessel.",
-"pics": [
-"img/pm_30.webp"
-]
-},
-{
-"id": "f2p-pm-31",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Adenocarcinoma"
-],
-"x": "Normal mucosa transitioning to invasive malignant glands.",
-"pics": [
-"img/pm_31.webp"
-]
-},
-{
-"id": "f2p-pm-32",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Leiomyoma"
-],
-"x": "Benign interlacing smooth muscle fascicles.",
-"pics": [
-"img/pm_32.webp"
-]
-},
-{
-"id": "f2p-pm-33",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Intestinal adenoma"
-],
-"x": "Benign polypoid proliferation of intestinal glands.",
-"pics": [
-"img/pm_33.webp"
-]
-},
-{
-"id": "f2p-pm-34",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Cloudy swelling (kidney)"
-],
-"x": "Enlarged granular renal tubular cells with narrowed lumens.",
-"pics": [
-"img/pm_34.webp"
-]
-},
-{
-"id": "f2p-pm-35",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Squamous cell papilloma"
-],
-"x": "Branching benign squamous papillae with CT core.",
-"pics": [
-"img/pm_35.webp"
-]
-},
-{
-"id": "f2p-pm-36",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Tuberculosis (TB granuloma)"
-],
-"x": "Granulomatous foci with central caseous necrosis.",
-"pics": [
-"img/pm_36.webp"
-]
-},
-{
-"id": "f2p-pm-37",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Tuberculosis (TB granuloma)"
-],
-"x": "Caseating granuloma with Langhans giant cells.",
-"pics": [
-"img/pm_37.webp"
-]
-},
-{
-"id": "f2p-pm-38",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Leiomyoma"
-],
-"x": "Whorled smooth muscle bundles without atypia.",
-"pics": [
-"img/pm_38.webp"
-]
-},
-{
-"id": "f2p-pm-39",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Granulation tissue"
-],
-"x": "Young vessels + fibroblasts + inflammatory infiltrate.",
-"pics": [
-"img/pm_39.webp"
-]
-},
-{
-"id": "f2p-pm-40",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Tuberculosis (TB granuloma)"
-],
-"x": "Confluent granulomas with caseating centers.",
-"pics": [
-"img/pm_40.webp"
-]
-},
-{
-"id": "f2p-pm-41",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Adenocarcinoma"
-],
-"x": "Malignant glandular proliferation invading wall.",
-"pics": [
-"img/pm_41.webp"
-]
-},
-{
-"id": "f2p-pm-42",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Squamous cell papilloma"
-],
-"x": "Finger-like benign squamous fronds over fibrovascular cores.",
-"pics": [
-"img/pm_42.webp"
-]
-},
-{
-"id": "f2p-pm-44",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Adenocarcinoma"
-],
-"x": "Atypical back-to-back invading malignant colonic glands.",
-"pics": [
-"img/pm_44.webp"
-]
-},
-{
-"id": "f2p-pm-45",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Squamous cell papilloma"
-],
-"x": "Papillary benign hyperplastic squamous growth.",
-"pics": [
-"img/pm_45.webp"
-]
-},
-{
-"id": "f2p-pm-46",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Fibrosarcoma"
-],
-"x": "Spindle cell sarcoma in classic herringbone pattern.",
-"pics": [
-"img/pm_46.webp"
-]
-},
-{
-"id": "f2p-pm-47",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Intestinal adenoma"
-],
-"x": "Benign adenomatous glandular polyp.",
-"pics": [
-"img/pm_47.webp"
-]
-},
-{
-"id": "f2p-pm-48",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Basal cell carcinoma (BCC)"
-],
-"x": "Basaloid cell nests attached to epidermis with clefts.",
-"pics": [
-"img/pm_48.webp"
-]
-},
-{
-"id": "f2p-pm-49",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Squamous cell carcinoma (SCC)"
-],
-"x": "Infiltrating atypical squamous nests with keratin.",
-"pics": [
-"img/pm_49.webp"
-]
-},
-{
-"id": "f2p-pm-50",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Intestinal adenoma"
-],
-"x": "Benign mucosal glandular proliferation.",
-"pics": [
-"img/pm_50.webp"
-]
-},
-{
-"id": "f2p-pm-51",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Basal cell carcinoma (BCC)"
-],
-"x": "Palisading nests of basaloid cells with retraction artifact.",
-"pics": [
-"img/pm_51.webp"
-]
-},
-{
-"id": "f2p-pm-52",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Adenocarcinoma"
-],
-"x": "Malignant infiltrating glands showing loss of polarity.",
-"pics": [
-"img/pm_52.webp"
-]
-},
-{
-"id": "f2p-pm-53",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Squamous cell papilloma"
-],
-"x": "Branching papillary squamous architecture.",
-"pics": [
-"img/pm_53.webp"
-]
-},
-{
-"id": "f2p-pm-54",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Fatty change in liver"
-],
-"x": "Multiple clear fat vacuoles within hepatocytes.",
-"pics": [
-"img/pm_54.webp"
-]
-},
-{
-"id": "f2p-pm-55",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Squamous cell carcinoma (SCC)"
-],
-"x": "Malignant epithelial nests with central keratin pearls.",
-"pics": [
-"img/pm_55.webp"
-]
-},
-{
-"id": "f2p-pm-56",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Fatty change in liver"
-],
-"x": "Diffuse steatosis with signet-ring lipid vacuoles.",
-"pics": [
-"img/pm_56.webp"
-]
-},
-{
-"id": "f2p-pm-57",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Fibrosarcoma"
-],
-"x": "Dense malignant spindle bundles in herringbone pattern.",
-"pics": [
-"img/pm_57.webp"
-]
-},
-{
-"id": "f2p-pm-58",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Cloudy swelling (kidney)"
-],
-"x": "Swollen tubular epithelium with eosinophilic granules.",
-"pics": [
-"img/pm_58.webp"
-]
-},
-{
-"id": "f2p-pm-59",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Hyalinosis of spleen"
-],
-"x": "Glassy pink structureless hyaline thickening.",
-"pics": [
-"img/pm_59.webp"
-]
-},
-{
-"id": "f2p-pm-60",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Granulation tissue"
-],
-"x": "Capillary buds, fibroblasts, and inflammatory cells.",
-"pics": [
-"img/pm_60.webp"
-]
-},
-{
-"id": "f2p-pm-61",
-"lec": "path-p6",
-"src": "prac",
-"q": "Identify the pathology slide shown under the microscope.",
-"tag": "Microscope slide",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Diagnosis: Acute appendicitis"
-],
-"x": "Acute suppurative infiltrate in appendiceal wall and lumen.",
-"pics": [
-"img/pm_61.webp"
-]
 },
 {
 "id": "f2e-ph-1",
@@ -18659,104 +16310,6 @@
 "x": "The main difference between psychological and physical dependence is the withdrawal symptoms."
 },
 {
-"id": "f2e-ph-48",
-"lec": "phar-34",
-"src": "final",
-"q": "Regarding the Dose-Response curve below Drug A is a full agonist, what is the type of antagonism caused by adding Drug B to drug A?",
-"tag": "End & Final 43",
-"o": [
-{
-"l": "A",
-"t": "Competitive antagonist."
-},
-{
-"l": "B",
-"t": "Non-competitive antagonist"
-},
-{
-"l": "C",
-"t": "chemical antagonist"
-},
-{
-"l": "D",
-"t": "Irreversible antagonist."
-}
-],
-"a": "A",
-"x": "A competitive antagonist binds the same receptor site as the agonist reversibly, so it shifts the dose-response curve to the right while the maximal response stays the same.",
-"pics": [
-"img/ef_ph_48.webp"
-]
-},
-{
-"id": "f2e-ph-49",
-"lec": "phar-34",
-"src": "final",
-"q": "Regarding the Dose-Response curve below, what is the most potent drug?",
-"tag": "End & Final 43",
-"o": [
-{
-"l": "A",
-"t": "A"
-},
-{
-"l": "B",
-"t": "B."
-},
-{
-"l": "C",
-"t": "C."
-},
-{
-"l": "D",
-"t": "D."
-},
-{
-"l": "E",
-"t": "C & D"
-}
-],
-"a": "A",
-"x": "Potency is the dose required to produce a specified effect, measured by EC50, so the drug with the lowest EC50 (the curve furthest to the left) is the most potent.",
-"pics": [
-"img/ef_ph_49.webp"
-]
-},
-{
-"id": "f2e-ph-50",
-"lec": "phar-34",
-"src": "final",
-"q": "Regarding the Dose-Response curve below Drug A is a full agonist, what is the type of antagonism caused by adding Drug B to drug A?",
-"tag": "End & Final 43",
-"o": [
-{
-"l": "A",
-"t": "Competitive antagonist."
-},
-{
-"l": "B",
-"t": "Non-competitive antagonist."
-},
-{
-"l": "C",
-"t": "Physiological antagonist."
-},
-{
-"l": "D",
-"t": "Chemical antagonist."
-},
-{
-"l": "E",
-"t": "None of the above."
-}
-],
-"a": "B",
-"x": "A non-competitive antagonist binds to an allosteric site, so it reduces the maximal response (Emax) instead of shifting the curve to the right.",
-"pics": [
-"img/ef_ph_50.webp"
-]
-},
-{
 "id": "f2e-ph-52",
 "lec": "phar-34",
 "src": "final",
@@ -18785,39 +16338,6 @@
 ],
 "a": "C",
 "x": "The therapeutic index is the ratio LD50/ED50 and is a rough index of drug safety; it must be greater than 1."
-},
-{
-"id": "f2e-ph-53",
-"lec": "phar-34",
-"src": "final",
-"q": "According to this figure; Drug C is a/an:",
-"o": [
-{
-"l": "A",
-"t": "full agonist"
-},
-{
-"l": "B",
-"t": "partial agonist"
-},
-{
-"l": "C",
-"t": "inverse agonist"
-},
-{
-"l": "D",
-"t": "antagonist"
-},
-{
-"l": "E",
-"t": "inverse antagonist"
-}
-],
-"a": "D",
-"x": "Drug C produces no intrinsic response of its own (flat curve), identifying it as an antagonist.",
-"pics": [
-"img/ef_ph_53.webp"
-]
 },
 {
 "id": "f2e-ph-54",
@@ -19024,39 +16544,6 @@
 ],
 "a": "C",
 "x": "A competitive antagonist shifts the agonist's dose-response curve parallel to the right without lowering Emax, because excess agonist can overcome the block."
-},
-{
-"id": "f2e-ph-62",
-"lec": "phar-34",
-"src": "final",
-"q": "The data presented in the figure below show that:",
-"o": [
-{
-"l": "A",
-"t": "Drugs A and B have equal efficacy"
-},
-{
-"l": "B",
-"t": "Drug B and C have equal efficacy"
-},
-{
-"l": "C",
-"t": "Drug B is a partial agonist"
-},
-{
-"l": "D",
-"t": "Drugs A and B have equal potency"
-},
-{
-"l": "E",
-"t": "Drugs A and C have the same affinity and efficacy"
-}
-],
-"a": "A",
-"x": "The two curves reach the same maximum height, so drugs A and B have equal efficacy.",
-"pics": [
-"img/ef_ph_62.webp"
-]
 },
 {
 "id": "f2e-ph-64",
@@ -22602,12 +20089,7 @@
 "Aqueous liquid forms: Solutions (clear homogenous mixture), Syrups (sugar-based aqueous solutions), Suspensions (undissolved solid particles dispersed in liquid — shake before use, e.g., antibiotics), Emulsions (oily substance forming fat globules in solvent — shake before use), Decoctions (boiling dried plants in water), Infusions (soaking dried plants in cold/boiling water)",
 "Alcoholic liquid forms: Tinctures (drug extracted with alcohol), Spirits (volatile chemicals dissolved in alcohol), Elixirs (sweetened alcoholic or hydroalcoholic solution)"
 ],
-"x": "The solvent is the difference. Aqueous forms use water: solutions are clear and homogeneous, syrups are sugar-based, suspensions hold undissolved solid particles and emulsions hold oily globules - and both of those must be shaken because they separate - plus decoctions by boiling the plant and infusions by soaking it. Alcoholic forms are tinctures (drug extracted with alcohol), spirits (volatile chemicals in alcohol) and elixirs (sweetened alcoholic or hydroalcoholic solution).",
-"pics": [
-"img/ph2_p03_liq1.webp",
-"img/ph2_p03_liq2.webp",
-"img/ph2_p03_liq3.webp"
-]
+"x": "The solvent is the difference. Aqueous forms use water: solutions are clear and homogeneous, syrups are sugar-based, suspensions hold undissolved solid particles and emulsions hold oily globules - and both of those must be shaken because they separate - plus decoctions by boiling the plant and infusions by soaking it. Alcoholic forms are tinctures (drug extracted with alcohol), spirits (volatile chemicals in alcohol) and elixirs (sweetened alcoholic or hydroalcoholic solution)."
 },
 {
 "id": "f2p-phar-6",
@@ -22623,12 +20105,7 @@
 "Capsules: Hard gelatin (powdered drug), Soft gelatin (liquid solution), Sustained-release capsules (spansules)",
 "Pills: Shaped into balls or ovals, easy to swallow, may be coated"
 ],
-"x": "Unshaped powders are either dispensed in paper packets (effervescent granules for oral use) or in bulk (talc applied to the skin); shaped forms are tablets, capsules and pills. The tablets are classified by what the coating does to them: sugar coating improves taste and odour, enteric coating resists gastric secretion and releases in the intestine, effervescent dissolves in water first, chewable is for those who cannot swallow, sublingual/buccal dissolves slowly in the mouth, and sustained release covers drug particles with envelopes of different dissociation rates - with the risk of dose dumping if the form fails.",
-"pics": [
-"img/ph2_p04_tabs1.webp",
-"img/ph2_p04_tabs2.webp",
-"img/ph2_p05_caps.webp"
-]
+"x": "Unshaped powders are either dispensed in paper packets (effervescent granules for oral use) or in bulk (talc applied to the skin); shaped forms are tablets, capsules and pills. The tablets are classified by what the coating does to them: sugar coating improves taste and odour, enteric coating resists gastric secretion and releases in the intestine, effervescent dissolves in water first, chewable is for those who cannot swallow, sublingual/buccal dissolves slowly in the mouth, and sustained release covers drug particles with envelopes of different dissociation rates - with the risk of dose dumping if the form fails."
 },
 {
 "id": "f2p-phar-5",
@@ -22642,10 +20119,7 @@
 "Ointment: Active drug in a fatty base, greasy, immiscible with water, used for DRY lesions",
 "Cream: Less greasy, miscible with water, suitable for OOZING lesions"
 ],
-"x": "Water decides the choice: ointment is a fatty, greasy base that is immiscible with water, so it is used for dry lesions; cream is less greasy and miscible with water, so it suits oozing lesions. The file marks this comparison as one that always comes.",
-"pics": [
-"img/ph2_p05_ointment_cream.webp"
-]
+"x": "Water decides the choice: ointment is a fatty, greasy base that is immiscible with water, so it is used for dry lesions; cream is less greasy and miscible with water, so it suits oozing lesions. The file marks this comparison as one that always comes."
 },
 {
 "id": "f2p-phar-7",
@@ -22659,12 +20133,7 @@
 "Semi-solid: Suppositories (waxy solid at room temp, dissolve in rectum or vagina), Ointments, Creams, Liniments (oily, soapy, or alcoholic base), Gels (colloidal preparation)",
 "Gaseous: Gases (e.g., O2), Finely micronized powder (taken by spinhaler), Volatile liquid / Solution aerosol (taken by nebulizer or inhaler)"
 ],
-"x": "Semi-solids: suppositories are waxy solids at room temperature that dissolve in the rectum or vagina, ointments and creams differ by water miscibility, liniments are drug in an oily, soapy or alcoholic base, and gels are colloidal preparations. Gaseous forms: gases such as oxygen, solution aerosols taken by nebulizer or inhaler, and finely micronized powder taken by spinhaler.",
-"pics": [
-"img/ph2_p05_supp.webp",
-"img/ph2_p05_gaseous1.webp",
-"img/ph2_p05_gaseous2.webp"
-]
+"x": "Semi-solids: suppositories are waxy solids at room temperature that dissolve in the rectum or vagina, ointments and creams differ by water miscibility, liniments are drug in an oily, soapy or alcoholic base, and gels are colloidal preparations. Gaseous forms: gases such as oxygen, solution aerosols taken by nebulizer or inhaler, and finely micronized powder taken by spinhaler."
 },
 {
 "id": "f2p-phar-8",
@@ -22679,13 +20148,7 @@
 "Local routes (drug not absorbed/distributed — high local concentration, minimal systemic toxicity): Topical applications (skin, cornea, ear, vagina, nasal mucosa), Local inhalation (β-agonists, corticosteroids), Local injections (intra-articular, perineural infiltration, intrathecal, intra-arterial for angiography contrast or tumor chemotherapy)",
 "Systemic routes (drug absorbed & distributed): Enteral (oral, sublingual, rectal), Parenteral (IV, IM, SC, ID), Systemic inhalation, Transdermal"
 ],
-"x": "The five factors are the drug's own properties, the site where the action is wanted, how fast the response is needed, the patient's condition, and the effect of digestive juices and first-pass metabolism. Local routes (topical, inhalation, some injections) give a high concentration at the site without exposing the rest of the body, so systemic side effects are absent or minimal; the systemic routes are enteral, parenteral, inhalation and transdermal.",
-"pics": [
-"img/ph2_p06_parenteral_forms.webp",
-"img/ph2_p06_topical.webp",
-"img/ph2_p07_local_inhal.webp",
-"img/ph2_p07_local_inj.webp"
-]
+"x": "The five factors are the drug's own properties, the site where the action is wanted, how fast the response is needed, the patient's condition, and the effect of digestive juices and first-pass metabolism. Local routes (topical, inhalation, some injections) give a high concentration at the site without exposing the rest of the body, so systemic side effects are absent or minimal; the systemic routes are enteral, parenteral, inhalation and transdermal."
 },
 {
 "id": "f2p-phar-9",
@@ -22701,11 +20164,7 @@
 "Gastric gavage: Administration of food or medicine into the stomach using a flexible tube",
 "Gastric lavage: Washing of the stomach"
 ],
-"x": "Oral is safe, easy, economic and needs no sterilization, but the delayed onset makes it unsuitable in an emergency, and the drug has to survive the gut: benzylpenicillin is destroyed by gastric HCl and insulin by digestive enzymes, and some drugs undergo extensive first-pass metabolism. Gastric gavage puts food or medicine into the stomach through a flexible tube; gastric lavage washes the stomach out.",
-"pics": [
-"img/ph2_p07_oral.webp",
-"img/ph2_p07_gavage_lavage.webp"
-]
+"x": "Oral is safe, easy, economic and needs no sterilization, but the delayed onset makes it unsuitable in an emergency, and the drug has to survive the gut: benzylpenicillin is destroyed by gastric HCl and insulin by digestive enzymes, and some drugs undergo extensive first-pass metabolism. Gastric gavage puts food or medicine into the stomach through a flexible tube; gastric lavage washes the stomach out."
 },
 {
 "id": "f2p-phar-10",
@@ -22719,10 +20178,7 @@
 "Advantages: Rapid action (abundant blood supply of oral mucosa), patient can spit drug after desired effect is obtained, bypasses liver/first-pass metabolism directly into systemic circulation",
 "Disadvantages: Irritation of mucous membrane; excessive salivation promotes swallowing"
 ],
-"x": "Sublingual and buccal work because the oral mucosa has an abundant blood supply: action is rapid, and the liver is bypassed so drugs with high first-pass metabolism reach the circulation directly. The patient can also spit the tablet out once the effect is obtained; the drawbacks are irritation of the mucosa and excessive salivation that makes them swallow it.",
-"pics": [
-"img/ph2_p07_sublingual.webp"
-]
+"x": "Sublingual and buccal work because the oral mucosa has an abundant blood supply: action is rapid, and the liver is bypassed so drugs with high first-pass metabolism reach the circulation directly. The patient can also spit the tablet out once the effect is obtained; the drawbacks are irritation of the mucosa and excessive salivation that makes them swallow it."
 },
 {
 "id": "f2p-phar-11",
@@ -22737,10 +20193,7 @@
 "Disadvantages: Psychological refusal, rectal inflammation with repeated use, absorption is slow, irregular, and unpredictable",
 "Enema (liquid injected through rectum): (1) Diagnostic (e.g., barium enema), (2) Therapeutic — either evacuant (cleansing) enema or retention enema"
 ],
-"x": "Rectal is chosen to get around the stomach: an irritant drug can be given this way, gastric acid and enzymes are avoided, hepatic first pass is partially avoided, and it works in recurrent vomiting, unconscious or non-cooperative patients. Its limits are psychological refusal, rectal inflammation on repeated use, and absorption that is slow, irregular and unpredictable. An enema is liquid injected through the rectum, either diagnostic (barium) or therapeutic - an evacuant/cleansing enema or a retention enema.",
-"pics": [
-"img/ph2_p08_rectal.webp"
-]
+"x": "Rectal is chosen to get around the stomach: an irritant drug can be given this way, gastric acid and enzymes are avoided, hepatic first pass is partially avoided, and it works in recurrent vomiting, unconscious or non-cooperative patients. Its limits are psychological refusal, rectal inflammation on repeated use, and absorption that is slow, irregular and unpredictable. An enema is liquid injected through the rectum, either diagnostic (barium) or therapeutic - an evacuant/cleansing enema or a retention enema."
 },
 {
 "id": "f2p-phar-12",
@@ -22754,10 +20207,7 @@
 "Advantages: Usable in uncooperative/unconscious/vomiting patients, no interference by food or digestive juices, liver is bypassed, faster and surer action, IV handles irritant drugs, avoids patient compliance problems",
 "Disadvantages: Needs trained person, strict asepsis required, invasive and painful, risk of local tissue injury, drug effects are difficult to reverse, inconvenient for frequent dosing"
 ],
-"x": "Parenteral (IV, IM, SC, ID) is faster and surer, bypasses food, digestive juices and the liver, and can be used in uncooperative, unconscious or vomiting patients, but it needs a trained person and strict asepsis, is invasive and painful, can injure local tissue, and its effects are difficult to reverse.",
-"pics": [
-"img/ph2_p08_parenteral.webp"
-]
+"x": "Parenteral (IV, IM, SC, ID) is faster and surer, bypasses food, digestive juices and the liver, and can be used in uncooperative, unconscious or vomiting patients, but it needs a trained person and strict asepsis, is invasive and painful, can injure local tissue, and its effects are difficult to reverse."
 },
 {
 "id": "f2p-phar-13",
@@ -22774,37 +20224,13 @@
 "ID: Diagnose allergy and give vaccines",
 "Systemic Inhalation — Advantages: Very rapid alveolar absorption (thin extensive surface area + rich blood supply), controlled moment-to-moment adjustment; Disadvantage: Respiratory tract inflammation & increased secretions"
 ],
-"x": "Each route's rule comes from the tissue it goes into: IV is the fastest and most certain and is used in emergencies but cannot take oily substances, and an infusion is a volume over 50 ml; IM takes aqueous or oily solutions in large muscles, allows mild irritants and a maximum of 5 cc, and is avoided in anticoagulated patients because of hematoma; SC is rich in sensory nerves so irritant drugs cannot go there, absorption is slower than IM, only small volumes (insulin, heparin), and it is avoided in shock; ID is for diagnosing allergy and giving vaccines. Systemic inhalation is rapid because the alveolar membrane is thin, extensive and richly supplied with blood and can be adjusted moment to moment, but it inflames the respiratory tract and increases secretions.",
-"pics": [
-"img/ph2_p09_iv.webp",
-"img/ph2_p09_im.webp",
-"img/ph2_p09_sc_id.webp",
-"img/ph2_p09_inhal_sys.webp",
-"img/ph2_p09_inhal_loc.webp"
-]
-},
-{
-"id": "f2p-phar-26",
-"lec": "phar-p2",
-"src": "prac",
-"q": "Identify this systemic route of administration shown in the images.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Route: Transdermal route (transdermal patch — systemic action through intact skin)"
-],
-"x": "The patch is the transdermal route: the drug crosses intact skin to give a systemic effect, which is why it sits with the systemic routes rather than with topical treatment.",
-"pics": [
-"img/ph2_p10_transdermal1.webp",
-"img/ph2_p10_transdermal2.webp"
-]
+"x": "Each route's rule comes from the tissue it goes into: IV is the fastest and most certain and is used in emergencies but cannot take oily substances, and an infusion is a volume over 50 ml; IM takes aqueous or oily solutions in large muscles, allows mild irritants and a maximum of 5 cc, and is avoided in anticoagulated patients because of hematoma; SC is rich in sensory nerves so irritant drugs cannot go there, absorption is slower than IM, only small volumes (insulin, heparin), and it is avoided in shock; ID is for diagnosing allergy and giving vaccines. Systemic inhalation is rapid because the alveolar membrane is thin, extensive and richly supplied with blood and can be adjusted moment to moment, but it inflames the respiratory tract and increases secretions."
 },
 {
 "id": "f2p-phar-14",
 "lec": "phar-p3",
 "src": "prac",
-"q": "Define a prescription and list all 9 parts of a standard prescription (referring to the sample prescription).",
+"q": "Define a prescription and list all 9 parts of a standard prescription.",
 "w": 1,
 "o": [],
 "a": "",
@@ -22820,10 +20246,7 @@
 "8. Refill",
 "9. Physician signature"
 ],
-"x": "A prescription is the physician's message, and its nine parts follow the order the pharmacist reads it in: prescriber information, patient information, the superscription (Recipe / Rx), the inscription with the drug's full name, concentration and dosage form, the subscription with the directions to the pharmacist in Latin or English abbreviations, the transcription with the directions to the patient in Arabic, then substitution, refill and the physician's signature.",
-"pics": [
-"img/ph2_p11_prescription.webp"
-]
+"x": "A prescription is the physician's message, and its nine parts follow the order the pharmacist reads it in: prescriber information, patient information, the superscription (Recipe / Rx), the inscription with the drug's full name, concentration and dosage form, the subscription with the directions to the pharmacist in Latin or English abbreviations, the transcription with the directions to the patient in Arabic, then substitution, refill and the physician's signature."
 },
 {
 "id": "f2p-phar-15",
@@ -22930,27 +20353,7 @@
 "Importance: (1) Efficacy (Emax / maximal response), (2) ED50 (dose giving half-maximal response), (3) Potency (lower dose for 50% effect = more potent), (4) Slope (steep = small dose change gives large effect), (5) Variability (between individuals)",
 "Disadvantage: Cannot be used for all-or-none quantal events (e.g., prevention of convulsions or arrhythmias)"
 ],
-"x": "The graded curve is done on one person or animal, so it shows how the size of the response grows with the dose: Emax gives efficacy, ED50 the dose producing the half-maximal response, potency the amount needed for the same response (a potent drug works at a lower dose), the slope how sharply the response changes with dose, and variability the differences between individuals. Its disadvantage is that it cannot describe an all-or-none effect such as preventing a convulsion.",
-"pics": [
-"img/ph2_p15_graded_drc.webp"
-]
-},
-{
-"id": "f2p-phar-23",
-"lec": "phar-p5",
-"src": "prac",
-"q": "Compare the four drugs (A, B, C, D) in the graded dose-response curve as regards Efficacy and Potency.",
-"w": 1,
-"o": [],
-"a": "",
-"ma": [
-"Efficacy (Emax / height of curve): Drug A = Drug B > Drug C > Drug D (0)",
-"Potency (position to the left / lower EC50): Drug A > Drug C > Drug B > Drug D"
-],
-"x": "Read the curve in two directions: height is efficacy, so A = B > C > D (D has none); horizontal position is potency, and the further left a drug sits the lower the dose that gives the same response, so A > C > B > D.",
-"pics": [
-"img/ph2_p16_4drugs_abcd.webp"
-]
+"x": "The graded curve is done on one person or animal, so it shows how the size of the response grows with the dose: Emax gives efficacy, ED50 the dose producing the half-maximal response, potency the amount needed for the same response (a potent drug works at a lower dose), the slope how sharply the response changes with dose, and variability the differences between individuals. Its disadvantage is that it cannot describe an all-or-none effect such as preventing a convulsion."
 },
 {
 "id": "f2p-phar-22",
@@ -22968,17 +20371,13 @@
 "Protective Index = LD50 (undesirable effect) / ED50 (desirable effect)",
 "Therapeutic Window: Range between minimal therapeutic dose and minimum toxic dose (e.g., theophylline 8–18 mg/L)"
 ],
-"x": "The quantal curve counts the fraction of a population that shows an all-or-none response, so it gives ED50 (50% reach the desired response) and LD50 (50% die). Therapeutic index = LD50/ED50, safety index = LD1/ED99, protective index = LD50 of the undesirable effect / ED50 of the desirable effect, and all of them must be greater than 1. The therapeutic window is the more clinically relevant measure: between the minimum therapeutic dose and the minimum toxic dose, as in theophylline at 8-18 mg/L.",
-"pics": [
-"img/ph2_p16_quantal_drc.webp",
-"img/ph2_p16_ther_window.webp"
-]
+"x": "The quantal curve counts the fraction of a population that shows an all-or-none response, so it gives ED50 (50% reach the desired response) and LD50 (50% die). Therapeutic index = LD50/ED50, safety index = LD1/ED99, protective index = LD50 of the undesirable effect / ED50 of the desirable effect, and all of them must be greater than 1. The therapeutic window is the more clinically relevant measure: between the minimum therapeutic dose and the minimum toxic dose, as in theophylline at 8-18 mg/L."
 },
 {
 "id": "f2p-phar-24",
 "lec": "phar-p5",
 "src": "prac",
-"q": "Define Agonist, Antagonist, Partial Agonist, and Inverse Agonist (with examples) based on the curve.",
+"q": "Define Agonist, Antagonist, Partial Agonist, and Inverse Agonist (with examples).",
 "w": 1,
 "o": [],
 "a": "",
@@ -22988,10 +20387,7 @@
 "Partial agonist: Activates receptor to produce submaximal effect while antagonizing a full agonist (e.g., pindolol, succinylcholine, nalorphine)",
 "Inverse agonist: Activates receptor to produce an effect in the opposite direction to the agonist (e.g., β-carboline at BZD receptors causes insomnia & convulsions vs BZD hypnosis & anticonvulsant effect)"
 ],
-"x": "The four terms say what binding does to the receptor: a full agonist activates it (ACh), an antagonist only occupies it and prevents the agonist (atropine), a partial agonist gives a submaximal effect while antagonising a full agonist (pindolol, succinylcholine, nalorphine), and an inverse agonist produces the opposite effect (B-carboline at benzodiazepine receptors, causing insomnia and convulsions).",
-"pics": [
-"img/ph2_p17_drug_receptor.webp"
-]
+"x": "The four terms say what binding does to the receptor: a full agonist activates it (ACh), an antagonist only occupies it and prevents the agonist (atropine), a partial agonist gives a submaximal effect while antagonising a full agonist (pindolol, succinylcholine, nalorphine), and an inverse agonist produces the opposite effect (B-carboline at benzodiazepine receptors, causing insomnia and convulsions)."
 },
 {
 "id": "f2p-phar-27",
@@ -23016,7 +20412,7 @@
 "id": "f2p-phar-28",
 "lec": "phar-p5",
 "src": "prac",
-"q": "Identify the type of receptor antagonism shown in these curves and state what happens to Emax, ED50 (potency), and curve shift.",
+"q": "An antagonist shifts the agonist’s dose-response curve to the right in parallel. Name the type of antagonism and state what happens to Emax and ED50 (potency).",
 "w": 1,
 "o": [],
 "a": "",
@@ -23026,17 +20422,13 @@
 "Efficacy (Emax / maximum response): Constant (unchanged — full maximal response is still reached at higher agonist dose)",
 "ED50 / Potency: ED50 is increased → potency is decreased"
 ],
-"x": "The curve keeps its height and moves to the right, which is the signature of competitive antagonism: Emax is unchanged because a high enough agonist dose still reaches the full response, while ED50 rises, so potency falls.",
-"pics": [
-"img/ph2_p18_curve_comp1.webp",
-"img/ph2_p18_curve_comp2.webp"
-]
+"x": "The curve keeps its height and moves to the right, which is the signature of competitive antagonism: Emax is unchanged because a high enough agonist dose still reaches the full response, while ED50 rises, so potency falls."
 },
 {
 "id": "f2p-phar-29",
 "lec": "phar-p5",
 "src": "prac",
-"q": "Identify the type of receptor antagonism shown in these curves and state what happens to Emax, ED50, and curve shift.",
+"q": "An antagonist shifts the agonist’s dose-response curve downward. Name the type of antagonism and state what happens to Emax and ED50.",
 "w": 1,
 "o": [],
 "a": "",
@@ -23046,11 +20438,7 @@
 "Efficacy (Emax / maximum response): Decreased (cannot reach original maximum even with high agonist doses)",
 "ED50: Mostly constant"
 ],
-"x": "Here the plateau itself is lower, which is the signature of non-competitive (or irreversible) antagonism: no amount of agonist restores the original maximum, so Emax decreases while ED50 stays roughly the same.",
-"pics": [
-"img/ph2_p18_curve_noncomp1.webp",
-"img/ph2_p18_curve_noncomp2.webp"
-]
+"x": "Here the plateau itself is lower, which is the signature of non-competitive (or irreversible) antagonism: no amount of agonist restores the original maximum, so Emax decreases while ED50 stays roughly the same."
 },
 {
 "id": "f2p-phar-25",
@@ -23066,17 +20454,13 @@
 "Receptors present in isolated intestine: (1) Nicotinic receptors of parasympathetic ganglia, (2) Muscarinic receptors, (3) Adrenergic receptors (α, β)",
 "Experiment 1 tracing: Graded dose-response curve of Acetylcholine (ACh) on isolated rabbit jejunum (increasing doses produce increasing amplitude of contraction)"
 ],
-"x": "The tissue stays viable only with oxygen (carbogen or air), a temperature of 32-37 degrees, Tyrode physiological salt solution, and the Biopac tissue bath. The isolated intestine carries nicotinic receptors of the parasympathetic ganglia, muscarinic receptors and adrenergic (alpha and beta) receptors, which is what makes it the test bed for these drugs.",
-"pics": [
-"img/ph2_p19_biopac.webp",
-"img/ph2_p19_exp1_ach.webp"
-]
+"x": "The tissue stays viable only with oxygen (carbogen or air), a temperature of 32-37 degrees, Tyrode physiological salt solution, and the Biopac tissue bath. The isolated intestine carries nicotinic receptors of the parasympathetic ganglia, muscarinic receptors and adrenergic (alpha and beta) receptors, which is what makes it the test bed for these drugs."
 },
 {
 "id": "f2p-phar-30",
 "lec": "phar-p6",
 "src": "prac",
-"q": "Experiment 2 (Stimulatory Unknown): Analyze this tracing where a stimulatory unknown is tested before and after the blocker (Atropine). What is the unknown?",
+"q": "Experiment 2: a stimulatory unknown contracts the isolated rabbit jejunum, and atropine blocks its effect just as it blocks ACh. What is the unknown?",
 "w": 1,
 "o": [],
 "a": "",
@@ -23085,16 +20469,13 @@
 "Conclusion: Unknown is a Muscarinic receptor stimulant (e.g., Acetylcholine / ACh)",
 "Materials: Rabbit jejunum, Tyrode solution, carbogen/air, 32–37°C, Biopac tissue bath, ACh & atropine"
 ],
-"x": "Atropine blocks muscarinic receptors, so if it abolishes the unknown's contraction the same way it abolishes ACh, the unknown is acting on muscarinic receptors - a muscarinic stimulant such as acetylcholine.",
-"pics": [
-"img/ph2_p20_exp2_musc.webp"
-]
+"x": "Atropine blocks muscarinic receptors, so if it abolishes the unknown's contraction the same way it abolishes ACh, the unknown is acting on muscarinic receptors - a muscarinic stimulant such as acetylcholine."
 },
 {
 "id": "f2p-phar-31",
 "lec": "phar-p6",
 "src": "prac",
-"q": "Experiment 2 (Stimulatory Unknown): Analyze this tracing where a stimulatory unknown still contracts the jejunum after Atropine blocks ACh. What is the unknown?",
+"q": "Experiment 2: a stimulatory unknown still contracts the isolated rabbit jejunum after atropine has blocked ACh. What is the unknown?",
 "w": 1,
 "o": [],
 "a": "",
@@ -23102,68 +20483,49 @@
 "Result: ACh is blocked by atropine, but the unknown STILL produces stimulation (NOT blocked by atropine)",
 "Conclusion: Unknown is a Direct smooth-muscle stimulant (e.g., Barium chloride)"
 ],
-"x": "The unknown still contracts the jejunum after atropine has blocked the muscarinic receptors, so it is not working through them at all; a direct smooth-muscle stimulant such as barium chloride contracts the muscle whatever the receptors are doing.",
-"pics": [
-"img/ph2_p20_exp2_direct.webp",
-"img/ph2_p20_exp2_flow.webp"
-]
+"x": "The unknown still contracts the jejunum after atropine has blocked the muscarinic receptors, so it is not working through them at all; a direct smooth-muscle stimulant such as barium chloride contracts the muscle whatever the receptors are doing."
 },
 {
 "id": "f2p-phar-32",
 "lec": "phar-p6",
 "src": "prac",
-"q": "Experiment 3 (Inhibitory Unknown — Step 1 with Phentolamine): Compare both tracings and conclude the identity of the unknown in each.",
+"q": "Experiment 3: an inhibitory unknown is tested on the isolated rabbit jejunum with phentolamine. What is the unknown if its effect is (A) blocked, (B) not blocked while phenylephrine is blocked?",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Top tracing (blocked by phentolamine): Unknown is an α-receptor stimulant (e.g., Phenylephrine)",
-"Bottom tracing (NOT blocked by phentolamine, while phenylephrine is blocked): Unknown is either a β-stimulant, Combined α & β-stimulant, or Direct spasmolytic drug"
+"A (blocked by phentolamine): Unknown is an α-receptor stimulant (e.g., Phenylephrine)",
+"B (NOT blocked by phentolamine, while phenylephrine is blocked): Unknown is either a β-stimulant, Combined α & β-stimulant, or Direct spasmolytic drug"
 ],
-"x": "Phentolamine blocks alpha receptors: an unknown whose inhibition disappears after phentolamine is an alpha stimulant such as phenylephrine. If the inhibition survives phentolamine, the drug is acting through beta receptors, through both alpha and beta, or directly on the muscle as a spasmolytic such as papaverine.",
-"pics": [
-"img/ph2_p21_exp3_flow1.webp",
-"img/ph2_p21_exp3_alpha.webp",
-"img/ph2_p21_exp3_not_alpha.webp"
-]
+"x": "Phentolamine blocks alpha receptors: an unknown whose inhibition disappears after phentolamine is an alpha stimulant such as phenylephrine. If the inhibition survives phentolamine, the drug is acting through beta receptors, through both alpha and beta, or directly on the muscle as a spasmolytic such as papaverine."
 },
 {
 "id": "f2p-phar-33",
 "lec": "phar-p6",
 "src": "prac",
-"q": "Experiment 3 (Inhibitory Unknown — Step 2 with Propranolol): Compare both tracings and conclude the identity of the unknown in each.",
+"q": "Experiment 3: an inhibitory unknown is tested on the isolated rabbit jejunum with propranolol. What is the unknown if its effect is (A) blocked, (B) not blocked while isoprenaline is blocked?",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Top tracing (blocked by propranolol): Unknown is a β-receptor stimulant (e.g., Isoprenaline / Salbutamol)",
-"Bottom tracing (NOT blocked by propranolol, while isoprenaline is blocked): Unknown is either a Combined α & β-stimulant (adrenaline) or a Direct spasmolytic drug (papaverine)"
+"A (blocked by propranolol): Unknown is a β-receptor stimulant (e.g., Isoprenaline / Salbutamol)",
+"B (NOT blocked by propranolol, while isoprenaline is blocked): Unknown is either a Combined α & β-stimulant (adrenaline) or a Direct spasmolytic drug (papaverine)"
 ],
-"x": "Propranolol blocks beta receptors: inhibition that disappears with propranolol means a beta stimulant such as isoprenaline. If it survives propranolol, the drug is either a combined alpha and beta stimulant (adrenaline) or a direct spasmolytic.",
-"pics": [
-"img/ph2_p21_exp3_flow2.webp",
-"img/ph2_p21_exp3_beta.webp",
-"img/ph2_p21_exp3_not_beta.webp"
-]
+"x": "Propranolol blocks beta receptors: inhibition that disappears with propranolol means a beta stimulant such as isoprenaline. If it survives propranolol, the drug is either a combined alpha and beta stimulant (adrenaline) or a direct spasmolytic."
 },
 {
 "id": "f2p-phar-34",
 "lec": "phar-p6",
 "src": "prac",
-"q": "Experiment 3 (Inhibitory Unknown — Step 3 with BOTH Phentolamine + Propranolol): Compare both tracings and identify each unknown.",
+"q": "Experiment 3: an inhibitory unknown is tested on the isolated rabbit jejunum with phentolamine and propranolol together. What is the unknown if its effect is (A) blocked, (B) not blocked?",
 "w": 1,
 "o": [],
 "a": "",
 "ma": [
-"Top tracing (blocked when BOTH phentolamine + propranolol are added): Unknown is a Combined α & β-receptor stimulant (e.g., Adrenaline)",
-"Bottom tracing (NOT blocked even by BOTH phentolamine + propranolol): Unknown is a Direct spasmolytic drug (e.g., Papaverine)"
+"A (blocked when BOTH phentolamine + propranolol are added): Unknown is a Combined α & β-receptor stimulant (e.g., Adrenaline)",
+"B (NOT blocked even by BOTH phentolamine + propranolol): Unknown is a Direct spasmolytic drug (e.g., Papaverine)"
 ],
-"x": "With phentolamine and propranolol both present, alpha and beta receptors are blocked, so an unknown that still inhibits the muscle cannot be acting on either receptor and must be a direct spasmolytic such as papaverine. The one that loses its effect only when both blockers are present was stimulating both receptor types, which is adrenaline.",
-"pics": [
-"img/ph2_p22_exp3_flow3.webp",
-"img/ph2_p22_exp3_combined.webp",
-"img/ph2_p22_exp3_direct.webp"
-]
+"x": "With phentolamine and propranolol both present, alpha and beta receptors are blocked, so an unknown that still inhibits the muscle cannot be acting on either receptor and must be a direct spasmolytic such as papaverine. The one that loses its effect only when both blockers are present was stimulating both receptor types, which is adrenaline."
 }
 ]
 }

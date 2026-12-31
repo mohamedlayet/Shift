@@ -24,7 +24,7 @@ Progress is saved in the browser's localStorage (`mmr-v3`), so it stays on each 
 `src/6b-plates.js` ray-traces the 3D plates (WebGL2, no library; older devices see the real photo). What grows on them is the real photo, flattened into `img/3d/` by `tools/plates.py` (needs numpy and Pillow). `src/6c-lab.js` holds the 16 plate stations (and the questions about tubes and tests, used in the written part), all from the college Micro practical revision.
 
 ## Practical exam
-`src/6e-osce.js`: stations (plates and microscopes, two open questions each, 1:45 by default, then Shift) followed by a written part.
+`src/6e-osce.js`: the college's official practical exam (`FMT`): 11 lab stations (two written questions each, 1:45 by default, then Shift) and 31 electronic ones, marked out of 52.5. Question pictures come only from the college's PDFs (`tools/own_pics.py`); parked questions are in `data/held_pictures.json`.
 
 ## Microscope
 `src/6d-scope.js` shows the Patho and Para practical slide photos behind an eyepiece (move, focus, power). Answers are saved on the matching bank questions.
