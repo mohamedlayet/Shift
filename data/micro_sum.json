@@ -78,6 +78,12 @@
         "Determines cell target applicability"
        ],
        [
+        "<b>Cell Wall</b>",
+        "Peptidoglycan cell wall present",
+        "No peptidoglycan",
+        "Peptidoglycan is found only in bacteria → target of Penicillins and Cephalosporins"
+       ],
+       [
         "<b>Nuclear Structure</b>",
         "No nuclear membrane, no nucleoli (Nucleoid region)",
         "True double membrane-bound nucleus with nucleoli",
@@ -156,6 +162,11 @@
       "items": [
        {
         "mk": "•",
+        "h": "Gram-Positive Cocci (e.g., Staphylococcus, Streptococcus)",
+        "lv": 0
+       },
+       {
+        "mk": "•",
         "h": "Gram-Positive Bacilli (e.g., Bacillus, Clostridium)",
         "lv": 0
        },
@@ -211,6 +222,16 @@
        {
         "mk": "•",
         "h": "<b>Spatial Arrangements (Determined by the Plane of Cell Division)</b>:",
+        "lv": 0
+       },
+       {
+        "mk": "•",
+        "h": "Pairs: Pneumococci.",
+        "lv": 0
+       },
+       {
+        "mk": "•",
+        "h": "Chains: Streptococci.",
         "lv": 0
        },
        {
@@ -324,7 +345,7 @@
        },
        {
         "mk": "•",
-        "h": "<b>Chemical Composition</b>: <b>Polysaccharide </b>in almost all capsulated bacteria.",
+        "h": "<b>Chemical Composition</b>: <b>Polysaccharide </b>in capsulated bacteria, <b>except Bacillus anthracis = Polypeptide</b>.",
         "lv": 0
        }
       ]
@@ -440,6 +461,12 @@
         "<b>Clinical / Pathological Impact</b>"
        ],
        [
+        "<b>Peptidoglycan Layer</b>",
+        "<b>Thick</b>: 50% of the cell wall (40 layers)",
+        "<b>Thin</b>: 5–10% of the cell wall (2 layers)",
+        "Gives the bacteria its shape; target of Penicillins"
+       ],
+       [
         "<b>Teichoic Acid &amp; Lipoteichoic Acid</b>",
         "Present (anchored to peptidoglycan or membrane)",
         "Completely Absent",
@@ -550,11 +577,6 @@
         "mk": "•",
         "h": "Detailed biochemical biosynthesis pathways of teichoic acids were skipped by the doctor.",
         "lv": 0
-       },
-       {
-        "mk": "•",
-        "h": "<b>Exam Requirements &amp; Format Instructions</b>:",
-        "lv": 0
        }
       ]
      },
@@ -624,6 +646,11 @@
        {
         "mk": "•",
         "h": "<b>Exam Alerts &amp; Exceptions (خلي بالك جداً!)</b>:",
+        "lv": 0
+       },
+       {
+        "mk": "•",
+        "h": "<b>Capsule</b>: Polysaccharide, except Bacillus anthracis = <b>Polypeptide</b>.",
         "lv": 0
        },
        {
@@ -732,7 +759,7 @@
      {
       "t": "alert",
       "tag": "",
-      "h": "الدكتور أكد في التسجيل الصوتي على سؤالين امتحانات مشهورين جداً! نركز هنا جداً: 1. إيه هو الـ Phase اللي بيشتغل فيه المضاد الحيوي بأعلى كفاءة؟ الإجابة: <b>Log Phase</b> (Logarithmic Phase). 2. أورام الـ Spores بتظهر في أنهي Phase من الـ Growth؟ الإجابة Curve: <b>Stationary Phase</b> لأن في المرحلة دي بيبدأ ينقص الـ Nutrients وتزيد الـ Toxins فالكتيريا تلجأ للـ Sporulation (ربط دايماً الـ <b>S</b>pores بالـ <b>S</b>tationary phase!)."
+      "h": "الدكتور أكد في التسجيل الصوتي على سؤالين امتحانات مشهورين جداً! نركز هنا جداً: 1. إيه هو الـ Phase اللي بيشتغل فيه المضاد الحيوي بأعلى كفاءة؟ الإجابة: <b>Log Phase</b> (Logarithmic Phase). 2. الـ Spores بتظهر في أنهي Phase من الـ Growth Curve؟ الإجابة: <b>Stationary Phase</b> لأن في المرحلة دي بيبدأ ينقص الـ Nutrients وتزيد الـ Toxins فالبكتيريا تلجأ للـ Sporulation (ربط دايماً الـ <b>S</b>pores بالـ <b>S</b>tationary phase!)."
      },
      {
       "t": "h3",
@@ -928,6 +955,11 @@
         "mk": "2.",
         "h": "<b>Lysogenic (Temperate) Phage</b>:",
         "lv": 0
+       },
+       {
+        "mk": "•",
+        "h": "Does not lyse the cell. Its DNA integrates with the bacterial chromosome and passes to daughter cells as the bacteria divide.",
+        "lv": 1
        }
       ]
      },
@@ -1001,6 +1033,13 @@
         "Uptake of capsular genes by Streptococcus pneumoniae"
        ],
        [
+        "<b>2. Conjugation</b>",
+        "F⁺ cell: contains the F-plasmid with the <b>tra genes</b>",
+        "<b>Sex Pilus</b> bridging the two cells",
+        "Plasmid or part of the chromosome",
+        "Ends with two F⁺ cells if the plasmid is transferred; can spread drug resistance"
+       ],
+       [
         "<b>3. Transduction</b>",
         "Infected bacterial cell lysed by phage",
         "<b>Bacteriophage (Bacterial Virus)</b> vector",
@@ -1030,11 +1069,6 @@
        {
         "mk": "•",
         "h": "Transposon recombination enzyme structures (resolvase, transposase active sites) were skipped by the doctor.",
-        "lv": 0
-       },
-       {
-        "mk": "•",
-        "h": "<b>Exam Requirements &amp; Format Instructions</b>:",
         "lv": 0
        }
       ]
@@ -1091,6 +1125,11 @@
        {
         "mk": "•",
         "h": "<b>Conjugation</b>: Transfer via <b>Sex Pilus </b>(F⁺ donor to F⁻ recipient).",
+        "lv": 0
+       },
+       {
+        "mk": "•",
+        "h": "<b>Transduction</b>: Transfer via <b>Bacteriophage</b>.",
         "lv": 0
        }
       ]
@@ -1340,6 +1379,11 @@
         "<b>Potency &amp; Toxicity</b>",
         "Extremely potent in minute doses",
         "Moderately toxic in higher doses"
+       ],
+       [
+        "<b>Toxoid</b>",
+        "Exotoxin treated with <b>formalin</b> loses its toxicity but keeps its immunogenicity → used for vaccination",
+        "—"
        ]
       ]
      },
@@ -1445,7 +1489,7 @@
        {
         "n": "2",
         "h": "Cell Membrane Disruption",
-        "b": "Polymyxin / Colistin"
+        "b": "Alters membrane function"
        },
        {
         "n": "3",
@@ -1455,7 +1499,7 @@
        {
         "n": "4",
         "h": "Nucleic Acid Synthesis",
-        "b": "DNA / RNA Gyrase"
+        "b": "DNA enzyme (Cipro)"
        },
        {
         "n": "5",
@@ -1478,6 +1522,30 @@
         "<b>Selective Toxicity Basis</b>"
        ],
        [
+        "<b>1. Cell Wall Synthesis Inhibition</b>",
+        "Inhibits peptidoglycan synthesis",
+        "β-Lactams: <b>Penicillin</b>. Non-β-Lactams: <b>Vancomycin</b>.",
+        "Peptidoglycan is found only in bacteria."
+       ],
+       [
+        "<b>2. Cell Membrane Function Inhibition</b>",
+        "Alters cell membrane function",
+        "—",
+        "—"
+       ],
+       [
+        "<b>3. Protein Synthesis Inhibition</b>",
+        "Acts on the bacterial ribosome",
+        "<b>Chloramphenicol, Aminoglycosides</b>",
+        "Bacterial ribosome is 70S; human is 80S."
+       ],
+       [
+        "<b>4. Nucleic Acid Synthesis Inhibition</b>",
+        "Inhibits the DNA synthesis enzyme",
+        "<b>Ciprofloxacin</b>",
+        "—"
+       ],
+       [
         "<b>5. Competitive Inhibition of Metabolic Pathways</b>",
         "Competitive inhibition of folic acid pathway",
         "<b>Sulfonamides</b> (competes with para- aminobenzoic acid / PABA).",
@@ -1496,6 +1564,11 @@
      {
       "t": "list",
       "items": [
+       {
+        "mk": "1.",
+        "h": "<b>Enzymatic Inactivation</b>: Bacteria produce enzymes that inactivate the drug (e.g., β-lactamase destroying Penicillin).",
+        "lv": 0
+       },
        {
         "mk": "2.",
         "h": "<b>Decreased Permeability / Entry Block</b>: Loss or modification of outer membrane porin channels, preventing drug entry.",
@@ -1658,7 +1731,32 @@
        },
        {
         "mk": "•",
+        "h": "<b>Exotoxin</b>: Plasmid gene, protein, secreted by living Gram+ or Gram− cells, specific action.",
+        "lv": 1
+       },
+       {
+        "mk": "•",
+        "h": "<b>Endotoxin</b>: Chromosome gene, LPS, part of the Gram− cell wall, released after cell death, non-specific action.",
+        "lv": 1
+       },
+       {
+        "mk": "•",
         "h": "<b>Antibiotic Mechanisms</b>:",
+        "lv": 0
+       },
+       {
+        "mk": "•",
+        "h": "<b>Cell Wall</b>: Penicillin, Vancomycin.",
+        "lv": 0
+       },
+       {
+        "mk": "•",
+        "h": "<b>Protein Synthesis</b>: Chloramphenicol, Aminoglycosides.",
+        "lv": 0
+       },
+       {
+        "mk": "•",
+        "h": "<b>Nucleic Acid</b>: Ciprofloxacin.",
         "lv": 0
        },
        {
@@ -1672,4 +1770,4 @@
    }
   ]
  }
-}
+}

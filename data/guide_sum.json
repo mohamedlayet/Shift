@@ -73,6 +73,26 @@
         "<b>Obligatory Parasite</b>",
         "Cannot exist or complete its lifecycle without a host.",
         "Lice, Plasmodium."
+       ],
+       [
+        "<b>Facultative Parasite</b>",
+        "Lives as a parasite or free-living.",
+        "—"
+       ],
+       [
+        "<b>Specific Parasite</b>",
+        "Affects one specific host.",
+        "—"
+       ],
+       [
+        "<b>Non-specific Parasite</b>",
+        "Host range is not limited to one species, with no marked preference.",
+        "—"
+       ],
+       [
+        "<b>Opportunistic Parasite</b>",
+        "Causes disease only in immunodeficient individuals; no symptoms in immunocompetent ones.",
+        "—"
        ]
       ]
      },
@@ -168,6 +188,11 @@
        {
         "mk": "4.",
         "h": "<b>Sexual Contact</b>: Primarily Trichomonas vaginalis.",
+        "lv": 1
+       },
+       {
+        "mk": "5.",
+        "h": "<b>Vertical Transmission</b>: Mother to fetus.",
         "lv": 1
        },
        {
@@ -673,7 +698,7 @@
      {
       "t": "alert",
       "tag": "Dangerous Complication",
-      "h": "Due to the extremely small size of Heterophyes eggs (30 × 15 µm), they can penetrate the intestinal mucosa, enter mucosal venules, and travel via the systemic circulation to distant organs."
+      "h": "Due to the extremely small size of Heterophyes eggs (30 × 15 µm), they can penetrate the intestinal mucosa, enter mucosal venules, and travel via the systemic circulation to distant organs, causing <b>embolism</b> and <b>cerebral haemorrhage</b>."
      },
      {
       "t": "h3",
@@ -830,6 +855,11 @@
        },
        {
         "mk": "•",
+        "h": "<b>Complication</b>: small eggs enter the blood vessels → embolism and cerebral haemorrhage.",
+        "lv": 0
+       },
+       {
+        "mk": "•",
         "h": "<b>Unique Morphology</b>: Has <b>3 Suckers </b>(Oral, Ventral, Genital/Gonotyl).",
         "lv": 0
        },
@@ -930,6 +960,12 @@
         "<b>Man</b> (and rodents).",
         "Rats, mice (rarely man).",
         "Dogs, cats, occasionally man."
+       ],
+       [
+        "<b>Intermediate Host</b>",
+        "<b>Man himself</b> (no other host needed); sometimes flea and beetle larvae.",
+        "Rat flea larva.",
+        "Dog flea larva and cat flea larva."
        ],
        [
         "<b>Adult Size</b>",
@@ -2044,7 +2080,12 @@
        },
        {
         "mk": "2.",
-        "h": "<b>Rolling &amp; Adhesion (دحرجة والتصاق):</b>",
+        "h": "<b>Rolling &amp; Adhesion (دحرجة والتصاق):</b> Leukocytes roll along the endothelium, then stick to it.",
+        "lv": 0
+       },
+       {
+        "mk": "3.",
+        "h": "<b>Migration (الهجرة):</b> Leukocytes pass through the vessel wall into the tissue (transmigration).",
         "lv": 0
        }
       ]
@@ -2194,6 +2235,31 @@
         "mk": "•",
         "h": "<b>Endarteritis Obliterans:</b> Progressive fibrous thickening of the intima of small arteries leading to luminal narrowing or obliteration.",
         "lv": 0
+       },
+       {
+        "mk": "•",
+        "h": "<b>Granuloma (Chronic Specific Inflammation):</b> Focal accumulation of a large number of modified macrophages (<b>epithelioid cells</b>) with lymphocytes, plasma cells, giant cells and fibroblasts, forming a tumor-like mass.",
+        "lv": 0
+       },
+       {
+        "mk": "•",
+        "h": "Infective: Bacteria (<b>Tuberculosis</b>, Leprosy), Parasites (Schistosomiasis), Fungi (Histoplasmosis, Blastomycosis).",
+        "lv": 1
+       },
+       {
+        "mk": "•",
+        "h": "Non-infective (foreign body granuloma): Berylliosis, Silicosis.",
+        "lv": 1
+       },
+       {
+        "mk": "•",
+        "h": "Unknown / immune: <b>Sarcoidosis</b>.",
+        "lv": 1
+       },
+       {
+        "mk": "•",
+        "h": "Two forms: caseating and non-caseating granuloma.",
+        "lv": 1
        }
       ]
      },
@@ -2231,7 +2297,7 @@
       "items": [
        {
         "mk": "•",
-        "h": "<b>MUST MEMORIZE:</b> The exact chronological 5-step order of the Leukocyte Journey (Margination → Rolling → Adhesion → Transmigration → Chemotaxis → Phagocytosis).",
+        "h": "<b>MUST MEMORIZE:</b> The exact chronological 5-step order of the Leukocyte Journey (Margination → Rolling &amp; Adhesion → Migration → Chemotaxis → Phagocytosis).",
         "lv": 0
        },
        {
@@ -2417,6 +2483,11 @@
         "lv": 0
        },
        {
+        "mk": "•",
+        "h": "<b>Chemical Agents &amp; Drugs:</b> Acids, alkalis, animal and plant poisons, and certain therapeutic drugs.",
+        "lv": 0
+       },
+       {
         "mk": "8.",
         "h": "<b>Immunological Reactions:</b> Autoimmune diseases, anaphylactic reactions.",
         "lv": 0
@@ -2535,6 +2606,11 @@
         "lv": 0
        },
        {
+        "mk": "4.",
+        "h": "Decreased synthesis of <b>apoproteins</b>: CCl4 poisoning and protein malnutrition.",
+        "lv": 0
+       },
+       {
         "mk": "5.",
         "h": "Chronic Alcohol Abuse: Combines increased FFA mobilization, decreased oxidation, and direct hepatotoxicity.",
         "lv": 0
@@ -2593,6 +2669,11 @@
        {
         "mk": "•",
         "h": "<b>Diffuse Fatty Myocardium: </b>Caused by severe bacterial toxemia (e.g., <b>Diphtheria toxin</b>). Entire myocardium shows uniform yellow discoloration and softening.",
+        "lv": 0
+       },
+       {
+        "mk": "•",
+        "h": "<b>Patchy Fatty Myocardium: </b>Caused by moderate prolonged hypoxia (<b>Anaemia</b>) → <b>Tigered effect</b>.",
         "lv": 0
        }
       ]
@@ -2781,7 +2862,7 @@
      },
      {
       "t": "h4",
-      "h": "6. Gangrenous Necrosis"
+      "h": "5. Gangrenous Necrosis"
      },
      {
       "t": "list",
@@ -3010,6 +3091,11 @@
         "mk": "•",
         "h": "<b>Diphtheria Toxin:</b> Diffuse yellow myocardium.",
         "lv": 0
+       },
+       {
+        "mk": "•",
+        "h": "<b>Anaemia (hypoxia):</b> Patchy → Tigered effect.",
+        "lv": 0
        }
       ]
      },
@@ -3157,6 +3243,11 @@
       "items": [
        {
         "mk": "•",
+        "h": "<b>Definition:</b> Capable of division in response to injury, within limits.",
+        "lv": 0
+       },
+       {
+        "mk": "•",
         "h": "<b>Examples:</b>",
         "lv": 0
        },
@@ -3280,39 +3371,44 @@
         "lv": 0
        },
        {
-        "mk": "2.",
+        "mk": "•",
         "h": "From Pre-existing Vessels: Proteolysis of vessel basement membrane → endothelial cell migration toward VEGF gradient → endothelial proliferation → lumen formation → pericyte recruitment.",
-        "lv": 0
+        "lv": 1
        },
        {
-        "mk": "3.",
+        "mk": "•",
         "h": "From Bone Marrow Endothelial Precursor Cells (EPCs).",
-        "lv": 0
+        "lv": 1
        },
        {
-        "mk": "4.",
+        "mk": "2.",
         "h": "<b>Fibrogenesis (Fibroblast Migration &amp; Collagen Deposition):</b>",
         "lv": 0
        },
        {
-        "mk": "7.",
-        "h": "Fibroblasts deposit proteoglycans and <b>Type III Collagen</b> (thin, flexible, immature fibers).",
-        "lv": 0
+        "mk": "•",
+        "h": "Fibroblasts migrate to the site of injury and proliferate.",
+        "lv": 1
        },
        {
-        "mk": "8.",
+        "mk": "•",
+        "h": "Fibroblasts deposit proteoglycans and <b>Type III Collagen</b> (thin, flexible, immature fibers).",
+        "lv": 1
+       },
+       {
+        "mk": "3.",
         "h": "<b>Maturation &amp; Remodeling:</b>",
         "lv": 0
        },
        {
-        "mk": "9.",
+        "mk": "•",
         "h": "Replacement of Type III collagen by <b>Type I Collagen</b> (thick, strong, mature bundles).",
-        "lv": 0
+        "lv": 1
        },
        {
-        "mk": "10.",
+        "mk": "•",
         "h": "Differentiated <b>Myofibroblasts</b> (expressing alpha-smooth muscle actin) contract the wound.",
-        "lv": 0
+        "lv": 1
        }
       ]
      },
@@ -3482,6 +3578,26 @@
         "mk": "•",
         "h": "Metabolic Diseases: <b>Diabetes Mellitus</b> (microvascular disease, impaired neutrophil function, delayed collagen synthesis).",
         "lv": 0
+       },
+       {
+        "mk": "•",
+        "h": "Endocrine: <b>Cushing syndrome</b>.",
+        "lv": 0
+       },
+       {
+        "mk": "•",
+        "h": "Age: poor healing in old age.",
+        "lv": 0
+       },
+       {
+        "mk": "•",
+        "h": "Nutritional deficiency: proteins, <b>vitamin C</b> (essential for collagen), <b>vitamin D</b> (essential for bone formation) and <b>zinc</b>.",
+        "lv": 0
+       },
+       {
+        "mk": "•",
+        "h": "Drugs: <b>Corticosteroids</b>.",
+        "lv": 0
        }
       ]
      },
@@ -3575,11 +3691,6 @@
         "mk": "•",
         "h": "<b>MUST MEMORIZE: Hypertrophic Scar </b>(within wound borders) vs. <b>Keloid</b> (extends beyond wound borders).",
         "lv": 0
-       },
-       {
-        "mk": "•",
-        "h": "<b>Diagrams &amp; Identification Requirements:</b>",
-        "lv": 0
        }
       ]
      }
@@ -3603,6 +3714,11 @@
        },
        {
         "mk": "•",
+        "h": "<b>Stable (Divide in response to injury):</b> Liver, Kidney, Fibroblasts, Smooth muscle.",
+        "lv": 0
+       },
+       {
+        "mk": "•",
         "h": "<b>Permanent (No Division → SCAR ONLY):</b> Neurons (Brain), Cardiac Myocytes (Heart), Skeletal Muscle.",
         "lv": 0
        }
@@ -3615,6 +3731,11 @@
      {
       "t": "list",
       "items": [
+       {
+        "mk": "•",
+        "h": "<b>Granulation Tissue:</b> Moist, red, granular; many thin-walled new capillaries, active plump fibroblasts, scanty Type III Collagen.",
+        "lv": 0
+       },
        {
         "mk": "•",
         "h": "<b>Mature Scar:</b> Gray-white, avascular, resting fibrocytes, dense Type I Collagen.",
@@ -3898,7 +4019,7 @@
        },
        {
         "mk": "•",
-        "h": "<b>Clinical Presentation:</b> Unlike mild dysplasia (found incidentally on biopsy), Carcinoma in Situ can form gross visible mucosal lesions:",
+        "h": "<b>Clinical Presentation:</b> Difficult to detect grossly; some cases cause a thick indurated patch.",
         "lv": 0
        },
        {
@@ -4182,4 +4303,4 @@
    }
   ]
  }
-}
+}
