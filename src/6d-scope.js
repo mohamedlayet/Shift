@@ -1,10 +1,14 @@
 /* ---------- microscope: real slide photos behind an eyepiece ----------
    Patho and Para practical slides. Answers count in the same bank questions, so mistakes come back in review. */
-// Patho: the 12 microscopic slides listed at the end of the college's practical revision, with the photos from that file
-const SC_PATH = { 5: ['Acute suppurative appendicitis', 'p05_appendicitis_micro'], 10: ['Granulation tissue', 'p08_gran_micro'], 9: ['Cloudy swelling, kidney', 'p22_cloudy_extra'], 11: ['Fatty change, liver', 'p09_fatty_micro2'], 12: ['Hyaline change, spleen', 'p10_hyalinosis_vessel'],
-  17: ['Squamous cell papilloma', 'p12_papilloma_micro'], 20: ['Tubular adenoma', 'p13_tubular_adenoma'], 19: ['Lipoma', 'p13_lipoma_micro1', 'p13_lipoma_micro2'], 21: ['Leiomyoma', 'p14_leiomyoma_micro'], 24: ['Basal cell carcinoma', 'p17_bcc_micro'], 23: ['Squamous cell carcinoma', 'p17_scc_micro'], 25: ['Adenocarcinoma, colon', 'p18_adeno_micro1'] };
+// Patho: only the slides known to be in the exam. Each has the student's own microscope photo, then the picture in the college file; the answers are the file's own words.
+// key = bank question: [name, pictures, facts]. Add a line here when another slide is known.
+const SC_PATH = {
+  23: ['Squamous cell carcinoma', ['scope_scc', 'pp2_p17_scc_micro'], ['Behavior: Malignant epithelial tumor', 'Site: Skin, mucous membrane, metaplastic squamous epithelium', 'Microscopic: Nests of squamoid cells, keratin pearls, atypia and mitoses']],
+  24: ['Basal cell carcinoma', ['scope_bcc', 'pp2_p17_bcc_micro'], ['Behavior: Locally malignant tumor', 'Site: Arises from the basal layer of the skin', 'Microscopic: Nests of basaloid cells, retraction artefact, epidermal connection, peripheral palisading, atypia and mitoses']],
+  25: ['Adenocarcinoma, colon', ['scope_adeno', 'pp2_p18_adeno_micro1'], ['Behavior: Malignant epithelial tumor', 'Site: Glands, e.g. GIT', 'Microscopic: Malignant glands (anaplasia)']],
+};
 const SCP = {
-  path: Object.keys(SC_PATH).map(k => { const q = QI['f2p-path-' + k], [n, ...pics] = SC_PATH[k]; return { id: q.id, g: k, n, pics: pics.map(p => `img/pp2_${p}.webp`), facts: q.ma.filter(m => /^Microscopic/.test(m)) }; }),
+  path: Object.keys(SC_PATH).map(k => { const [n, pics, facts] = SC_PATH[k]; return { id: 'f2p-path-' + k, g: k, n, pics: pics.map(p => `img/${p}.webp`), facts }; }),
   para: [], // waits for the college's Para practical file
 };
 const SCN = { path: 'Pathology', para: 'Parasitology' };
@@ -18,69 +22,62 @@ function scStart(s, list) {
   }
   SC = { s, L: shuffle(list), i: 0, ans: [] }; go('#/scope/run');
 }
-function scOpts(x, s) {
-  const all = SCP[s], near = shuffle([...new Set(all.filter(y => y.g === x.g).map(y => y.n))]), rest = shuffle([...new Set(all.map(y => y.n))]);
-  return shuffle([x.n, ...[...new Set([...(s === 'para' ? near : []), ...rest])].filter(n => n !== x.n).slice(0, 3)]);
+/* at the microscope: it stands on the bench, you lean in, then the slide fills the round field. Drag moves the slide, the two buttons turn the lens. */
+function eyepiece(el, x, ready) {
+  const box = $('.mic', el), f = $('.mic-f', el), im = $('.mic-f img', el), lean = $('#m-lean', el), G = CALM() ? null : micGL(), tint = SC_TINT[x.g] || [.9, .55, .8];
+  let k = G ? 0 : 1, to = k, yaw = .62, pit = .2, raf = 0, last = 0, still = 0, told = false, z = 1, tx = 0, ty = 0, px = 0, py = 0, pz = 1, slow = 0, held = false;
+  const lim = () => { const R = f.clientWidth * (.7 * z - .5), d = Math.hypot(tx, ty); if (d > R) { tx *= R / d; ty *= R / d; } }; // never past the edge of the photo
+  const put = () => { im.style.transform = `translate(-50%,-50%) translate(${px}px,${py}px) scale(${pz})`; };
+  const inside = () => { box.classList.toggle('in', to === 1 && k > .93); lean.innerHTML = to ? `${ic('eye')} ارفع راسك` : `${ic('eye')} بص في العدسة`; $$('[data-z]', el).forEach(b => b.disabled = !to); if (to === 1 && k > .93 && !told && !lean.disabled) { told = true; if (ready) ready(); } };
+  const loop = t => { raf = 0; const dt = Math.min(50, t - (last || t)); last = t; let go2 = false;
+    if (k !== to) { k = to > k ? Math.min(1, k + dt / 1500) : Math.max(0, k - dt / 1100); go2 = true; still = 0; inside(); }
+    if (G && k < 1 && box.isConnected) { micDraw(G, box.clientWidth, box.clientHeight, k, yaw, pit, tint, go2 || held ? 0 : still); if (go2 || held) { slow = dt > 45 ? slow + 1 : 0; if (slow > 5 && G.q > .5) { G.q *= .75; slow = 0; } } if (still < 12) { still++; go2 = true; } }
+    const c = Math.min(1, dt / 90), dx = tx - px, dy = ty - py, dz = z - pz; if (Math.abs(dx) + Math.abs(dy) > .2 || Math.abs(dz) > .002) { px += dx * c; py += dy * c; pz += dz * c; go2 = true; } else { px = tx; py = ty; pz = z; } put();
+    if (go2) kick(); else last = 0; };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  if (G) { box.prepend(G.cv); }
+  // lean in by itself once the photo is fully there, never onto a half-loaded slide
+  let auto = 0, late = 0, gone = false; const t0 = performance.now(); lean.disabled = true;
+  im.decode().catch(() => {}).then(() => { if (gone) return; lean.disabled = false; const w = Math.max(0, 1300 - (performance.now() - t0));
+    if (G) auto = setTimeout(() => { if (!held) { to = 1; inside(); kick(); } }, w); else inside();
+    late = setTimeout(() => { if (!told) { told = true; if (ready) ready(); } }, w + 2700); }); // the clock starts even if they never lean in
+  lean.hidden = !G; lean.onclick = () => { clearTimeout(auto); to = to ? 0 : 1; inside(); kick(); };
+  $$('[data-z]', el).forEach(b => b.onclick = () => { const n = +b.dataset.z; if (n === z) return; $$('[data-z]', el).forEach(o => o.classList.toggle('on', o === b)); f.classList.remove('turn'); void f.offsetWidth; f.classList.add('turn'); setTimeout(() => { tx *= n / z; ty *= n / z; z = pz = n; lim(); px = tx; py = ty; put(); }, CALM() ? 0 : 210); });
+  let p = null, moved = 0;
+  box.onpointerdown = e => { if (e.target.closest('button')) return; try { box.setPointerCapture(e.pointerId); } catch (q) {} p = [e.clientX, e.clientY]; moved = 0; if (!to || k < .5) { held = true; clearTimeout(auto); } };
+  box.onpointermove = e => { if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; p = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy); if (to && k > .5) { tx += dx; ty += dy; lim(); } else { yaw = Math.max(-2.6, Math.min(2.6, yaw - dx * .009)); pit = Math.max(.02, Math.min(1, pit + dy * .006)); still = 0; } kick(); };
+  box.onpointerup = box.onpointercancel = e => { if (p && moved < 6 && !to && !lean.disabled && e.type === 'pointerup') { to = 1; inside(); } p = null; held = false; still = 0; kick(); };
+  box.onkeydown = e => { const m = { ArrowLeft: [26, 0], ArrowRight: [-26, 0], ArrowUp: [0, 26], ArrowDown: [0, -26] }[e.key]; if (m && to) { e.preventDefault(); tx += m[0]; ty += m[1]; lim(); kick(); } };
+  const ro = new ResizeObserver(() => { still = 0; lim(); kick(); }); ro.observe(box); cleanup.push(() => { ro.disconnect(); cancelAnimationFrame(raf); clearTimeout(auto); clearTimeout(late); gone = true; }); inside(); put(); kick();
 }
-/* eyepiece: drag the slide, turn the focus, change the power */
-function eyepiece(el, x) {
-  const f = $('.eye-f', el), im = $('.eye-f img', el), knob = $('#e-foc', el);
-  const V = { x: 0, y: 0, z: 1, foc: 0, best: 30 + Math.random() * 40, pic: 0 };
-  V.foc = V.best + (Math.random() < .5 ? -1 : 1) * 26; knob.value = V.foc;
-  const put = () => {
-    const m = f.clientWidth * (V.z * 1.22 - .82) / 2; V.x = Math.max(-m, Math.min(m, V.x)); V.y = Math.max(-m, Math.min(m, V.y));
-    const b = Math.max(0, Math.abs(V.foc - V.best) - 2.5) * .24 * Math.sqrt(V.z);
-    im.style.transform = `translate(${V.x}px,${V.y}px) scale(${V.z * 1.22})`; im.style.filter = b ? `blur(${b.toFixed(2)}px)` : 'none'; f.classList.toggle('sharp', !b);
-  };
-  const show = () => { im.src = x.pics[V.pic]; V.x = V.y = 0; put(); };
-  knob.oninput = () => { V.foc = +knob.value; put(); };
-  $$('[data-z]', el).forEach(b => b.onclick = () => { const z = +b.dataset.z; if (z === V.z) return; const k = z / V.z; V.z = z; V.x *= k; V.y *= k; if (!V.done) V.best = Math.max(12, Math.min(88, V.best + (Math.random() < .5 ? -8 : 8))); $$('[data-z]', el).forEach(o => o.classList.toggle('on', o === b)); put(); });
-  const nx = $('#e-pic', el); if (nx) nx.onclick = () => { V.pic = (V.pic + 1) % x.pics.length; show(); };
-  let p = null;
-  f.onpointerdown = e => { try { f.setPointerCapture(e.pointerId); } catch (z) {} p = [e.clientX, e.clientY]; };
-  f.onpointermove = e => { if (!p) return; V.x += e.clientX - p[0]; V.y += e.clientY - p[1]; p = [e.clientX, e.clientY]; put(); };
-  f.onpointerup = f.onpointercancel = () => { p = null; };
-  f.onwheel = e => { e.preventDefault(); V.foc = Math.max(0, Math.min(100, V.foc + Math.sign(e.deltaY) * 2.5)); knob.value = V.foc; put(); };
-  f.onkeydown = e => { const m = { ArrowLeft: [30, 0], ArrowRight: [-30, 0], ArrowUp: [0, 30], ArrowDown: [0, -30] }[e.key]; if (m) { e.preventDefault(); V.x += m[0]; V.y += m[1]; put(); } };
-  const ro = new ResizeObserver(put); ro.observe(f); cleanup.push(() => ro.disconnect()); show();
-  return { sharp() { V.done = true; V.foc = V.best; knob.value = V.foc; put(); } };
-}
-
-const eyeHtml = x => `<div class="card lstage eye"><div class="eye-f" tabindex="0" role="group" aria-label="مجال الرؤية، حرّك السلايد بالأسهم"><img alt="سلايد تحت المايكروسكوب" draggable="false"></div>
-      <div class="eye-t"><label for="e-foc">الفوكس</label><input type="range" class="range" id="e-foc" min="0" max="100" step="0.5"></div>
-      <div class="ltools"><button data-z="1" class="on">قوة صغرى</button><button data-z="1.9">قوة كبرى</button>${x.pics.length > 1 ? `<button id="e-pic" style="margin-inline-start:auto">${ic('review')} صورة تانية</button>` : ''}</div></div>`;
+const SC_TINT = { 23: [.88, .45, .78], 24: [.62, .47, .80], 25: [.90, .52, .86] }; // the colour seen in the eyepiece from outside
+const eyeHtml = x => `<div class="card lstage"><div class="mic" tabindex="0" role="group" aria-label="المايكروسكوب، حرّك السلايد بالأسهم"><div class="mic-v"><div class="mic-f"><img src="${x.pics[0]}" alt="السلايد من العدسة" draggable="false"></div></div></div>
+      <div class="ltools"><button data-z="1" class="on">العدسة الصغرى</button><button data-z="2">العدسة الكبرى</button><button id="m-lean" style="margin-inline-start:auto"></button></div></div>`;
 function vScope(r) {
   if (SOON.includes('para') && SOON.includes('path')) return void view(`<div class="ph"><div><span class="eyebrow">Microscope</span><h1>المايكروسكوب</h1><p>هيتفتح لما نعرف إيه اللي هييجي في البارا والباثو.</p></div></div><div class="grid g2">${['path', 'para'].map(s => `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<h3 style="flex:1">${SCN[s]}</h3><i class="soon">قريباً</i></div></div>`).join('')}</div><a class="btn pri" style="margin-top:16px" href="#/lab">${ic('eye')} أطباق المايكرو 3D</a>`);
   if (r.p[0] === 'run') return SC ? vScRun() : go('#/scope');
-  const card = s => { if (!READY[s]) return `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<div style="flex:1;min-width:0"><h3>${SCN[s]}</h3><p class="li-s">3 محطات في الامتحان، هتتفتح لما ينزل ملف العملي</p></div><i class="soon">قريباً</i></div></div>`; const a = agg(SCP[s].map(x => x.id)), bad = SCP[s].filter(x => ['bad', 'g'].includes(st(x.id))), n = s === 'path' ? new Set(SCP[s].map(x => x.g)).size : SCP[s].length; return `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<div style="flex:1;min-width:0"><h3>${SCN[s]}</h3><p class="li-s">${s === 'path' ? `الـ${n} سلايد اللي في ملف العملي` : `${n} عينة بتيجي تحت المايكروسكوب`}</p></div></div>
+  const card = s => { if (!READY[s]) return `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<div style="flex:1;min-width:0"><h3>${SCN[s]}</h3><p class="li-s">3 محطات في الامتحان، هتتفتح لما ينزل ملف العملي</p></div><i class="soon">قريباً</i></div></div>`; const a = agg(SCP[s].map(x => x.id)), bad = SCP[s].filter(x => ['bad', 'g'].includes(st(x.id))), n = s === 'path' ? new Set(SCP[s].map(x => x.g)).size : SCP[s].length; return `<div class="card sc-card" data-s="${s}"><div class="row" style="gap:12px">${emb(s)}<div style="flex:1;min-width:0"><h3>${SCN[s]}</h3><p class="li-s">${s === 'path' ? `${n} سلايدات نزلت، والباقي قريباً` : `${n} عينة بتيجي تحت المايكروسكوب`}</p></div></div>
     <div class="sc-pics">${shuffle(SCP[s]).slice(0, 3).map(x => `<img src="${x.pics[0]}" alt="" loading="lazy">`).join('')}</div>${stack(a)}<small class="li-s">حليت ${a.done} من ${a.n}</small>
     <div class="lacts"><button class="btn pri" data-sc="${s}">${ic('play')} ابدأ · ${n} ${n <= 10 ? 'سلايدات' : 'سلايد'}</button>${bad.length ? `<button class="btn" data-scb="${s}">${ic('mist')} الغلط (${bad.length})</button>` : ''}</div></div>`; };
-  const m = labSet(), el = view(`<div class="ph"><div><span class="eyebrow">Microscope</span><h1>المايكروسكوب</h1><p>صور السلايدات اللي في ملف العملي بتاعك من ورا العدسة. حرّك السلايد، ظبط الفوكس، غيّر القوة، وقول دي إيه.</p></div></div>
-    <div class="row" style="margin-bottom:14px"><div class="seg" id="lm"><button data-m="pick" class="${m === 'pick' ? 'on' : ''}">اختيارات</button><button data-m="say" class="${m === 'say' ? 'on' : ''}">من دماغي</button></div></div><div class="grid g2">${card('path')}${card('para')}</div>`);
-  $$('#lm button', el).forEach(b => b.onclick = () => { S.set.labm = b.dataset.m; save(); $$('#lm button', el).forEach(x => x.classList.toggle('on', x === b)); });
+  const el = view(`<div class="ph"><div><span class="eyebrow">Microscope</span><h1>المايكروسكوب</h1><p>السلايدات اللي نزلت لحد دلوقتي، متصورة من المايكروسكوب نفسه ومعاها صورة الملف. اكتب إجابتك زي الامتحان، وبعدين قارنها بإجابة الملف. اسحب السلايد وغيّر العدسة زي المعمل.</p></div></div>
+    <div class="grid g2">${card('path')}${card('para')}</div>`);
   $$('[data-sc]', el).forEach(b => b.onclick = () => scStart(b.dataset.sc)); $$('[data-scb]', el).forEach(b => b.onclick = () => scStart(b.dataset.scb, SCP[b.dataset.scb].filter(x => ['bad', 'g'].includes(st(x.id)))));
 }
-function vScRun() {
+function vScRun() { // written, like the exam: answer, see the file's answer, mark yourself
   const T = SC; if (T.i >= T.L.length) return vScEnd();
-  const x = T.L[T.i], mode = labSet(), o = scOpts(x, T.s);
+  const x = T.L[T.i], qs = [{ q: T.s === 'path' ? 'What is the diagnosis?' : 'Identify this specimen.', a: x.n }, ...osMore(x.facts)], me = qs.map(() => '');
   const el = view(`<div class="lab" data-s="${T.s}"><div class="ses-top"><button class="btn sm ghost" id="e-quit">${ic('x')} خروج</button><div class="pr"><i style="width:${pct(T.i, T.L.length)}%"></i></div><span class="n">${T.i + 1} / ${T.L.length}</span></div>
     <div class="lwrap">${eyeHtml(x)}
     <div class="card lq" id="lq"></div></div></div>`);
-  const E = eyepiece(el, x), box = $('#lq'); $('#e-quit').onclick = () => go('#/scope');
-  let a = null, open = false;
-  const mark = (ok, pick) => { a = { ok, pick }; T.ans[T.i] = a; record(x.id, ok ? 'ok' : 'bad', pick || ''); E.sharp(); paint(); };
+  eyepiece(el, x); const box = $('#lq'); $('#e-quit').onclick = () => go('#/scope');
+  let open = false;
+  const mark = r => { T.ans[T.i] = { ok: r === 'ok' }; record(x.id, r, ''); T.i++; render(); };
   const paint = () => {
-    box.innerHTML = `<p class="qtext">${T.s === 'path' ? 'What is the diagnosis?' : 'Identify this specimen.'}</p>
-      ${mode === 'pick' ? `<div class="opts">${o.map((t, i) => `<button class="opt ${a ? t === x.n ? 'ok' : t === a.pick ? 'bad' : 'dim' : ''}" data-i="${i}" ${a ? 'disabled' : ''}><span class="L">${'ABCD'[i]}</span><span class="tx">${esc(t)}</span></button>`).join('')}</div>`
-        : a || open ? `<div class="model">${esc(x.n)}</div>${a ? '' : `<div class="lacts"><button class="btn" id="l-y" style="color:var(--ok)">${ic('check')} عرفتها</button><button class="btn" id="l-n" style="color:var(--bad)">${ic('x')} معرفتهاش</button></div>`}`
-        : `<p class="li-s">ظبط الفوكس الأول، وبعدين قول الإجابة بصوتك.</p><button class="btn pri" id="l-rev">${ic('eye')} شوف الإجابة</button>`}
-      ${a ? `<div class="lnext"><b style="color:var(--${a.ok ? 'ok' : 'bad'})">${a.ok ? 'صح!' : 'مش دي، بص على السلايد تاني'}</b><button class="btn pri" id="l-nx">${T.i === T.L.length - 1 ? 'خلصت' : 'السلايد الجاي'} ${ic('chevL')}</button></div>${x.facts.length ? `<ul class="sc-f">${x.facts.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}` : ''}`;
-    $$('.opt', box).forEach(b => b.onclick = () => mark(o[b.dataset.i] === x.n, o[b.dataset.i]));
-    const on = (id, f) => { const b = $(id, box); if (b) b.onclick = f; };
-    on('#l-rev', () => { open = true; E.sharp(); paint(); }); on('#l-y', () => mark(true)); on('#l-n', () => mark(false)); on('#l-nx', () => { T.i++; render(); });
+    box.innerHTML = `${qs.map((q, i) => `<label class="osq"><span class="qtext">${i + 1}. ${esc(q.q)}</span>${open ? `${me[i].trim() ? `<p class="sc-me" dir="ltr">You: ${esc(me[i])}</p>` : ''}<div class="model" dir="ltr">${esc(q.a)}</div>` : `<textarea class="wrin" data-q="${i}" dir="ltr" rows="2" placeholder="Write your answer…">${esc(me[i])}</textarea>`}</label>`).join('')}
+      ${open && x.pics[1] ? `<div class="sc-file"><small>صورتها في ملف العملي</small><img src="${x.pics[1]}" alt="صورة الملف"></div>` : ''}${open ? `<p class="li-s" style="margin-top:14px">قارن إجابتك وقيّم نفسك:</p><div class="lacts">${[['ok', 'ok', 'عرفتها'], ['g', 'guess', 'عرفت جزء'], ['bad', 'bad', 'غلط']].map(([v, c, t]) => `<button class="btn" data-g="${v}" style="color:var(--${c})">${t}</button>`).join('')}</div>` : `<button class="btn pri" id="l-rev" style="margin-top:14px">${ic('eye')} شوف الإجابة</button>`}`;
+    $$('[data-q]', box).forEach(t => t.oninput = () => { me[t.dataset.q] = t.value; }); $$('[data-g]', box).forEach(b => b.onclick = () => mark(b.dataset.g)); $$('.sc-file img', box).forEach(i => i.onclick = () => lightbox(i.src));
+    const b = $('#l-rev', box); if (b) b.onclick = () => { open = true; paint(); };
   };
-  const key = e => { if (e.ctrlKey || e.metaKey || e.altKey || $('.ov')) return; const b = /^[1-4]$/.test(e.key) ? $$('.opt', box)[e.key - 1] : e.key === 'Enter' && !/BUTTON|A/.test(document.activeElement.tagName) ? $('#l-nx', box) || $('#l-rev', box) : null; if (b) { e.preventDefault(); b.click(); } };
-  addEventListener('keydown', key); cleanup.push(() => removeEventListener('keydown', key));
   paint();
 }
 function vScEnd() {

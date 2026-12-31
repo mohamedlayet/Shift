@@ -27,7 +27,7 @@ Progress is saved in the browser's localStorage (`mmr-v3`), so it stays on each 
 `src/6e-osce.js`: the college's official practical exam (`FMT`): 11 lab stations (two written questions each, 1:45 by default, then Shift) and 31 electronic ones, marked out of 52.5. Question pictures come only from the college's PDFs (`tools/own_pics.py`); parked questions are in `data/held_pictures.json`.
 
 ## Microscope
-`src/6d-scope.js` shows the Patho and Para practical slide photos behind an eyepiece (move, focus, power). Answers are saved on the matching bank questions.
+`src/6d-scope.js` shows a 3D microscope (`src/6ca-micro3d.js`) and the slide photo in its eyepiece; answers are written. Only slides known to be in the exam are listed (`SC_PATH`). Answers are saved on the matching bank questions.
 
 ## Passcode page
 `python tools/passcode.py` sets a new code and publishes; `--off` opens the site. It hides the site from visitors, but this repository is still public, so it is not real protection.
