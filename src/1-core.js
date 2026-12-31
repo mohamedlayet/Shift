@@ -86,6 +86,7 @@ const I = {
   speaker: '<path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/>', note: '<path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/>',
   timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>', pause: '<path d="M8 5v14M16 5v14"/>', stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
   bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', exam: '<path d="M9 4h6M9 4a2 2 0 0 0-2 2v0H5v15h14V6h-2a2 2 0 0 0-2-2"/><path d="m9 13 2 2 4-4"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', text: '<path d="M4 7V5h16v2M12 5v14M9 19h6"/>',
   print: '<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
   sparkle: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>', bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>', leaf: '<path d="M5 19c0-8.5 5.5-14 15-15-.5 9.5-6.5 15-15 15z"/><path d="M5 19 14 10"/>',
@@ -111,7 +112,7 @@ function shell() {
   <header class="top"><div class="top-in">
     <a class="brand" href="#/" aria-label="Shift!‎"><span class="mark">${LOGO}</span><span><b>Shift!‎</b><small>Foundation 2 · العملي والفاينال</small></span></a>
     <nav class="nav" id="nav"></nav>
-    <div class="tools"><button class="tbtn" id="b-sync" aria-label="زامن أجهزتك">${ic('cloud')}</button><button class="tbtn" id="b-brk" title="استراحة استغفار">${ic('leaf')}</button><button class="tbtn" id="b-search" title="بحث (Ctrl K)">${ic('search')}</button><button class="tbtn" id="b-theme" title="الثيم">${ic('moon')}</button></div>
+    <div class="tools"><button class="tbtn" id="b-sync" aria-label="حسابك">${ic('user')}</button><button class="tbtn" id="b-brk" title="استراحة استغفار">${ic('leaf')}</button><button class="tbtn" id="b-search" title="بحث (Ctrl K)">${ic('search')}</button><button class="tbtn" id="b-theme" title="الثيم">${ic('moon')}</button></div>
   </div><div class="readbar"><i id="rbar"></i></div></header>
   <main id="app"></main>
   <footer class="foot"><span class="mark sm">${LOGO}</span><span class="disp">Shift!‎</span><span>Foundation 2 · ${Q.length} سؤال · ${D.sums.length} ملخص</span><span class="by">Made with <i class="hrt">♥</i> by <b>Mohamed Ellayet</b></span></footer>

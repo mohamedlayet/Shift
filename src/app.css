@@ -1617,3 +1617,15 @@ a.card{transition:transform .35s var(--out),box-shadow .35s var(--out),border-co
 .osd-r{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}.osl{text-align:center;color:var(--muted);font-size:14.5px;margin:6px 0 0}.osl a{display:inline-block;padding:10px 8px;color:var(--crimson);font-weight:700}
 .v3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-bottom:18px}.v3 b{display:block;font:700 34px/1.1 var(--f-en);color:var(--crimson)}.v3 span{font-size:13.5px;color:var(--muted)}
 .fbd{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}.fbd summary{cursor:pointer;font-weight:700;font-size:13.5px;min-height:40px;display:flex;align-items:center;color:var(--ink-2)}.fbd .model{direction:ltr;text-align:left}
+.ac-t{display:flex;width:100%}.ac-t button{flex:1;height:40px}
+.ac-f{width:100%;display:flex;flex-direction:column;gap:6px;text-align:start}.ac-f .sy-e{text-align:center}.ac-f .btn{margin-top:8px}
+.ac-l{font-weight:700;font-size:13.5px;margin-top:4px}
+.ac-f input:not([hidden]){width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--ink);padding:0 14px;font:600 16px var(--f-en)}
+.ac-f input:focus{outline:0;border-color:var(--crimson);box-shadow:0 0 0 4px color-mix(in srgb,var(--crimson) 16%,transparent)}
+.ac-p{position:relative;display:block;direction:ltr}.ac-p input:not([hidden]){padding-right:52px}
+.ac-eye{position:absolute;right:2px;top:2px;width:46px;height:44px;display:grid;place-items:center;color:var(--muted);border-radius:10px}.ac-eye svg{width:20px;height:20px}.ac-eye[aria-pressed=true]{color:var(--crimson)}.ac-eye:focus-visible{outline:2px solid var(--crimson)}
+.ac-d{width:100%;border-top:1px solid var(--line);text-align:center}.ac-d summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13.5px;color:var(--ink-2)}.ac-d>p{font-size:13px;line-height:1.75;margin-bottom:10px}.ac-d[open]{padding-bottom:6px}
+.ac-av{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--crimson);color:#fff;font:800 30px/1 var(--f-en)}
+.sy>.sy-w+.sy-w{margin-top:-4px}
+.modal:has(.sy){max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+@media (max-height:700px){.sy:has(.ac-f) .sy-art{display:none}.sy{gap:9px}}

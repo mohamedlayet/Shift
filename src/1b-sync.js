@@ -67,7 +67,7 @@ async function api(method, code, rev, body) {
     return { s: r.status, j: await r.json().catch(() => ({})) };
   } catch (e) { return { s: 0, j: {} }; } finally { clearTimeout(t); }
 }
-function setSt(s) { SY.st = s; const b = $('#b-sync'); if (b) { b.dataset.st = SY.on ? s : 'off'; b.title = !SY.on ? 'زامن أجهزتك' : s === 'ok' ? 'متزامن' : s === 'err' ? 'مستني النت' : 'بيتزامن…'; } const m = $('#sy-st'); if (m) m.innerHTML = syLine(); }
+function setSt(s) { SY.st = s; const b = $('#b-sync'); if (b) { b.dataset.st = SY.on ? s : 'off'; b.title = !SY.on ? 'اعمل حساب أو ادخل' : s === 'ok' ? 'حسابك · تقدّمك محفوظ' : s === 'err' ? 'مستني النت' : 'بيتحفظ…'; } const m = $('#sy-st'); if (m) m.innerHTML = syLine(); }
 function absorb(rec, j) { // server copy → merge into this device
   const hit = (rec.pend || []).slice().reverse().find(p => (j.data.$p || []).includes(p.id));
   const before = upState(), m = mergeState(hit ? hit.data : rec.base, before, j.data, rec.wipe, TREE_N);
@@ -138,55 +138,124 @@ function syncBoot() {
   setInterval(() => { if (SY.on && !document.hidden) syncNow(true); }, 120000);
 }
 
+/* --- account: a username and password that open the same private code on any device ---
+   The password never leaves the device. Two keys come out of it: one is sent as proof, the other locks the code before it is stored. */
+const TRYK = 'mmr-acc-try';
+const lat = s => String(s).normalize('NFKC').replace(/[\u0660-\u0669\u06F0-\u06F9]/g, d => d.charCodeAt(0) & 15); // Arabic and Latin digits are the same key on different keyboards
+const acName = s => lat(s).replace(/[\u064B-\u065F\u0640]/g, '').trim().toLowerCase().normalize('NFKC').toLowerCase();
+const b64 = u => btoa(String.fromCharCode(...u)), un64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function acKeys(name, pw) {
+  const te = new TextEncoder(), k = await crypto.subtle.importKey('raw', te.encode(lat(pw)), 'PBKDF2', false, ['deriveBits']);
+  const b = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: te.encode('shift:' + name), iterations: 300000 }, k, 512));
+  return { key: [...b.slice(0, 32)].map(x => x.toString(16).padStart(2, '0')).join(''), lock: await crypto.subtle.importKey('raw', b.slice(32), 'AES-GCM', false, ['encrypt', 'decrypt']) };
+}
+const acBox = async (lock, code) => { const iv = crypto.getRandomValues(new Uint8Array(12)); return b64(new Uint8Array([...iv, ...new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, lock, new TextEncoder().encode(code)))])); };
+const acOpen = async (lock, box) => { const u = un64(box); return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, lock, u.slice(12))); };
+async function acApi(body, code) {
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), 20000);
+  try { const r = await fetch(SYNC_URL + '/user', { method: 'POST', cache: 'no-store', signal: ac.signal, body: JSON.stringify(body), headers: Object.assign({ 'Content-Type': 'application/json' }, code ? { Authorization: 'Bearer ' + code } : {}) }); return { s: r.status, j: await r.json().catch(() => ({})) }; } catch (e) { return { s: 0, j: {} }; } finally { clearTimeout(t); }
+}
+const setName = name => { const r = sRec(); if (r) { r.name = name; sPut(r); } };
+const acErr = r => r.j.e === 'taken' ? 'الاسم ده محجوز. لو هو بتاعك ادخل من “عندي حساب”، أو جرّب اسم تاني.' : r.j.e === 'bad' ? 'الاسم أو الباسورد غلط.' : r.j.e === 'wait' ? `محاولات كتير غلط. جرّب تاني بعد ${r.j.m} دقيقة.` : r.s === 429 ? 'استنى دقيقة وجرّب تاني.' : r.s ? 'حصلت مشكلة عندنا. جرّب تاني.' : 'مقدرناش نوصل للنت. جرّب تاني.';
+async function acNew(name, pw) { // '' = done, otherwise what went wrong
+  const rec = sRec(); let tr = null; try { tr = JSON.parse(localStorage.getItem(TRYK)); } catch (e) {}
+  const code = rec ? rec.code : tr && tr.name === name ? tr.code : newCode(); // same code again if the last answer got lost
+  localStorage.setItem(TRYK, JSON.stringify({ name, code }));
+  const k = await acKeys(name, pw), r = await acApi({ op: 'new', name, key: k.key, box: await acBox(k.lock, code) }, code);
+  if (r.j.e === 'has') { setName(r.j.name); return `التقدّم ده عليه حساب بالفعل، اسمه ${r.j.name}.`; }
+  if (r.s !== 200) return acErr(r);
+  if (!rec && await syncStart(code, false) !== 'ok') { sPut({ code, rev: 0, base: null, pend: [], t: 0 }); SY.on = true; setSt('err'); syncSoon(5000); } // the account exists; the progress follows as soon as it can
+  setName(name); localStorage.removeItem(TRYK); return '';
+}
+async function acIn(name, pw) { // → { code } or { err }
+  const k = await acKeys(name, pw), r = await acApi({ op: 'in', name, key: k.key }); if (r.s !== 200) return { err: acErr(r) };
+  try { return { code: await acOpen(k.lock, r.j.box) }; } catch (e) { return { err: 'حصلت مشكلة في فتح الحساب. جرّب تاني.' }; }
+}
+async function acSet(pw) { const rec = sRec(), k = await acKeys(rec.name, pw), r = await acApi({ op: 'set', name: rec.name, key: k.key, box: await acBox(k.lock, rec.code) }, rec.code); return r.s === 200 ? '' : acErr(r); }
+const clearLocal = () => { const st = { theme: S.set.theme, fs: S.set.fs, accent: S.set.accent }, b = blank(); Object.assign(b.set, st); fill(S, clone(b)); SES = null; OS = null; flush(); };
+const hasLocal = () => Object.keys(S.a).length || Object.keys(S.lab || {}).length || (S.osce || []).length || Object.keys(S.note).length;
+const foreign = code => { let o = null; try { o = JSON.parse(localStorage.getItem('mmr-sync-old')); } catch (e) {} return !sRec() && hasLocal() && !(o && o.code === code); }; // progress on this device that isn't part of that account yet
+async function acJoin(code, name, keep) { // keep: add this device's progress to the account
+  const cur = sRec(); if (cur && cur.code === code) { if (name) setName(name); return ''; }
+  const snap = clone(S); if (!keep) { localStorage.setItem('mmr-backup-old', JSON.stringify({ t: now(), s: snap })); clearLocal(); localStorage.removeItem('mmr-sync-old'); }
+  let r = await syncStart(code, true); if (r === 'none' && name) r = await syncStart(code, false); // account made, first upload never arrived
+  if (r !== 'ok') { if (!keep) { fill(S, snap); flush(); } return r === 'none' ? 'الكود ده مش موجود. راجعه حرف حرف.' : 'مقدرناش نوصل للنت. جرّب تاني.'; }
+  if (name) setName(name); return '';
+}
+
 /* --- screens --- */
 const ago = t => { const m = Math.round((now() - t) / 60000); return m < 1 ? 'دلوقتي' : m === 1 ? 'من دقيقة' : m < 60 ? `من ${m} دقيقة` : m < 1440 ? `من ${Math.round(m / 60)} ساعة` : `من ${Math.round(m / 1440)} يوم`; };
-const syLine = () => { const r = sRec() || {}; return SY.st === 'busy' ? '<i class="dot w"></i>بيتزامن…' : SY.st === 'err' ? `<i class="dot e"></i>مش قادر يوصل للنت. تقدّمك محفوظ هنا وهيتزامن لوحده${r.t ? ' · آخر مرة ' + ago(r.t) : ''}` : `<i class="dot k"></i>متزامن · آخر مرة ${r.t ? ago(r.t) : '—'}`; };
-const syMsg = r => r === 'none' ? 'الكود ده مش موجود. راجعه حرف حرف.' : 'مقدرناش نوصل للنت. جرّب تاني.';
-function syncUI() {
+const syLine = () => { const r = sRec() || {}; return SY.st === 'busy' ? '<i class="dot w"></i>بيتحفظ…' : SY.st === 'err' ? `<i class="dot e"></i>مش قادر يوصل للنت. تقدّمك محفوظ هنا وهيترفع لوحده${r.t ? ' · آخر مرة ' + ago(r.t) : ''}` : `<i class="dot k"></i>تقدّمك محفوظ · آخر مرة ${r.t ? ago(r.t) : '—'}`; };
+function syncUI(e, first) {
   if ($('.sy')) return;
   modal('<div class="sy" id="sy"></div>', m => {
-    const box = $('#sy', m); box.parentElement.setAttribute('role', 'dialog'); box.parentElement.setAttribute('aria-label', 'زامن أجهزتك');
+    const box = $('#sy', m); box.parentElement.setAttribute('role', 'dialog'); box.parentElement.setAttribute('aria-label', 'حسابك');
     const art = `<div class="sy-art" aria-hidden="true"><span class="sy-d a"><svg viewBox="0 0 60 44"><rect x="2" y="2" width="56" height="40" rx="6"/><path d="M14 16h22M14 24h30"/></svg></span><svg class="sy-ln" viewBox="0 0 90 30"><path pathLength="100" d="M2 15C25 -4 65 34 88 15"/></svg><span class="sy-d b"><svg viewBox="0 0 30 50"><rect x="2" y="2" width="26" height="46" rx="6"/><path d="M9 14h12M9 22h9"/></svg></span></div>`;
-    const off = () => {
-      box.innerHTML = `${art}<h3>زامن أجهزتك</h3><p class="muted">كود واحد يجمع تقدّمك على الموبايل والتابلت واللاب. من غير إيميل ولا باسورد.</p>
-        <button class="btn pri sy-w" id="sy-new">اعمل كود جديد</button>
-        <div class="sy-or"><span>عندك كود من جهاز تاني؟</span></div>
-        <form id="sy-f" class="sy-f"><input id="sy-in" dir="ltr" placeholder="MMR-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="كود المزامنة"><button class="btn" id="sy-go">اربط</button></form>
-        <p class="sy-e" id="sy-e" role="alert"></p><p class="muted sy-n">لو على الجهاز ده تقدّم، هيتجمع مع تقدّم الكود. مفيش حاجة بتتمسح.</p>`;
-      const busy = b => { $$('button', box).forEach(x => x.disabled = b); box.classList.toggle('wait', b); };
-      const err = r => { busy(false); $('#sy-e').textContent = syMsg(r); };
-      $('#sy-new').onclick = async () => { busy(true); const r = await syncStart(newCode(), false); if (!box.isConnected) return; r === 'ok' ? on(true) : err(r); };
-      $('#sy-f').onsubmit = async e => { e.preventDefault(); const c = syRead($('#sy-in').value); if (!c) return $('#sy-e').textContent = 'الكود 12 حرف ورقم بعد MMR.'; busy(true); const r = await syncStart(c, true); if (!box.isConnected) return; if (r === 'ok') { on(false); toast('الأجهزة اتربطت وتقدّمك اتجمع'); } else err(r); };
+    const alive = () => box.isConnected, busy = b => { $$('button,input', box).forEach(x => x.disabled = b); box.classList.toggle('wait', b); }, err = t => { busy(false); const e = $('#sy-e', box); if (e) e.textContent = t; };
+    const pwF = (id, ac, lb) => `<label class="ac-l" for="${id}">${lb}</label><span class="ac-p"><input id="${id}" type="password" dir="ltr" autocomplete="${ac}" autocapitalize="none" spellcheck="false" maxlength="100"><button type="button" class="ac-eye" aria-label="اظهر الباسورد" aria-pressed="false">${ic('eye')}</button></span>`;
+    const eyes = () => $$('.ac-eye', box).forEach(b => b.onclick = () => { const i = b.previousElementSibling, on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.setAttribute('aria-pressed', on); });
+    const pwBad = (p, n) => p.length < 6 ? 'الباسورد لازم 6 حروف أو أرقام على الأقل.' : lat(p).toLowerCase() === n || /^(.)\1+$/.test(p) || '01234567890'.includes(lat(p)) || '9876543210'.includes(lat(p)) || /^(password|qwerty)/i.test(p) ? 'الباسورد ده سهل يتخمّن. اختار حاجة تانية.' : '';
+    const nameBad = n => /^[\p{L}\p{N}._-]{3,20}$/u.test(n) ? '' : 'اسم المستخدم من 3 لـ 20 حرف أو رقم، من غير مسافات.';
+    const nameF = `<label class="ac-l" for="ac-n">اسم المستخدم</label><input id="ac-n" dir="auto" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24">`;
+    const read = () => ({ n: acName($('#ac-n', box).value), p: $('#ac-pw', box).value });
+    const make = async e => { e.preventDefault(); const { n, p } = read(), bad = nameBad(n) || pwBad(p, n); if (bad) return err(bad); busy(true); $('#sy-e').textContent = ''; const r = await acNew(n, p); if (!alive()) return; if (r) { if ((sRec() || {}).name) { inside(); toast(r); } else err(r); return; } inside(true); };
+    const enter = async (code, name) => { // logged in: what about progress that is already on this device?
+      const done = async keep => { busy(true); const r = await acJoin(code, name, keep); if (!alive()) return; if (r) return err(r); render(); inside(); toast('أهلاً بيك! تقدّمك رجع'); };
+      if (!foreign(code)) return done(true);
+      const n = Object.keys(S.a).length;
+      box.innerHTML = `${art}<h3>على الجهاز ده فيه تقدّم</h3><p class="muted">${n ? `${nq(n)} محلولين هنا` : 'فيه تقدّم متسجل هنا'} ومش مضافين لحسابك. لو إنت اللي حليتهم، ضيفهم. لو حد تاني كان بيستخدم الجهاز، سيبهم.</p><button class="btn pri sy-w" id="ac-y">أيوه بتوعي، ضيفهم</button><button class="btn sy-w" id="ac-x">لأ، هات تقدّم حسابي بس</button><p class="sy-e" id="sy-e" role="alert"></p>`;
+      $('#ac-y').onclick = () => done(true); $('#ac-x').onclick = () => done(false);
     };
-    const on = fresh => {
-      const c = fmtCode(sRec().code);
-      box.innerHTML = `${art}<h3>${fresh ? 'الكود بتاعك جاهز' : 'أجهزتك متزامنة'}</h3><p class="muted">${fresh ? 'افتح الموقع على الجهاز التاني، دوس على علامة السحابة، واكتب الكود ده مرة واحدة.' : 'عشان تضيف جهاز، اكتب الكود ده عليه مرة واحدة.'}</p>
-        <button class="sy-code" id="sy-cp" dir="ltr" aria-label="انسخ الكود"><b>${c}</b></button>
-        <div class="row sy-b"><button class="btn pri" id="sy-cp2">انسخ الكود</button>${navigator.share ? '<button class="btn" id="sy-sh">ابعته</button>' : ''}<button class="btn" id="sy-now">زامن دلوقتي</button></div>
-        <p class="sy-s" id="sy-st">${syLine()}</p>
-        <p class="muted sy-n">الكود زي الباسورد: أي حد معاه يقدر يفتح تقدّمك. احفظه في مكان أمين.</p>
-        <button class="btn ghost sm" id="sy-off">وقّف المزامنة على الجهاز ده</button>`;
-      const cp = () => { const ok = () => { toast('الكود اتنسخ'); $('#sy-cp') && $('#sy-cp').classList.add('ok'); }; navigator.clipboard ? navigator.clipboard.writeText(c).then(ok, () => toast('انسخه بإيدك: ' + c)) : toast('انسخه بإيدك: ' + c); };
-      $('#sy-cp').onclick = $('#sy-cp2').onclick = cp;
-      if ($('#sy-sh')) $('#sy-sh').onclick = () => navigator.share({ text: c }).catch(() => {});
-      $('#sy-now').onclick = () => syncNow(true);
-      $('#sy-off').onclick = () => { syncStop(); off(); toast('المزامنة وقفت. تقدّمك لسه على الجهاز ده.'); };
+    const outside = mode => {
+      const isNew = mode !== 'in';
+      box.innerHTML = `${art}<h3>${isNew ? 'اعمل حسابك' : 'ادخل على حسابك'}</h3><p class="muted">${isNew ? 'مرة واحدة بس، وتقدّمك يمشي معاك على أي جهاز. من غير إيميل.' : 'نفس الاسم والباسورد اللي عملتهم على جهازك التاني.'}</p>
+        <div class="seg ac-t"><button type="button" data-m="new" class="${isNew ? 'on' : ''}" aria-pressed="${isNew}">حساب جديد</button><button type="button" data-m="in" class="${isNew ? '' : 'on'}" aria-pressed="${!isNew}">عندي حساب</button></div>
+        <form id="ac-f" class="ac-f" novalidate>${nameF}${pwF('ac-pw', isNew ? 'new-password' : 'current-password', 'الباسورد')}<p class="sy-e" id="sy-e" role="alert"></p><button class="btn pri sy-w" id="ac-go">${isNew ? 'اعمل الحساب' : 'دخول'}</button></form>
+        ${isNew ? '<p class="muted sy-n">مفيش إيميل نبعتلك عليه الباسورد، فاحفظه كويس. ومتستخدمش باسورد حساب مهم.</p>' : `<details class="ac-d"><summary>نسيت الباسورد، أو معاك كود مزامنة؟</summary><p class="muted">لو فيه جهاز لسه داخل بحسابك، افتح الشاشة دي عليه واعمل باسورد جديد. أو اكتب كود الاسترجاع هنا:</p><form id="sy-f" class="sy-f"><input id="sy-in" dir="ltr" placeholder="MMR-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="كود الاسترجاع"><button class="btn" id="sy-go">ادخل</button></form></details>`}`;
+      eyes(); $$('.ac-t button', box).forEach(b => b.onclick = () => { const n = $('#ac-n').value; outside(b.dataset.m); $('#ac-n').value = n; $('#ac-n').focus(); });
+      $('#ac-f').onsubmit = isNew ? make : async e => { e.preventDefault(); const { n, p } = read(); if (nameBad(n) || !p) return err(nameBad(n) || 'اكتب الباسورد.'); busy(true); $('#sy-e').textContent = ''; const r = await acIn(n, p); if (!alive()) return; if (r.err) return err(r.err); enter(r.code, n); };
+      if (!isNew) $('#sy-f').onsubmit = async e => { e.preventDefault(); const c = syRead($('#sy-in').value); if (!c) return err('الكود 12 حرف ورقم بعد MMR.'); busy(true); const r = await api('GET', c, 0); if (!alive()) return; if (r.s !== 200) return err(r.s === 404 ? 'الكود ده مش موجود. راجعه حرف حرف.' : 'مقدرناش نوصل للنت. جرّب تاني.'); const w = await acApi({ op: 'who' }, c); if (!alive()) return; enter(c, w.j.name || ''); };
     };
-    sRec() ? on(false) : off();
+    const codeD = () => `<details class="ac-d"><summary>كود الاسترجاع</summary><p class="muted">بيدخّلك لو نسيت الباسورد. أي حد معاه الكود يقدر يفتح تقدّمك، فمتبعتوش لحد.</p><button class="sy-code" id="sy-cp" dir="ltr" aria-label="انسخ الكود"><b>${fmtCode(sRec().code)}</b></button></details>`;
+    const codeOn = () => { const c = fmtCode(sRec().code); $('#sy-cp').onclick = () => { const ok = () => { toast('الكود اتنسخ'); $('#sy-cp') && $('#sy-cp').classList.add('ok'); }, no = () => toast('انسخه بإيدك: ' + c); navigator.clipboard ? navigator.clipboard.writeText(c).then(ok, no) : no(); }; };
+    const inside = fresh => {
+      const n = (sRec() || {}).name; if (!sRec()) return outside('in'); if (!n) return upgrade();
+      box.innerHTML = `<span class="ac-av" aria-hidden="true">${esc([...n][0].toUpperCase())}</span><h3 dir="auto">${esc(n)}</h3><p class="muted">${fresh ? 'حسابك جاهز! ادخل بنفس الاسم والباسورد على أي جهاز وهتلاقي تقدّمك.' : 'تقدّمك بيتحفظ لوحده على كل جهاز داخل بحسابك.'}</p><p class="sy-s" id="sy-st">${syLine()}</p>
+        <button class="btn pri sy-w" data-close>${fresh ? 'يلا نذاكر' : 'تمام'}</button>
+        <details class="ac-d"><summary>غيّر الباسورد</summary><form id="ac-c" class="ac-f"><input type="text" autocomplete="username" value="${esc(n)}" hidden>${pwF('ac-np', 'new-password', 'الباسورد الجديد')}<p class="sy-e" id="sy-e" role="alert"></p><button class="btn sy-w">احفظ الباسورد الجديد</button></form></details>${codeD()}
+        <button class="btn ghost sm" id="ac-out">اخرج من الحساب</button>`;
+      eyes(); codeOn(); $('#ac-out').onclick = leave;
+      $('#ac-c').onsubmit = async e => { e.preventDefault(); const p = $('#ac-np').value, bad = pwBad(p, n); if (bad) return err(bad); busy(true); const r = await acSet(p); if (!alive()) return; if (r) return err(r); inside(); toast('الباسورد اتغيّر'); };
+    };
+    const upgrade = () => { // synced with a code from before accounts
+      box.innerHTML = `${art}<h3>اعمل اسم وباسورد بدل الكود</h3><p class="muted">تقدّمك زي ما هو. بس بعد كده تدخل من أي جهاز باسم وباسورد، من غير كود.</p>
+        <form id="ac-f" class="ac-f" novalidate>${nameF}${pwF('ac-pw', 'new-password', 'الباسورد')}<p class="sy-e" id="sy-e" role="alert"></p><button class="btn pri sy-w">اعمل الحساب</button></form><p class="sy-s" id="sy-st">${syLine()}</p>${codeD()}<button class="btn ghost sm" id="ac-out">وقّف الحفظ على الجهاز ده</button>`;
+      eyes(); codeOn(); $('#ac-f').onsubmit = make; $('#ac-out').onclick = leave;
+      acApi({ op: 'who' }, sRec().code).then(r => { if (r.j.name && sRec() && !sRec().name) { setName(r.j.name); if (alive() && $('#ac-f') && !$('#ac-n').value && !$('#ac-pw').value) inside(); } }); // the account may have been made on another device
+    };
+    const leave = async () => {
+      busy(true); const ok = await syncNow(true) === 'ok', n = (sRec() || {}).name; if (!alive()) return; box.classList.remove('wait');
+      box.innerHTML = `<h3>${n ? 'تخرج من الحساب؟' : 'توقّف الحفظ؟'}</h3><p class="muted">${ok ? (n ? 'كل تقدّمك محفوظ في حسابك، وهيرجع أول ما تدخل تاني.' : 'تقدّمك محفوظ على الكود. انسخه الأول عشان تقدر ترجعله.') : 'النت مش واصل، فآخر تقدّم ليك ممكن يكون لسه مترفعش. سيبه على الجهاز أو جرّب تاني لما النت يرجع.'}</p>
+        <button class="btn pri sy-w" id="ac-k">اخرج وسيب تقدّمي على الجهاز</button>${ok && n ? '<button class="btn sy-w" id="ac-w">ده مش جهازي، اخرج وامسح تقدّمي منه</button>' : ''}<button class="btn ghost sm" id="ac-b">رجوع</button>`;
+      $('#ac-b').onclick = () => inside();
+      $('#ac-k').onclick = () => { syncStop(); m.remove(); toast('خرجت. تقدّمك لسه على الجهاز ده.'); render(); };
+      if ($('#ac-w')) $('#ac-w').onclick = () => { syncStop(); ['mmr-sync-old', 'mmr-backup', 'mmr-backup-old'].forEach(k => localStorage.removeItem(k)); clearLocal(); m.remove(); toast('خرجت، والجهاز بقى فاضي.'); go('#/'); render(); };
+    };
+    sRec() ? inside() : outside(first || 'new');
   });
 }
 
-/* --- pointer to the sync button: shown once, then once more a day later if sync is still off --- */
-const TIPK = 'mmr-sync-tip';
-const tipGet = () => { let v = null; try { v = JSON.parse(localStorage.getItem(TIPK)); } catch (e) {} if (v === 1) tipSet(v = { n: 1, t: now() }); return v || { n: 0, t: 0 }; }; // plain 1 = closed before the reminder existed
+/* --- pointer to the account button: shown once, then once more a day later if there is still no account --- */
+const TIPK = 'mmr-login-tip';
+const tipGet = () => { let v = null; try { v = JSON.parse(localStorage.getItem(TIPK)); } catch (e) {} return v || { n: 0, t: 0 }; };
 const tipSet = v => { try { localStorage.setItem(TIPK, JSON.stringify(v)); } catch (e) {} };
 const tipDue = () => { const v = tipGet(); return v.n === 0 || (v.n === 1 && now() - v.t >= DAY); };
 function syncTip() {
   if (SY.on || !tipDue() || $('.sytip')) return;
   if (['session', 'cards', 'duel', 'lobby', 'break', 'osce', 'lab', 'scope'].includes(route().v) || $('.ov') || $('.intro2') || document.hidden) return void setTimeout(syncTip, 4000); // never interrupt solving
   const b = $('#b-sync'), t = document.createElement('div');
-  t.className = 'sytip'; t.setAttribute('role', 'dialog'); t.setAttribute('aria-label', 'زامن أجهزتك');
-  t.innerHTML = `<b>بتذاكر من أكتر من جهاز؟</b><p>دوس على السحابة دي، وتقدّمك يمشي معاك على كل أجهزتك.</p><div class="row"><button class="btn sm pri" data-y>شغّل المزامنة</button><button class="btn sm ghost" data-n>تمام، فهمت</button></div>`;
+  t.className = 'sytip'; t.setAttribute('role', 'dialog'); t.setAttribute('aria-label', 'اعمل حساب');
+  t.innerHTML = `<b>احفظ تقدّمك بحساب</b><p>اسم مستخدم وباسورد، وتكمّل من أي جهاز. من غير إيميل.</p><div class="row"><button class="btn sm pri" data-y>اعمل حساب</button><button class="btn sm ghost" data-n>مش دلوقتي</button></div>`;
   const place = () => { const r = b.getBoundingClientRect(), w = t.offsetWidth, c = r.left + r.width / 2, x = Math.max(12, Math.min(document.documentElement.clientWidth - w - 12, c - w / 2)); t.style.left = x + 'px'; t.style.top = r.bottom + 12 + 'px'; t.style.setProperty('--ax', c - x + 'px'); };
   const close = e => { tipSet({ n: e === true || (e && e.currentTarget === b) ? 2 : tipGet().n + 1, t: now() }); b.classList.remove('hint'); t.classList.add('out'); setTimeout(() => t.remove(), 220); removeEventListener('resize', place); removeEventListener('hashchange', nav); b.removeEventListener('click', close); };
   const nav = () => { if (['session', 'cards', 'duel', 'lobby', 'break', 'osce', 'lab', 'scope'].includes(route().v)) close(); };

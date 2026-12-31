@@ -19,6 +19,50 @@ async function visits(req, env, out) {
   } catch (e) { console.error(e); return out(500, { e: 'server' }); }
 }
 
+// Accounts: a username that opens a sync code on any device. The password never leaves the student's device: the browser derives two keys from it,
+// one proves the password (only its hash is kept in k) and the other locks the sync code (c), so the server can read neither.
+// u(n username, k, s salt, c locked code, p sync row, f wrong tries, l locked until, t created)
+const NAME = /^[\p{L}\p{N}._-]{3,20}$/u, HEX = /^[0-9a-f]{64}$/, BOX = /^[A-Za-z0-9+/=]{40,120}$/, TRIES = 8, WAIT = 15 * 6e4;
+async function account(req, env, out) {
+  try {
+    if (req.method !== 'POST') return out(405, { e: 'method' });
+    if (!(await env.RL.limit({ key: 'u:' + (req.headers.get('CF-Connecting-IP') || '') })).success) return out(429, { e: 'slow' });
+    let b; try { b = JSON.parse((await req.text()).slice(0, 2000)); } catch (e) { return out(400, { e: 'json' }); }
+    if (!b || typeof b !== 'object') return out(400, { e: 'json' });
+    const code = (req.headers.get('Authorization') || '').replace(/^Bearer /, ''), pid = CODE.test(code) ? await hash(code) : '', t = Date.now();
+    if (b.op === 'who') { // which username does this code belong to?
+      if (!pid) return out(400, { e: 'code' });
+      const r = await env.DB.prepare('SELECT n FROM u WHERE p = ?').bind(pid).first(); return out(200, { name: r ? r.n : null });
+    }
+    if (typeof b.name !== 'string' || !NAME.test(b.name) || b.name !== b.name.normalize('NFKC').toLowerCase()) return out(400, { e: 'name' });
+    if (!HEX.test(b.key || '')) return out(400, { e: 'key' });
+    const get = () => env.DB.prepare('SELECT * FROM u WHERE n = ?').bind(b.name).first();
+    if (b.op === 'in') {
+      const r = await get(); if (!r) return out(403, { e: 'bad' });
+      if (r.l > t) return out(423, { e: 'wait', m: Math.ceil((r.l - t) / 6e4) });
+      if (await hash(r.s + b.key) !== r.k) { await env.DB.prepare('UPDATE u SET l = CASE WHEN f + 1 >= ? THEN ? ELSE 0 END, f = CASE WHEN f + 1 >= ? THEN 0 ELSE f + 1 END WHERE n = ?').bind(TRIES, t + WAIT, TRIES, b.name).run(); return out(403, { e: 'bad' }); }
+      if (r.f) await env.DB.prepare('UPDATE u SET f = 0 WHERE n = ?').bind(b.name).run();
+      return out(200, { box: r.c });
+    }
+    if (!pid) return out(400, { e: 'code' });
+    if (typeof b.box !== 'string' || !BOX.test(b.box)) return out(400, { e: 'box' });
+    const salt = crypto.randomUUID(), k = await hash(salt + b.key);
+    if (b.op === 'new') {
+      const w = await env.DB.prepare('INSERT OR IGNORE INTO u (n, k, s, c, p, f, l, t) VALUES (?, ?, ?, ?, ?, 0, 0, ?)').bind(b.name, k, salt, b.box, pid, t).run();
+      if (w.meta.changes) return out(200, { ok: 1 });
+      const own = await env.DB.prepare('SELECT n FROM u WHERE p = ?').bind(pid).first();
+      if (!own) return out(409, { e: 'taken' });
+      if (own.n !== b.name) return out(409, { e: 'has', name: own.n });
+      const r = await get(); return await hash(r.s + b.key) === r.k ? out(200, { ok: 1 }) : out(409, { e: 'has', name: own.n }); // the first answer got lost on the way
+    }
+    if (b.op === 'set') { // new password, from a device that is already in
+      const w = await env.DB.prepare('UPDATE u SET k = ?, s = ?, c = ?, f = 0, l = 0 WHERE n = ? AND p = ?').bind(k, salt, b.box, b.name, pid).run();
+      return w.meta.changes ? out(200, { ok: 1 }) : out(403, { e: 'bad' });
+    }
+    return out(400, { e: 'op' });
+  } catch (e) { console.error(e); return out(500, { e: 'server' }); }
+}
+
 export default {
   async fetch(req, env) {
     const o = req.headers.get('Origin') || '';
@@ -27,9 +71,10 @@ export default {
     const out = (s, b) => new Response(JSON.stringify(b), { status: s, headers: h });
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
     const path = new URL(req.url).pathname;
-    if (path !== '/v1' && path !== '/v1/visits') return out(404, { e: 'path' });
+    if (path !== '/v1' && path !== '/v1/visits' && path !== '/v1/user') return out(404, { e: 'path' });
     if (!ORIGINS.includes(o)) return out(403, { e: 'origin' });
     if (path === '/v1/visits') return visits(req, env, out);
+    if (path === '/v1/user') return account(req, env, out);
     const code = (req.headers.get('Authorization') || '').replace(/^Bearer /, '');
     if (!CODE.test(code)) return out(400, { e: 'code' });
     const id = await hash(code), rev = parseInt(req.headers.get('X-Rev') || '0', 10) || 0;

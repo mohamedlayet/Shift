@@ -34,3 +34,5 @@ Progress is saved in the browser's localStorage (`mmr-v3`), so it stays on each 
 
 ## Visitor count
 `src/7-visits.js` sends a random number per device once a day to the sync Worker (`/v1/visits`, table `v`). `#/visitors` shows the totals and is not linked anywhere.
+
+Accounts (optional) live in `src/1b-sync.js` and `/v1/user` in `sync/worker.js`, table `u` (`sync/accounts.sql`). A username and password only open the same private sync code; the password never leaves the device, so nobody can look it up or reset it. A forgotten password is replaced from any device that is still signed in, or with the recovery code.
