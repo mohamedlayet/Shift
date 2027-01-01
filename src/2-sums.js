@@ -1,11 +1,11 @@
 /* ---------- summaries: library ---------- */
 const mins = s => Math.max(3, Math.round(words(s) / 120));
 function vSums(r) {
-  const card = s => { const p = sumRead(s.id); return `
-    <a class="card sumc sc2" data-s="${s.s}" href="#/sum/${s.id}">
-      <div class="lb"><span class="sm-lab">${esc(s.lab)}</span>${s.extra ? '<span class="pill low">Extra · مش في المحاضرات</span>' : ''}<span class="sp"></span>${ring(p, 'var(--s)', p + '%', 'sm')}</div>
-      <div class="t">${s.title}</div>
-      <div class="ft"><span class="sm-m">${ic('note')} ${s.secs.length} أقسام</span><span class="sm-m">${ic('clock')} ${mins(s)} دقيقة</span><span class="sp"></span>${p === 100 ? '<span class="sm-done">خلصته ✓</span>' : `<span class="sm-go">${p ? 'كمّل' : 'اقرا'} ${ic('arrowL')}</span>`}</div>
+  const card = s => { const p = sumRead(s.id), n = /^Lec (.+)/.exec(s.lab); return `
+    <a class="card sumc sc3" data-s="${s.s}" data-k="${s.s}" href="#/sum/${s.id}">
+      <span class="cv" style="background-image:url(img/home/c_${s.id}.webp)"><b>${n ? `<small>Lecture</small>${esc(n[1])}` : esc(s.lab)}</b>${s.extra ? '<em>مش في المحاضرات</em>' : ''}</span>
+      <span class="cb"><span class="t">${s.title}</span>
+        <span class="ft"><span class="sm-m">${ic('clock')} ${mins(s)} دقيقة</span><span class="sm-m">${p === 100 ? `${ic('check')} خلصته` : p ? `قريت ${p}%` : `${s.secs.length} أقسام`}</span><span class="sm-go">${p === 100 ? 'راجع' : p ? 'كمّل' : 'اقرا'} ${ic('arrowL')}</span></span></span>
       <span class="sm-pr" style="--p:${p}%"></span>
     </a>`; };
   view(`
@@ -13,8 +13,8 @@ function vSums(r) {
   <div class="lib-jump">${D.subjects.map(s => `<a href="#/sums?s=${s.id}" data-s="${s.id}">${emb(s.id, 'xs')}<span>${esc(s.name)}</span><b>${sumsOfS(s.id).length}</b></a>`).join('')}</div>
   ${D.subjects.map(s => { const list = sumsOfS(s.id); return `
   <section class="lib-s" id="s-${s.id}" data-s="${s.id}">
-    <div class="lib-h lh2"><span class="lh-code">${esc(s.code)}</span><span class="lh-emb">${emb(s.id, 'lg')}</span><div class="lh-t"><h2>${esc(s.name)}</h2><p>${list.length ? `${list.length} ${list.length > 2 ? 'ملخصات' : 'ملخص'}${s.id === 'phar' ? ' · دليل الدكتورة لمحاضرات 1–4' : ''}` : 'جاي قريب'}</p></div><a class="btn sm lh-b" href="#/bank/${s.id}">${ic('play')} حل أسئلته</a></div>
-    <div class="grid g3">${list.length ? list.map(card).join('') : `<div class="card sumc soon" data-s="${s.id}"><div class="lb"><span class="disp">Lec 1–3</span></div><div class="t">Microbiology study guide</div><div class="muted" style="font-size:14px">ملخص المايكرو لسه هيتضاف. لحد ما ييجي، تقدر تحل أسئلة المايكرو من بنك الأسئلة.</div><div class="ft"><a class="btn sm" href="#/bank/micro">${ic('play')} أسئلة المايكرو</a></div></div>`}</div>
+    <div class="lib-h lh2" data-k="${s.id}"><img class="lh-disc" src="img/home/m_${s.id}.webp" alt="" width="150" height="150" loading="lazy" decoding="async"><div class="lh-t"><h2>${esc(s.name)}</h2><p>${list.length ? `${list.length} ${list.length > 2 ? 'ملخصات' : 'ملخص'}${s.id === 'phar' ? ' · دليل الدكتورة لمحاضرات 1–4' : ''}` : 'جاي قريب'}</p></div><a class="btn sm lh-b" href="#/bank/${s.id}">${ic('play')} حل أسئلته</a></div>
+    <div class="grid sgrid" data-n="${list.length}">${list.length ? list.map(card).join('') : `<div class="card sumc soon" data-s="${s.id}"><div class="lb"><span class="disp">Lec 1–3</span></div><div class="t">Microbiology study guide</div><div class="muted" style="font-size:14px">ملخص المايكرو لسه هيتضاف. لحد ما ييجي، تقدر تحل أسئلة المايكرو من بنك الأسئلة.</div><div class="ft"><a class="btn sm" href="#/bank/micro">${ic('play')} أسئلة المايكرو</a></div></div>`}</div>
   </section>`; }).join('')}`);
   const s = r.q.get('s'); if (s && $('#s-' + s)) setTimeout(() => $('#s-' + s).scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
 }
@@ -117,11 +117,13 @@ function vSum(r) {
   const heads = $$('.sb h3, .rsec', el); const links = $$('#toc a', el);
   const onScroll = () => {
     const art = $('article', el); const tot = art.offsetHeight - innerHeight + 200; const y = scrollY - art.offsetTop + 100;
+    let cur = null; for (const h of heads) { if (h.getBoundingClientRect().top >= 140) break; cur = h; } // read first, write after
     $('#rbar').style.width = Math.max(0, Math.min(100, y / tot * 100)) + '%';
-    let cur = null; heads.forEach(h => { if (h.getBoundingClientRect().top < 140) cur = h; });
+    if (cur === at) return; at = cur;
     links.forEach(a => a.classList.toggle('on', !!cur && (a.dataset.h === cur.id || (cur.classList.contains('rsec') && a.dataset.go === cur.dataset.i))));
   };
-  addEventListener('scroll', onScroll, { passive: true }); cleanup.push(() => removeEventListener('scroll', onScroll)); onScroll();
+  let at = 0, fr = 0; const tick = () => { if (!fr) fr = requestAnimationFrame(() => { fr = 0; if (el.isConnected) onScroll(); }); };
+  addEventListener('scroll', tick, { passive: true }); cleanup.push(() => removeEventListener('scroll', tick)); requestAnimationFrame(() => { if (el.isConnected) onScroll(); });
   // highlight search term
   const w = r.q.get('q');
   if (w && w.length > 1) {

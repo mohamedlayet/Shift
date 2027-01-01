@@ -1,4 +1,5 @@
 /* ---------- smart review ---------- */
+const RV0 = `<div class="rv0"><div><b>1</b><h3>حل أسئلة عادي</h3><p>من بنك الأسئلة أو امتحان تجريبي.</p></div><div><b>2</b><h3>اللي تغلط فيه ينزل هنا</h3><p>ومعاه اللي خمّنته أو قلت عليه “مش عارف”.</p></div><div><b>3</b><h3>يرجعلك في ميعاده</h3><p>كل ما تجاوبه صح، يبعد أكتر.</p></div></div><div class="rv0-a"><a class="btn pri" href="#/bank">${ic('play')} ابدأ حل</a><a class="btn" href="#/cards">${ic('cards')} الكروت</a></div>`;
 function vReview() {
   const d = due(), tracked = Object.keys(S.srs).filter(id => QI[id]).length;
   const boxes = [1, 2, 3, 4, 5].map(b => Object.keys(S.srs).filter(id => QI[id] && S.srs[id].b === b).length);
@@ -11,11 +12,12 @@ function vReview() {
     <div class="card stat"><div class="bigico" style="background:var(--ok-soft);color:var(--ok)">${ic('target')}</div><div><h3 style="font-size:28px;font-family:var(--f-disp);font-weight:400">${tracked}</h3><p>سؤال في المراجعة</p></div></div>
   </div>
   <div class="card" style="margin-top:16px"><div class="row" style="margin-bottom:12px"><h3 style="font-size:16px">الصناديق</h3><span class="sp"></span><span class="li-s">كل ما السؤال يعلى، بيرجعلك بعد مدة أطول</span></div>
-    <div class="boxes">${boxes.map((n, i) => `<div><b>${n}</b><small>Box ${i + 1} · ${i ? BOX[i + 1] + 'd' : 'now'}</small></div>`).join('')}</div></div>
+    <div class="boxes bx">${boxes.map((n, i) => `<div><b>${n}</b><small>Box ${i + 1} · ${i ? BOX[i + 1] + 'd' : 'now'}</small></div>`).join('')}</div></div>
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><h3 style="font-size:16px">راجع بالأسئلة</h3><p class="muted" style="margin:6px 0 14px">نفس شكل الحل العادي، بالاختيارات.</p><button class="btn pri" id="rv-q" ${d.length ? '' : 'disabled'}>${ic('play')} ابدأ ${d.length ? `(${d.length})` : ''}</button></div>
     <div class="card"><h3 style="font-size:16px">راجع بالكروت</h3><p class="muted" style="margin:6px 0 14px">شوف السؤال، افتكر الإجابة، اقلب الكارت وقيّم نفسك.</p><a class="btn" href="#/cards?due=1" ${d.length ? '' : 'style="pointer-events:none;opacity:.45"'}>${ic('cards')} الكروت</a> <a class="btn ghost" href="#/cards">كروت لمحاضرة معيّنة</a></div>
   </div>`);
+  if (!tracked) { $('#app .view, #app').querySelectorAll('.grid, .card').forEach(x => x.remove()); $('#app .ph').insertAdjacentHTML('afterend', RV0); return; }
   $('#rv-q').onclick = () => start(d, { title: 'المراجعة الذكية', shuffle: true });
 }
 
@@ -25,7 +27,7 @@ function vCards(r) {
   const lid = r.q.get('l'), dueOnly = r.q.get('due');
   if (!lid && !dueOnly) {
     view(`<div class="ph"><div><span class="eyebrow">Flashcards</span><h1>الكروت</h1><p>اختار محاضرة. هتشوف السؤال، تفتكر الإجابة، تقلب الكارت، وتقيّم نفسك. التقييم بيظبط المراجعة الذكية لوحده.</p></div></div>
-      ${D.subjects.map(s => `<div class="lib-s" data-s="${s.id}"><div class="lib-h">${emb(s.id)}<span class="code" style="font-size:32px">${esc(s.code)}</span></div><div class="grid g3">${lecsOf(s.id).map(l => `<a class="card stat" data-s="${l.s}" href="#/cards?l=${l.id}"><span class="badge">${esc(l.badge)}</span><div style="min-width:0"><div class="li-t ltr" style="text-align:right">${esc(l.title)}</div><div class="li-s">${byLec[l.id].length} كارت</div></div></a>`).join('')}</div></div>`).join('')}`);
+      ${D.subjects.map(s => `<div class="lib-s" data-s="${s.id}"><div class="lib-h lh2" data-k="${s.id}"><img class="lh-disc" src="img/home/m_${s.id}.webp" alt="" width="150" height="150" loading="lazy" decoding="async"><div class="lh-t"><h2>${esc(s.name)}</h2><p>${idsOfS(s.id).length} كارت</p></div></div><div class="grid g3 dks">${lecsOf(s.id).map(l => `<a class="dk" data-k="${l.s}" href="#/cards?l=${l.id}"><b>${esc(l.badge)}</b><span><span class="ltr">${esc(l.title)}</span><small>${byLec[l.id].length} كارت</small></span></a>`).join('')}</div></div>`).join('')}`);
     return;
   }
   const fkey = (lid || '') + (dueOnly || '');
@@ -64,7 +66,7 @@ function listView(title, eb, sub, ids, empty, btn) {
   $$('[data-g]', el).forEach(x => x.onclick = () => start(groups[x.dataset.g], { title }));
 }
 const vMistakes = () => listView('غلطاتي', 'Mistakes', 'أي سؤال غلطت فيه أو خمّنته بيروح هنا. حله صح من غير تخمين ويطلع لوحده.', mistakes(), ['مفيش غلطات', 'لما تغلط أو تخمّن في سؤال هيظهر هنا عشان ترجعله.'], 'إعادة الغلط');
-const vSaved = () => listView('المحفوظة', 'Saved', 'الأسئلة اللي حفظتها عشان ترجعلها.', Q.filter(q => S.flag[q.id]).map(q => q.id), ['مفيش أسئلة محفوظة', 'دوس “احفظ” على أي سؤال وهتلاقيه هنا.'], 'حلهم');
+const vSaved = () => listView('محفوظاتك', 'Saved', 'الأسئلة اللي حفظتها عشان ترجعلها.', Q.filter(q => S.flag[q.id]).map(q => q.id), ['مفيش أسئلة محفوظة', 'دوس “احفظ” على أي سؤال وهتلاقيه هنا.'], 'حلهم');
 
 /* ---------- dashboard ---------- */
 function heat() {
@@ -77,6 +79,7 @@ function vDash() {
   const l7 = [...Array(7)].map((_, i) => { const t = now() - (6 - i) * DAY; return { d: new Date(t).toLocaleDateString('ar-EG', { weekday: 'short' }), n: S.days[today(t)] || 0 }; }); const mx = Math.max(10, ...l7.map(x => x.n));
   const sumsDone = D.sums.filter(s => sumRead(s.id) === 100).length;
   view(`<div class="ph"><div><span class="eyebrow">Dashboard</span><h1>الداشبورد</h1><p>دقتك في كل مادة ومحاضرة، وأيام مذاكرتك. ركّز على الأحمر.</p></div></div>
+  ${pulseHtml(false)}
   <div class="grid g4">
     <div class="card kpi"><b>${all.done}</b><small>سؤال حليتهم من ${Q.length}</small></div>
     <div class="card kpi"><b>${all.acc}%</b><small>دقتك</small></div>
@@ -90,6 +93,7 @@ function vDash() {
   <div class="card" style="margin-top:16px"><div class="row" style="margin-bottom:8px"><h3 style="font-size:16px">حسب المحاضرة</h3><span class="sp"></span>${legend()}</div>
     ${D.subjects.map(s => `<div style="margin-top:14px" data-s="${s.id}"><div class="row"><span class="disp" style="color:var(--s);font-size:18px">${esc(s.code)}</span><span class="li-s">دقتك ${agg(idsOfS(s.id)).acc}%</span></div>${lecsOf(s.id).map(l => { const a = agg(byLec[l.id]); return `<a class="acc-row" href="#/bank/${s.id}?l=${l.id}" style="grid-template-columns:200px minmax(0,1fr) 60px"><span class="ltr" style="text-align:right">${esc(l.label)} · ${esc(l.title.length > 22 ? l.title.slice(0, 21) + '…' : l.title)}</span>${stack(a)}<span>${a.done ? a.acc + '%' : '—'}</span></a>`; }).join('')}</div>`).join('')}
   </div>`);
+  pulseOn();
 }
 
 /* ---------- settings / more ---------- */
@@ -108,7 +112,7 @@ function vMore() {
 function vSettings() {
   const t = S.set.theme;
   const el = view(`<div class="ph"><div><span class="eyebrow">Settings</span><h1>الإعدادات</h1></div></div>
-  <div class="card" style="max-width:760px">
+  <div class="card set-card">
     <div class="set-row"><div style="flex:1"><h4>حسابك</h4><p>${SY.on ? ((sRec() || {}).name ? `داخل باسم ${esc(sRec().name)}` : 'تقدّمك بيتحفظ بكود. تقدر تعمل اسم وباسورد بداله.') : 'اسم مستخدم وباسورد، وتقدّمك معاك على أي جهاز'}</p></div><button class="btn sm ${SY.on ? '' : 'pri'}" id="st-sy">${SY.on ? 'افتح' : 'حساب جديد أو دخول'}</button></div>
     <div class="set-row"><div style="flex:1"><h4>الثيم</h4><p>فاتح، غامق، أو زي الجهاز</p></div><div class="seg" id="st-th"><button data-v="light" class="${t === 'light' ? 'on' : ''}">الفاتح</button><button data-v="dark" class="${t === 'dark' ? 'on' : ''}">الغامق</button><button data-v="auto" class="${t === 'auto' ? 'on' : ''}">تلقائي</button></div></div>
     <div class="set-row"><div style="flex:1"><h4>لون الموقع</h4><p>اختار اللون اللي يريّح عينك</p></div><div class="swatches" id="st-ac">${ACCENTS.map(([v, c, l]) => `<button data-v="${v}" title="${l}" aria-label="${l}" style="--sw:${c}" class="${(S.set.accent || 'crimson') === v ? 'on' : ''}"></button>`).join('')}</div></div>

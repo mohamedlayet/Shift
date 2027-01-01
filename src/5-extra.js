@@ -142,5 +142,5 @@ function countUp(root) {
 }
 function topBtn() {
   const b = document.createElement('button'); b.className = 'totop'; b.title = 'لفوق'; b.innerHTML = ic('up') + '<svg class="tp" viewBox="0 0 44 44" aria-hidden="true"><rect x="1.5" y="1.5" width="41" height="41" rx="13" pathLength="100"/></svg>'; b.onclick = () => scrollTo({ top: 0, behavior: 'smooth' }); document.body.appendChild(b);
-  let raf = 0; addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; b.classList.toggle('on', scrollY > 900 && !document.body.classList.contains('in-session')); const mx = document.documentElement.scrollHeight - innerHeight; b.style.setProperty('--sp', mx > 0 ? Math.min(100, scrollY / mx * 100).toFixed(1) : 0); }); }, { passive: true });
+  let raf = 0; addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const on = scrollY > 900 && !document.body.classList.contains('in-session'); if (on !== b.classList.contains('on')) b.classList.toggle('on', on); if (!on) return; const mx = document.documentElement.scrollHeight - innerHeight; b.style.setProperty('--sp', mx > 0 ? Math.min(100, scrollY / mx * 100).toFixed(1) : 0); }); }, { passive: true });
 }

@@ -2,8 +2,6 @@
 const VT = () => document.startViewTransition && !CALM() && !document.hidden;
 let ANSKEY = '';
 function motion(r) {
-  // the marker behind the current page travels between menu items
-  const on = $('#nav a.on'); if (on) on.insertAdjacentHTML('afterbegin', '<i class="np"></i>');
   // the moment an answer lands
   const id = r.v === 'session' && SES && !SES.finished && SES.ids[SES.i], a = id && SES.ans[id], k = id ? id + (a && a.res ? '!' + a.res : '') : '';
   const just = !!(a && a.res && ANSKEY === id); ANSKEY = k;
@@ -19,7 +17,7 @@ function burst(el) {
 }
 function countUp() {
   if (CALM() || document.hidden) return;
-  $$('#app .ring b, #app .kpi b, #app .hc-cd b').forEach(el => {
+  $$('#app .res-hero .ring b, #app .kpi b').forEach(el => {
     const m = /^(\d+)(%?)$/.exec(el.textContent.trim()); if (!m || +m[1] < 2) return;
     const end = +m[1], t0 = performance.now(), dur = 850; let live = true;
     setTimeout(() => { live = false; el.textContent = end + m[2]; }, dur + 60); // always lands on the real number

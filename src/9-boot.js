@@ -1,11 +1,13 @@
 /* ---------- boot ---------- */
 function boot() {
 applyTheme(); shell(); topBtn();
-addEventListener('hashchange', e => { try { PREVH = new URL(e.oldURL).hash || '#/'; } catch (x) {} if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(render); else render(); });
+addEventListener('hashchange', e => { try { PREVH = new URL(e.oldURL).hash || '#/'; } catch (x) {} render(); });
 addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette(); } else if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) && route().v !== 'session') { e.preventDefault(); palette(); } });
-render();
+render(); { const p = $('#pre'); if (p) p.remove(); delete document.documentElement.dataset.pre; }
 syncBoot();
-setTimeout(syncTip, 3800);
+setTimeout(syncTip, 6500);
+// the reading fonts are fetched while nothing is happening, so the first summary does not have to wait for them
+setTimeout(() => { ['400 16px "Readex Pro"', '400 16px Bricolage', '400 16px Rakkas'].forEach(f => { try { document.fonts.load(f).catch(() => {}); } catch (e) {} }); }, 1500);
 }
 /* temporary passcode page: nothing of the app is drawn before the right code; a device that opened it once stays open */
 async function lockHash(code) {

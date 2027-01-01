@@ -34,26 +34,6 @@ Object.assign(I, {
 const TC = { red: '#D9364A', gold: '#E0A100', blue: '#2F6FDB', violet: '#6D4AE0', orange: '#E07A10', slate: '#5B6472', green: '#129463', teal: '#0E8A8F', rose: '#C2547A', indigo: '#4B4FC4' };
 const tile = (i, c, cls = '') => `<span class="tile ${cls}" style="--t:${TC[c] || c}" aria-hidden="true">${ic(i)}</span>`;
 
-// premium intro: logo draws itself, title types in, curtain lifts
-(() => {
-  if (CALM() || sessionStorage.getItem('mmr-intro')) return;
-  sessionStorage.setItem('mmr-intro', '1');
-  const sp = (t, o) => [...t].map((ch, k) => `<span style="--i:${o + k}">${ch}</span>`).join('');
-  const o = document.createElement('div'); o.className = 'intro2';
-  o.innerHTML = `<i class="i2-orb a"></i><i class="i2-orb b"></i><i class="i2-grid"></i>
-    <div class="i2-c">
-      <div class="i2-orb-wrap"><div class="i2-orbit">${D.subjects.map((s, k) => `<span class="i2-e e${k}"><span>${emb(s.id, 'xs')}</span></span>`).join('')}</div><i class="i2-pulse-ring"></i><i class="i2-pulse-ring b"></i>
-      <span class="i2-logo"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="i2-ring" cx="40" cy="40" r="36" pathLength="100"/><path class="i2-pulse" pathLength="100" d="M14 43h11.2l6.4-18 10 31 6.2-13H66M56.8 33.8 66 43l-9.2 9.2"/></svg></span></div>
-      <div class="i2-t"><em dir="ltr">${sp('Shift!', 0)}</em></div>
-      <div class="i2-s"><span>Foundation 2</span><i></i><span>العملي والفاينال</span></div>
-      <div class="i2-bar"><i></i></div>
-      ${(() => { const t0 = new Date(); t0.setHours(0, 0, 0, 0); const d = Math.round((new Date(examDay() + 'T00:00') - t0) / DAY); return d > 0 ? `<div class="i2-cd"><b>${d}</b> ${d === 1 ? 'يوم' : d === 2 ? 'يومين' : d <= 10 ? 'أيام' : 'يوم'} على ${examName()} · يلا بينا 💪</div>` : ''; })()}
-    </div>`;
-  document.body.appendChild(o);
-  const end = () => { if (o.classList.contains('out')) return; o.classList.add('out'); setTimeout(() => o.remove(), 900); };
-  o.onclick = end; setTimeout(end, 2500);
-})();
-
 // settings rows get icon tiles
 const SET_IC = [['حسابك', 'user', 'indigo'], ['الثيم', 'moon', 'indigo'], ['لون', 'palette', 'rose'], ['هدف', 'target', 'green'], ['ميعاد', 'cal', 'blue'], ['ترتيب', 'shuffle', 'orange'], ['بخمّن', 'star', 'gold'], ['الخط', 'text', 'violet'], ['احتياطية', 'sync', 'teal']];
 function polish(r) {
@@ -63,23 +43,6 @@ function polish(r) {
     if (m) row.insertAdjacentHTML('afterbegin', tile(m[1], m[2], 'sm'));
   });
 }
-
-// soft living background behind the whole site
-(() => {
-  const L = 'fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"';
-  const art = [
-    `<svg viewBox="0 0 64 64" ${L}><circle cx="32" cy="32" r="26"/><circle cx="26" cy="28" r="8"/><circle cx="25" cy="27" r="2.5"/><path d="M40 42c3-1 5-3 6-6M14 36c2 4 5 7 9 8"/></svg>`,
-    `<svg viewBox="0 0 64 64" ${L}><rect x="10" y="24" width="44" height="16" rx="8" transform="rotate(-35 32 32)"/><path d="m25 41 14-18" /></svg>`,
-    `<svg viewBox="0 0 64 64" ${L}><circle cx="16" cy="20" r="6"/><circle cx="44" cy="16" r="6"/><circle cx="32" cy="44" r="7"/><circle cx="52" cy="46" r="4"/><path d="m21 23 6 15M39 20l-5 17M38 46l10 0"/></svg>`,
-    `<svg viewBox="0 0 64 64" ${L}><path d="M20 6c16 10 8 22 24 30S36 58 44 58M44 6C28 16 36 28 20 36s8 22 0 22M24 14h16M22 26h20M24 46h16"/></svg>`,
-    `<svg viewBox="0 0 64 64" ${L}><ellipse cx="32" cy="32" rx="24" ry="12" transform="rotate(-30 32 32)"/><path d="M14 18l-6-6M50 46l6 6M20 44l-5 6M44 20l5-6"/></svg>`,
-  ];
-  const pos = [[4, 18, 70, -12], [90, 30, 56, 18], [8, 62, 60, 24], [86, 74, 72, -20], [48, 92, 52, 8], [94, 6, 48, 30]];
-  const d = document.createElement('div'); d.className = 'bgfx'; d.setAttribute('aria-hidden', 'true');
-  d.innerHTML = '<i class="bb b1"></i><i class="bb b2"></i><i class="bb b3"></i><i class="bgrid"></i>' +
-    pos.map(([x, y, s, r], k) => `<span class="bart" style="left:${x}%;top:${y}%;width:${s}px;--r:${r}deg;animation-delay:${-k * 3}s">${art[k % art.length]}</span>`).join('');
-  document.body.appendChild(d);
-})();
 
 /* 2026-12-13 summary dressing: topic cards, key-term chips, progress bar, soft reveal */
 function sumDress() {

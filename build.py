@@ -80,15 +80,15 @@ sums.sort(key=lambda s: (order[s['s']], s['extra'] if 'extra' in s else False, s
 data = {'subjects': SUBJECTS, 'lectures': lectures, 'questions': qs, 'sums': sums}
 
 # ---------- assemble ----------
-def b64(f, m): return f'data:{m};base64,' + base64.b64encode(open(os.path.join(CACHE, f), 'rb').read()).decode()
-FONTS = [('Anton', 400, 'normal', 'assets_fonts_anton-400.woff2', 'woff2'), ('Cairo', 400, 'normal', 'assets_fonts_cairo-400.woff2', 'woff2'),
-         ('Cairo', 800, 'normal', 'assets_fonts_cairo-800.woff2', 'woff2'), ('IBM Plex Sans', 400, 'normal', 'assets_fonts_plex-400.woff2', 'woff2'),
-         ('IBM Plex Sans', 600, 'normal', 'assets_fonts_plex-600.woff2', 'woff2'), ('Instrument Serif', 400, 'italic', 'instrument-0.font', 'ttf'),
-         ('Instrument Serif', 400, 'normal', 'instrument-1.font', 'ttf')]
-ff = ''.join(f"@font-face{{font-family:'{n}';font-weight:{w};font-style:{st};font-display:swap;src:url({b64(f, 'font/' + t)}) format('{'woff2' if t == 'woff2' else 'truetype'}')}}\n" for n, w, st, f, t in FONTS)
+import hashlib
+ver = lambda b: hashlib.sha1(b).hexdigest()[:10]
+FONTS = [('Bricolage', 400, 'normal', 'bricolage-800'), ('Rakkas', 400, 'normal', 'rakkas-400'), ('Readex Pro', '300 700', 'normal', 'readex-var'), ('Instrument Serif', 400, 'italic', 'sig-serif'), ('Cairo', '600 800', 'normal', 'sig-sans')]
+ff = ''.join(f"@font-face{{font-family:'{n}';font-weight:{w};font-style:{st};font-display:swap;src:url(fonts/{f}.woff2) format('woff2')}}\n" for n, w, st, f in FONTS)
 css = ff + open(os.path.join(SRC, 'app.css'), encoding='utf-8').read()
 js = '\n'.join(open(f, encoding='utf-8').read() for f in sorted(glob.glob(os.path.join(SRC, '*.js'))))
-data_js = 'window.MMR=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';'
+# the questions are handed over as text: browsers read that much faster than a huge object
+data_js = 'window.MMR=JSON.parse(' + json.dumps(json.dumps(data, ensure_ascii=False, separators=(',', ':')), ensure_ascii=False).replace('\u2028', '\\u2028').replace('\u2029', '\\u2029') + ');'
+for f, s in (('data.js', data_js), ('app.js', js)): open(os.path.join(PROJ, f), 'w', encoding='utf-8', newline='\n').write(s)
 icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23D8304C'/%3E%3Cstop offset='1' stop-color='%238E1430'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='12' fill='url(%23g)'/%3E%3Cpath d='M7 21.5h5.6l3.2-9 5 15.5 3.1-6.5H33M28.4 16.9 33 21.5l-4.6 4.6' fill='none' stroke='white' stroke-width='3.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
 html = f"""<!doctype html>
 <html lang="ar" dir="rtl">
@@ -101,19 +101,19 @@ html = f"""<!doctype html>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#C41E3A">
 <link rel="icon" href="{icon}">
-<script>try{{var s=JSON.parse(localStorage.getItem('mmr-v3')||'{{}}').set||{{}},t=s.theme||'auto';document.documentElement.dataset.accent=s.accent||'crimson';document.documentElement.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t}}catch(e){{}}</script>
+<link rel="preload" href="fonts/bricolage-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/readex-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{{var s=JSON.parse(localStorage.getItem('mmr-v3')||'{{}}').set||{{}},t=s.theme||'auto';document.documentElement.dataset.accent=s.accent||'crimson';document.documentElement.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t}}catch(e){{}}if(!location.hash||location.hash==='#/'){{document.documentElement.dataset.pre=1;window.PRE0=performance.now()}}</script>
 <style>
 {css}
 </style>
 </head>
 <body>
 <noscript><bdi>Shift!</bdi> محتاج JavaScript يكون شغال.</noscript>
-<script>
-{data_js}
-</script>
-<script>
-{js}
-</script>
+<div id="pre" aria-hidden="true"><div class="sh" data-k="off"><div class="sh-in"><p class="sh-w go"><span>{''.join(f'<i{" class=ex" if c == "!" else ""} style="--i:{i}"><b>{c}</b></i>' for i, c in enumerate('SHIFT!'))}</span></p></div></div></div>
+<script>try{{if(sessionStorage.getItem('mmr-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){{document.querySelector('#pre .sh').dataset.k='micro';document.querySelector('#pre .sh-w').classList.remove('go')}}}}catch(e){{}}</script>
+<script defer src="data.js?v={ver(data_js.encode())}"></script>
+<script defer src="app.js?v={ver(js.encode())}"></script>
 </body>
 </html>
 """

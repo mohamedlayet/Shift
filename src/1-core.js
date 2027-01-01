@@ -114,6 +114,7 @@ function shell() {
     <nav class="nav" id="nav"></nav>
     <div class="tools"><button class="tbtn" id="b-sync" aria-label="حسابك">${ic('user')}</button><button class="tbtn" id="b-brk" title="استراحة استغفار">${ic('leaf')}</button><button class="tbtn" id="b-search" title="بحث (Ctrl K)">${ic('search')}</button><button class="tbtn" id="b-theme" title="الثيم">${ic('moon')}</button></div>
   </div><div class="readbar"><i id="rbar"></i></div></header>
+  <div class="amb" aria-hidden="true"><i></i><i></i></div>
   <main id="app"></main>
   <footer class="foot"><span class="mark sm">${LOGO}</span><span class="disp">Shift!‎</span><span>Foundation 2 · ${Q.length} سؤال · ${D.sums.length} ملخص</span><span class="by">Made with <i class="hrt">♥</i> by <b>Mohamed Ellayet</b></span></footer>
   <nav class="tabbar" id="tabbar"></nav>`);
@@ -139,6 +140,7 @@ function render() {
   const V = { '': vHome, sums: vSums, sum: vSum, bank: vBank, session: vSession, results: vResults, review: vReview, cards: vCards, mistakes: vMistakes, saved: vSaved, dash: vDash, settings: vSettings, more: vMore, break: vBreak, duel: vDuel, lobby: vLobby, lab: vLab, osce: vOsce, scope: vScope, visitors: vVisitors };
   if (r.v !== 'session' && SES && !SES.finished && SES.mode !== 'exam') SES = SES; // keep practice resumable
   document.body.classList.toggle('in-session', r.v === 'session' || r.v === 'cards' || (r.v === 'osce' && r.p[0] === 'run'));
+  document.body.classList.toggle('home', !V[r.v] || !r.v); document.body.classList.toggle('scrolled', false); document.body.dataset.k = V[r.v] && r.v ? (r.v === 'sum' && SUM[r.p[0]] ? SUM[r.p[0]].s : r.v === 'bank' && SUBJ[r.p[0]] ? r.p[0] : PH_D[r.v] || (r.v === 'session' && SES && SES.ids && QI[SES.ids[SES.i]] ? LEC[QI[SES.ids[SES.i]].lec].s : 'path')) : SHIFTS[SHI]; document.body.classList.toggle('plain', ['session', 'osce', 'sum', 'lab', 'scope', 'cards'].includes(r.v));
   $('#rbar').style.width = '0';
   (V[r.v] || vHome)(r);
   paintNav(); afterRender(r);
@@ -152,64 +154,3 @@ const lecName = l => `${SUBJ[l.s].short} · ${l.label}`;
 const sumRead = id => { const s = SUM[id]; const r = S.read[id] || {}; return pct(s.secs.filter((x, i) => r[i]).length, s.secs.length); };
 const sumsOfS = s => D.sums.filter(x => x.s === s);
 const words = s => s.secs.reduce((n, x) => n + x.blocks.map(b => JSON.stringify(b)).join(' ').replace(/<[^>]+>/g, ' ').split(/\s+/).length * .85, 0);
-
-/* ---------- home ---------- */
-function vHome() {
-  const h = new Date().getHours();
-  const hi = h < 5 ? 'سهران بتذاكر؟ عاش ✨' : h < 12 ? 'صباح الخير ☀️' : h < 17 ? 'أهلاً بيك 👋' : 'مساء الخير 🌙';
-  const all = agg(Q.map(q => q.id)), td = S.days[today()] || 0, goal = S.set.goal || 40, dn = due().length, sk = streak();
-  let cd = '';
-  const ex0 = new Date(examDay() + 'T00:00'), t00 = new Date(); t00.setHours(0, 0, 0, 0); const dl = Math.round((ex0 - t00) / DAY), wdl = ex0.toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' });
-  { const ex = new Date(examDay() + 'T00:00'), t0 = new Date(); t0.setHours(0, 0, 0, 0); const d = Math.round((ex - t0) / DAY), wd = ex.toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' }); if (d >= 0) cd = d === 0 ? `<span class="count-pill">${examName()} النهارده! ربنا معاك</span>` : `<span class="count-pill"><b>${d}</b>${d === 1 ? 'يوم' : d === 2 ? 'يومين' : d <= 10 ? 'أيام' : 'يوم'} على ${examName()} · ${wd}</span>`; }
-  const last = S.last && LEC[S.last.lec], ls = S.lastSum && SUM[S.lastSum.id];
-  const weak = D.lectures.map(l => ({ l, a: agg(byLec[l.id] || []) })).filter(x => x.a.done >= 4).sort((x, y) => x.a.acc - y.a.acc).slice(0, 4);
-  const cont = [];
-  if (ls) cont.push(`<a class="card stat" data-s="${ls.s}" href="#/sum/${ls.id}?keep=1"><div class="bigico" style="background:var(--s-soft);color:var(--s)">${ic('book')}</div><div style="min-width:0"><h3>كمّل قراية</h3><p class="ltr" style="text-align:right">${esc(SUBJ[ls.s].short)} · ${esc(ls.lab)} — ${sumRead(ls.id)}%</p></div></a>`);
-  if (last) cont.push(`<a class="card stat" data-s="${last.s}" href="#/bank/${last.s}"><div class="bigico" style="background:var(--s-soft);color:var(--s)">${ic('qs')}</div><div><h3>كمّل حل</h3><p>${esc(lecName(last))} · ${agg(byLec[last.id]).done}/${byLec[last.id].length}</p></div></a>`);
-  view(`
-  <section class="hero h3">
-    <div class="row" style="flex-wrap:wrap;gap:10px"><span class="hi">${hi}</span></div>
-    <h1 class="ttl" aria-label="Shift!‎"><span class="t2">Shift!‎<svg class="sw" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C60 5 140 3 296 8" /><path d="M40 16C110 10 190 9 270 12" /></svg></span><span class="t3">Foundation 2 · ${esc(new Date(examDay()).getFullYear())}</span></h1>
-    <p>أسئلة العملي بالصور وأسئلة الفاينال، وملخصات، وسيستم كامل مبني إنه يساعدك تقفل.</p>
-    <div class="acts"><a class="btn w" href="#/osce">${ic('play')} امتحان العملي</a><a class="btn t" href="#/bank?g=prac">${ic('qs')} أسئلة العملي</a><a class="btn t" href="#/bank?g=final">${ic('qs')} أسئلة الفاينال</a><a class="btn t" href="#/lab">${ic('eye')} أطباق المايكرو 3D</a><a class="btn t" href="#/scope">${ic('target')} المايكروسكوب${SOON.length ? ' <i class="soon">قريباً</i>' : ''}</a><a class="btn t" href="#/sums">${ic('book')} افتح الملخصات</a>${dn ? `<a class="btn t" href="#/cards?due=1">${ic('review')} راجع ${dn}</a>` : ''}</div>
-    <div class="hcard" aria-label="ملخص تقدمك">
-      ${dl >= 0 ? `<div class="hc-top"><div class="hc-cd" style="--cp:${Math.max(4, Math.min(100, 100 - dl / 30 * 100))}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="tr"/><circle cx="50" cy="50" r="44" class="pg" pathLength="100"/></svg><b>${dl}</b><small>${dl === 1 ? 'يوم' : dl === 2 ? 'يومين' : dl <= 10 ? 'أيام' : 'يوم'}</small></div><div class="hc-tx"><span class="hc-k">${dl ? 'باقي على ' + examName() : examName() + ' النهارده'}</span><b>${esc(wdl)}</b><small>${pct(all.done, Q.length)}% من البنك خلصته · ${all.done} من ${Q.length}</small></div></div>` : ''}
-      <div class="hc-subs">${D.subjects.map(x => { const ids = idsOfS(x.id), a = agg(ids), p = pct(a.done, ids.length); return `<a class="hc-s" data-s="${x.id}" href="#/bank/${x.id}">${emb(x.id, 'xs')}<span class="hc-n">${esc(x.name)}</span><span class="hc-b"><i style="width:${Math.max(p, 2)}%"></i></span><b>${p}%</b></a>`; }).join('')}</div>
-      <div class="hc-ft"><span><b>${Q.length}</b> سؤال</span><span><b>${D.sums.length}</b> ملخص</span><span><b>${sk}</b> ستريك</span></div>
-    </div>
-    <svg class="ecg" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path class="e1" d="M0 130H260l14-12 12 12h30l10-70 16 120 14-84 10 34h70l12-10 10 10H700l14-12 12 12h30l10-70 16 120 14-84 10 34h70l12-10 10 10H1200"/><path class="e2" pathLength="100" d="M0 130H260l14-12 12 12h30l10-70 16 120 14-84 10 34h70l12-10 10 10H700l14-12 12 12h30l10-70 16 120 14-84 10 34h70l12-10 10 10H1200"/></svg>
-  </section>
-  <div class="today">
-    <div class="card stat">${ring(Math.min(100, pct(td, goal)), 'var(--crimson)', td)}<div><h3>حليت النهارده</h3><p>هدفك ${goal} سؤال${td >= goal ? ' · خلّصته! 🎉' : ` · فاضل ${goal - td}`}</p></div></div>
-    <div class="card stat"><div class="bigico" style="background:var(--guess-soft);color:var(--guess)">${ic('fire')}</div><div><h3>ستريك${sk ? `: ${sk} ${sk === 1 ? 'يوم' : sk === 2 ? 'يومين' : sk <= 10 ? 'أيام' : 'يوم'} 🔥` : ''}</h3><p>${sk ? 'متقطعهاش، حل ولو سؤال واحد' : 'حل سؤال واحد بس وتبدأ'}</p></div></div>
-    <a class="card stat" href="${dn ? '#/cards?due=1' : '#/review'}"><div class="bigico" style="background:var(--violet-soft);color:var(--violet)">${ic('review')}</div><div><h3>${dn ? `${nq(dn)} مستنيين المراجعة` : 'مفيش مراجعة دلوقتي'}</h3><p>${dn ? 'دوس وراجعهم بالكروت' : 'أغلاطك اللي محتاجة تتراجع'}</p></div></a>
-  </div>
-  ${cont.length ? `<div class="grid g2" style="margin-top:16px">${cont.join('')}</div>` : ''}
-  ${(() => { const [d, src] = DUAS[Math.floor(now() / DAY) % DUAS.length]; return `<div class="dua"><span class="dua-ic">${ic('sparkle')}</span><p>${d}</p><small>${src}</small><a class="btn xs" href="#/break">${ic('leaf')} استراحة استغفار</a></div>`; })()}
-  <div class="sec-t"><h2>المواد</h2><span class="eyebrow">4 subjects</span></div>
-  <div class="grid g4">${D.subjects.map(s => { const ids = idsOfS(s.id), a = agg(ids), sm = sumsOfS(s.id); return `
-    <div class="card subj sc" data-s="${s.id}">
-      <a class="sc-cover" href="#/bank/${s.id}" aria-label="${esc(s.name)}"><span class="sc-code">${esc(s.code)}</span><span class="sc-chip">${pct(a.done, ids.length)}% خلصت</span><span class="sc-emb">${emb(s.id, 'lg')}</span></a>
-      <div class="in">
-        <div class="sc-t"><h3>${esc(s.name)}</h3><span>${{ micro: 'مايكرو', para: 'باراسايت', path: 'باثولوجي', phar: 'فارما' }[s.id] || ''}</span></div>
-        <div class="sc-stats"><span><b>${ids.length}</b> سؤال</span><span><b>${sm.length || '—'}</b> ملخص</span></div>
-        <div class="sc-prog">${stack(a)}<small><span>حليت ${a.done} من ${ids.length}</span><span>دقتك <b>${a.acc}%</b></span></small></div>
-        <div class="acts"><a class="btn sm" href="#/sums?s=${s.id}">${ic('book')} الملخص</a><a class="btn sm pri" href="#/bank/${s.id}">${ic('play')} حل</a></div>
-      </div></div>`; }).join('')}</div>
-  <div class="grid g2" style="margin-top:16px">
-    <div class="card"><div class="row" style="margin-bottom:8px"><h3 style="font-size:16px">أضعف المحاضرات عندك</h3><span class="sp"></span><a class="btn xs ghost" href="#/dash">الداشبورد ${ic('chevL')}</a></div>
-      ${weak.length ? `<div class="weak">${weak.map(({ l, a }) => `<a href="#/bank/${l.s}?l=${l.id}" data-s="${l.s}"><span class="badge">${esc(l.badge)}</span><div style="flex:1;min-width:0"><div class="li-t ltr" style="text-align:right">${esc(l.title)}</div><div class="li-s">${esc(lecName(l))} · حليت ${a.done}</div></div>${ring(a.acc, a.acc < 50 ? 'var(--bad)' : a.acc < 75 ? 'var(--guess)' : 'var(--ok)', a.acc + '%', 'sm')}</a>`).join('')}</div>` : `<p class="muted" style="margin:6px 0 0">حل 4 أسئلة على الأقل في أي محاضرة عشان تظهر هنا.</p>`}
-    </div>
-    <div class="card tryk"><div class="tk-h"><h3>جرّب كمان</h3><span class="eyebrow">6 tools</span></div><div class="tk-g">
-      ${[['#/duel', 'duel', 'orange', 'تحدّى صاحبك', 'ابعتله كود وتحلّوا نفس الأسئلة'],
-         ['#/bank?mode=exam', 'exam', 'red', 'امتحان تجريبي', 'بوقت، زي الامتحان بالظبط'],
-         ['#/cards', 'cards', 'violet', 'كروت سريعة', 'اقلب الكارت وقيّم نفسك'],
-         ['#/mistakes', 'mist', 'rose', 'إعادة الغلط', mistakes().length ? `${nq(mistakes().length)} مستنيينك` : 'لسه مفيش غلطات 👌'],
-         ['#/break', 'leaf', 'green', 'استراحة استغفار', `${S.istg.trees} شجرة في حديقتك`],
-         ['#', 'timer', 'teal', 'تايمر 25 دقيقة', 'ركّز 25 وريّح 5']].map(([h, i, c, t, s]) => `
-        <a class="tk" href="${h}" style="--t:${TC[c]}"${i === 'timer' ? ' id="go-pomo"' : ''}>${tile(i, c)}<b>${t}</b><small>${s}</small><span class="tk-go">${ic('arrowL')}</span></a>`).join('')}
-    </div></div>
-  </div>`);
-  $('#go-pomo').onclick = e => { e.preventDefault(); pomo(); };
-  countUp(app());
-}
