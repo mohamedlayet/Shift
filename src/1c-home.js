@@ -73,7 +73,7 @@ function vHome() {
   const weak = D.lectures.map(l => ({ l, a: agg(byLec[l.id] || []) })).filter(x => x.a.done >= 4).sort((x, y) => x.a.acc - y.a.acc).slice(0, 4);
   const cont = [];
   if (ls) cont.push(`<a class="hm-row" data-k="${ls.s}" href="#/sum/${ls.id}?keep=1">${ic('book')}<span><b>كمّل قراية</b><small><bdi>${esc(SUBJ[ls.s].short)} · ${esc(ls.lab)}</bdi> · ${sumRead(ls.id)}%</small></span>${ic('arrowL')}</a>`);
-  if (last) cont.push(`<a class="hm-row" data-k="${last.s}" href="#/bank/${last.s}">${ic('qs')}<span><b>كمّل حل</b><small><bdi>${esc(lecName(last))}</bdi> · ${agg(byLec[last.id]).done} من ${byLec[last.id].length}</small></span>${ic('arrowL')}</a>`);
+  if (last && byLec[last.id].length) cont.push(`<a class="hm-row" data-k="${last.s}" href="#/bank/${last.s}">${ic('qs')}<span><b>كمّل حل</b><small><bdi>${esc(lecName(last))}</bdi> · ${agg(byLec[last.id]).done} من ${byLec[last.id].length}</small></span>${ic('arrowL')}</a>`);
   view(`${heroHtml(dl, wdl)}
   ${pulseHtml()}
   <div class="hm">
@@ -94,7 +94,7 @@ function vHome() {
   <div class="hm-2">
     <section><h2 class="hm-h">الأسئلة والملخصات</h2><div class="hm-rows">
       <a class="hm-row" data-k="micro" href="#/bank?g=prac">${ic('eye')}<span><b>أسئلة العملي</b><small>${nq(nG('prac'))} بالصور</small></span>${ic('arrowL')}</a>
-      <a class="hm-row" data-k="path" href="#/bank?g=final">${ic('exam')}<span><b>أسئلة الفاينال</b><small>${nq(nG('final'))}</small></span>${ic('arrowL')}</a>
+      <a class="hm-row" data-k="path" href="#/bank?g=final">${ic('exam')}<span><b>أسئلة الفاينال</b><small>${CLOSED('final') ? 'بنراجعها على ملفات الكلية' : nq(nG('final'))}</small></span>${CLOSED('final') ? SOONB : ic('arrowL')}</a>
       <a class="hm-row" data-k="para" href="#/sums">${ic('book')}<span><b>الملخصات</b><small>${D.sums.length} ملخص بتنبيهات الدكاترة</small></span>${ic('arrowL')}</a>
       <a class="hm-row" data-k="phar" href="#/mistakes">${ic('mist')}<span><b>غلطاتي</b><small>${mi ? `${nq(mi)} مستنيينك` : 'لسه مفيش غلطات'}</small></span>${ic('arrowL')}</a></div></section>
     <section>${weak.length ? `<h2 class="hm-h">أضعف المحاضرات عندك</h2><div class="hm-rows">${weak.map(({ l, a }) => `<a class="hm-row" href="#/bank/${l.s}?l=${l.id}" data-s="${l.s}"><span class="badge">${esc(l.badge)}</span><span><b class="ltr">${esc(l.title)}</b><small>${esc(lecName(l))} · حليت ${a.done}</small></span>${ring(a.acc, a.acc < 50 ? 'var(--bad)' : a.acc < 75 ? 'var(--guess)' : 'var(--ok)', a.acc + '%', 'sm')}</a>`).join('')}</div>` : `<h2 class="hm-h">جرّب كمان</h2><div class="hm-rows">

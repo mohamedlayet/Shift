@@ -90,7 +90,7 @@ function handleCode(txt) {
 }
 
 /* ready page: the code exists before anyone answers; each of you starts whenever you like */
-function beginDuel(d) { start(d.ids, { mode: 'exam', shuffle: false, title: d.role === 'guest' && d.host ? 'تحدّي ' + d.host : 'تحدّي صاحبك', duel: { key: d.key } }); }
+function beginDuel(d) { if (d.ids.some(id => !QI[id])) return toast('أسئلة التحدي ده بتتراجع دلوقتي، اعمل تحدي جديد'); start(d.ids, { mode: 'exam', shuffle: false, title: d.role === 'guest' && d.host ? 'تحدّي ' + d.host : 'تحدّي صاحبك', duel: { key: d.key } }); }
 function vLobby(r) {
   const d = S.duels[r.p[0]]; if (!d) return go('#/duel');
   if (played(d)) { go('#/duel'); return setTimeout(() => duelModal(d), 50); }
@@ -132,7 +132,7 @@ function duelModal(d) {
 
 /* main page */
 function vDuel() {
-  const scopes = `<option value="all">كل المواد</option>${D.subjects.map(s => `<optgroup label="${esc(s.name)}"><option value="s:${s.id}">${esc(s.name)} · كل المحاضرات</option>${lecsOf(s.id).filter(l => l.g === 'final').map(l => `<option value="l:${l.id}">${esc(lecName(l))} · ${esc(l.title)}</option>`).join('')}</optgroup>`).join('')}`;
+  const scopes = `<option value="all">كل المواد</option>${D.subjects.map(s => `<optgroup label="${esc(s.name)}"><option value="s:${s.id}">${esc(s.name)} · كل المحاضرات</option>${lecsOf(s.id).filter(l => l.g === 'final' || CLOSED('final') && byLec[l.id].filter(id => !QI[id].w && (QI[id].o || []).length > 1).length >= DUEL_N).map(l => `<option value="l:${l.id}" ${CLOSED(l.g) ? 'disabled' : ''}>${esc(lecName(l))} · ${esc(l.title)}${CLOSED(l.g) ? ' (قريباً)' : ''}</option>`).join('')}</optgroup>`).join('')}`;
   const past = Object.values(S.duels).sort((a, b) => b.at - a.at).slice(0, 8);
   const row = d => {
     const v = played(d) && d.opp ? verdict(d) : null, other = d.opp ? d.opp.n : d.role === 'guest' ? d.host : '';

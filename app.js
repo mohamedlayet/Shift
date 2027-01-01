@@ -17,8 +17,10 @@ const nq = n => n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالين' : `${n}
 const SUBJ = Object.fromEntries(D.subjects.map(s => [s.id, s]));
 const LEC = Object.fromEntries(D.lectures.map(l => [l.id, l]));
 const SUM = Object.fromEntries(D.sums.map(s => [s.id, s]));
-const Q = D.questions, QI = Object.fromEntries(Q.map(q => [q.id, q]));
-const byLec = {}; Q.forEach(q => (byLec[q.lec] = byLec[q.lec] || []).push(q.id));
+const CLOSED = g => (D.closed || []).includes(g); // groups hidden while they are reviewed: saved answers stay in S and come back with them
+const Q = D.questions.filter(q => !CLOSED(LEC[q.lec].g)), QI = Object.fromEntries(Q.map(q => [q.id, q]));
+const LECS = D.lectures.filter(l => !CLOSED(l.g)), SOONB = '<em class="soon">قريباً</em>';
+const byLec = Object.fromEntries(D.lectures.map(l => [l.id, []])); Q.forEach(q => byLec[q.lec].push(q.id));
 const lecsOf = s => D.lectures.filter(l => l.s === s);
 const idsOfS = s => Q.filter(q => LEC[q.lec].s === s).map(q => q.id);
 const SRC = { final: 'End & Final', azza: 'Dr. Azza', week: 'Weekly', prac: 'Practical' };
@@ -54,7 +56,7 @@ function schedule(id, g) { // 0 wrong · 1 guess/hard · 2 good · 3 easy
   else { r.b = Math.min(5, r.b + (g === 3 ? 2 : 1)); r.d = now() + BOX[r.b] * DAY; }
   r.d = capD(r.d, id); S.srs[id] = r; save();
 }
-Object.keys(S.srs).forEach(id => { const r = S.srs[id]; r.d = capD(r.d, id); }); // pull old long gaps (7, 16, 35 days) back inside the exam window
+Object.keys(S.srs).forEach(id => { if (!QI[id]) return; const r = S.srs[id]; r.d = capD(r.d, id); }); // pull old long gaps (7, 16, 35 days) back inside the exam window
 const due = () => Object.keys(S.srs).filter(id => QI[id] && S.srs[id].d <= now());
 function record(id, res, pick) {
   S.a[id] = { r: res, t: now(), p: pick, n: ((S.a[id] && S.a[id].n) || 0) + 1 };
@@ -499,7 +501,7 @@ function vHome() {
   const weak = D.lectures.map(l => ({ l, a: agg(byLec[l.id] || []) })).filter(x => x.a.done >= 4).sort((x, y) => x.a.acc - y.a.acc).slice(0, 4);
   const cont = [];
   if (ls) cont.push(`<a class="hm-row" data-k="${ls.s}" href="#/sum/${ls.id}?keep=1">${ic('book')}<span><b>كمّل قراية</b><small><bdi>${esc(SUBJ[ls.s].short)} · ${esc(ls.lab)}</bdi> · ${sumRead(ls.id)}%</small></span>${ic('arrowL')}</a>`);
-  if (last) cont.push(`<a class="hm-row" data-k="${last.s}" href="#/bank/${last.s}">${ic('qs')}<span><b>كمّل حل</b><small><bdi>${esc(lecName(last))}</bdi> · ${agg(byLec[last.id]).done} من ${byLec[last.id].length}</small></span>${ic('arrowL')}</a>`);
+  if (last && byLec[last.id].length) cont.push(`<a class="hm-row" data-k="${last.s}" href="#/bank/${last.s}">${ic('qs')}<span><b>كمّل حل</b><small><bdi>${esc(lecName(last))}</bdi> · ${agg(byLec[last.id]).done} من ${byLec[last.id].length}</small></span>${ic('arrowL')}</a>`);
   view(`${heroHtml(dl, wdl)}
   ${pulseHtml()}
   <div class="hm">
@@ -520,7 +522,7 @@ function vHome() {
   <div class="hm-2">
     <section><h2 class="hm-h">الأسئلة والملخصات</h2><div class="hm-rows">
       <a class="hm-row" data-k="micro" href="#/bank?g=prac">${ic('eye')}<span><b>أسئلة العملي</b><small>${nq(nG('prac'))} بالصور</small></span>${ic('arrowL')}</a>
-      <a class="hm-row" data-k="path" href="#/bank?g=final">${ic('exam')}<span><b>أسئلة الفاينال</b><small>${nq(nG('final'))}</small></span>${ic('arrowL')}</a>
+      <a class="hm-row" data-k="path" href="#/bank?g=final">${ic('exam')}<span><b>أسئلة الفاينال</b><small>${CLOSED('final') ? 'بنراجعها على ملفات الكلية' : nq(nG('final'))}</small></span>${CLOSED('final') ? SOONB : ic('arrowL')}</a>
       <a class="hm-row" data-k="para" href="#/sums">${ic('book')}<span><b>الملخصات</b><small>${D.sums.length} ملخص بتنبيهات الدكاترة</small></span>${ic('arrowL')}</a>
       <a class="hm-row" data-k="phar" href="#/mistakes">${ic('mist')}<span><b>غلطاتي</b><small>${mi ? `${nq(mi)} مستنيينك` : 'لسه مفيش غلطات'}</small></span>${ic('arrowL')}</a></div></section>
     <section>${weak.length ? `<h2 class="hm-h">أضعف المحاضرات عندك</h2><div class="hm-rows">${weak.map(({ l, a }) => `<a class="hm-row" href="#/bank/${l.s}?l=${l.id}" data-s="${l.s}"><span class="badge">${esc(l.badge)}</span><span><b class="ltr">${esc(l.title)}</b><small>${esc(lecName(l))} · حليت ${a.done}</small></span>${ring(a.acc, a.acc < 50 ? 'var(--bad)' : a.acc < 75 ? 'var(--guess)' : 'var(--ok)', a.acc + '%', 'sm')}</a>`).join('')}</div>` : `<h2 class="hm-h">جرّب كمان</h2><div class="hm-rows">
@@ -826,7 +828,7 @@ function start(ids, opt = {}) {
   SES = { ids, i: 0, ans: {}, conf: {}, elim: {}, mode: opt.mode || 'practice', title: opt.title || 'جلسة حل', t0: now(), limit: opt.mode === 'exam' ? Math.max(5, ids.length) * 72 : 0, finished: false, qt: now(), duel: opt.duel || null };
   go('#/session');
 }
-const B = { lecs: new Set(), type: 'all', status: 'all', n: 20, mode: 'practice', shuffle: true, g: 'final' };
+const B = { lecs: new Set(), type: 'all', status: 'all', n: 20, mode: 'practice', shuffle: true, g: CLOSED('final') ? 'prac' : 'final' };
 // written answers: compare questions show their table, the rest a list with the label in bold
 const maHtml = q => q.tbl ? `<div class="tw matb"><table><thead><tr>${q.tbl.h.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${q.tbl.r.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`
   : `<ul style="margin:0;padding-left:18px">${(q.ma || []).map(m => `<li>${esc(m).replace(/^([^:;.]{2,48}): /, '<b>$1:</b> ')}</li>`).join('')}</ul>`;
@@ -834,27 +836,28 @@ const full = q => q.w ? null : q.ma ? q : QI[q.of] || null; // the file's whole 
 function vBank(r) {
   const sid = SUBJ[r.p[0]] ? r.p[0] : (S.last && LEC[S.last.lec] ? LEC[S.last.lec].s : 'micro');
   const pre = r.q.get('l'); if (r.q.get('mode') === 'exam') B.mode = 'exam'; if (GRP[r.q.get('g')]) B.g = r.q.get('g'); if (pre && LEC[pre]) B.g = LEC[pre].g;
-  if (pre && LEC[pre]) { B.lecs = new Set([pre]); } else if (!B.lecs.size || r.q.get('g')) B.lecs = new Set(lecsOf(sid).filter(l => l.g === B.g).map(l => l.id));
+  if (pre && LEC[pre] && !CLOSED(B.g)) { B.lecs = new Set([pre]); } else if (!B.lecs.size || r.q.get('g')) B.lecs = new Set(lecsOf(sid).filter(l => CLOSED(B.g) ? !CLOSED(l.g) : l.g === B.g).map(l => l.id));
   const s = SUBJ[sid];
   const gl = lecsOf(sid).filter(l => l.g === B.g), gids = gl.flatMap(l => byLec[l.id]);
-  const rows = gl.map(l => { const ids = byLec[l.id] || [], a = agg(ids), w = ids.filter(id => QI[id].w).length, left = ids.filter(id => !st(id)).length, mi = ids.filter(id => ['bad', 'g'].includes(st(id))).length; return `
+  const rows = gl.map(l => { if (CLOSED(l.g)) return `<div class="card lecr lr2 shutl" data-s="${l.s}"><span class="badge lr-b"><small>${l.badge[0] === 'L' ? 'LEC' : 'ANS'}</small>${esc(l.badge.replace(/^[LPA]/, ''))}</span><div style="min-width:0"><div class="t"><span class="en">${esc(l.title)}</span></div></div><div class="acts">${SOONB}</div></div>`; const ids = byLec[l.id] || [], a = agg(ids), w = ids.filter(id => QI[id].w).length, left = ids.filter(id => !st(id)).length, mi = ids.filter(id => ['bad', 'g'].includes(st(id))).length; return `
     <div class="card lecr lr2" data-s="${l.s}" id="r-${l.id}" ${pre === l.id ? 'style="outline:2px solid var(--s)"' : ''}>
       <span class="badge lr-b"><small>${l.g === 'prac' ? 'LAB' : l.badge[0] === 'L' ? 'LEC' : 'ANS'}</small>${esc(l.badge.replace(/^[LPA]/, ''))}</span>
       <div style="min-width:0"><div class="t"><span class="en">${esc(l.title)}</span></div><div class="s lr-s"><span>${ic('qs')}<b>${ids.length}</b> سؤال</span>${w ? `<span>${ic('note')}<b>${w}</b> Written</span>` : ''}<span>${ic('target')}دقتك <b>${a.acc}%</b></span></div></div>
       <div class="pg lr-pg">${ring(pct(a.done, ids.length), 'var(--s)', pct(a.done, ids.length) + '%', 'sm')}<div style="flex:1;min-width:0">${stack(a)}<div class="li-s" style="margin-top:6px">حليت ${a.done} من ${ids.length}</div></div></div>
       <div class="acts"><button class="btn sm pri" data-go="${l.id}">${ic('play')} ابدأ</button>${left && left < ids.length ? `<button class="btn sm" data-left="${l.id}">اللي لسه (${left})</button>` : ''}${mi ? `<button class="btn sm" data-mi="${l.id}" style="color:var(--bad)">الغلط (${mi})</button>` : ''}</div>
     </div>`; }).join('');
+  const shut = CLOSED(B.g) ? `<div class="card shut">${ic('note')}<div><h3>أسئلة الفاينال بتتراجع</h3><p>بنراجعها على ملفات الكلية وراجعة قريباً. اللي حليته محفوظ زي ما هو.</p></div></div>` : '';
   const seg = (k, opts) => `<div class="seg" data-k="${k}">${opts.map(([v, t]) => `<button data-v="${v}" class="${B[k] === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
   const el = view(`
-  <div class="ph"><div><span class="eyebrow">Question bank · ${Q.length} questions</span><h1>بنك الأسئلة</h1><p>أسئلة العملي بصور السلايدات والعينات، وأسئلة الفاينال والإند موديول. اختار القسم والمحاضرة وابدأ، أو اعمل امتحان على مزاجك من الجنب.</p></div></div>
+  <div class="ph"><div><span class="eyebrow">Question bank · ${Q.length} questions</span><h1>بنك الأسئلة</h1><p>${CLOSED('final') ? 'أسئلة العملي بصور السلايدات والعينات. أسئلة الفاينال بتتراجع وراجعة قريباً.' : 'أسئلة العملي بصور السلايدات والعينات، وأسئلة الفاينال والإند موديول.'} اختار القسم والمحاضرة وابدأ، أو اعمل امتحان على مزاجك من الجنب.</p></div></div>
   <div class="subtabs">${D.subjects.map(x => `<a href="#/bank/${x.id}" data-s="${x.id}" class="${x.id === sid ? 'on' : ''}">${emb(x.id, 'xs')}<span class="disp">${esc(x.code)}</span>${esc(x.name)}<span class="li-s" style="color:inherit;opacity:.75">${idsOfS(x.id).length}</span></a>`).join('')}</div>
   <div class="bq">
-    <div><div class="bq-h" data-s="${sid}">${emb(sid)}<div style="flex:1;min-width:0"><h2>${esc(s.name)}</h2><small>${GRP[B.g]} · ${gl.length} ${B.g === 'prac' ? 'أجزاء' : 'محاضرات'} · ${nq(gids.length)}</small></div>${legend()}</div>
-      <div class="gsw">${Object.keys(GRP).map(g => `<button data-g="${g}" class="${B.g === g ? 'on' : ''}">${ic(g === 'prac' ? 'eye' : 'exam')}<span><b>${GRP[g]}</b><small>${nq(lecsOf(sid).filter(l => l.g === g).reduce((n, l) => n + byLec[l.id].length, 0))}</small></span></button>`).join('')}</div>${sid === 'micro' && B.g === 'prac' ? `<a class="card stat labc" href="#/lab"><div class="bigico" style="background:var(--micro-soft);color:var(--micro)">${ic('eye')}</div><div style="flex:1;min-width:0"><h3>معمل المايكرو 3D</h3><p>الأطباق والأنابيب قدامك، لفّها وجاوب عليها</p></div>${ic('chevL')}</a>` : ['path', 'para'].includes(sid) && B.g === 'prac' ? `<a class="card stat labc" href="#/scope"><div class="bigico" style="background:var(--${sid}-soft);color:var(--${sid})">${ic('target')}</div><div style="flex:1;min-width:0"><h3>المايكروسكوب</h3><p>سلايدات حقيقية، ظبط الفوكس وقول دي إيه</p></div>${ic('chevL')}</a>` : ''}<div class="lecs">${rows}</div></div>
+    <div><div class="bq-h" data-s="${sid}">${emb(sid)}<div style="flex:1;min-width:0"><h2>${esc(s.name)}</h2><small>${shut ? `${GRP[B.g]} · ${gl.length} محاضرات` : `${GRP[B.g]} · ${gl.length} ${B.g === 'prac' ? 'أجزاء' : 'محاضرات'} · ${nq(gids.length)}`}</small></div>${legend()}</div>
+      <div class="gsw">${Object.keys(GRP).map(g => `<button data-g="${g}" class="${B.g === g ? 'on' : ''}">${ic(g === 'prac' ? 'eye' : 'exam')}<span><b>${GRP[g]}</b><small>${CLOSED(g) ? SOONB : nq(lecsOf(sid).filter(l => l.g === g).reduce((n, l) => n + byLec[l.id].length, 0))}</small></span></button>`).join('')}</div>${sid === 'micro' && B.g === 'prac' ? `<a class="card stat labc" href="#/lab"><div class="bigico" style="background:var(--micro-soft);color:var(--micro)">${ic('eye')}</div><div style="flex:1;min-width:0"><h3>معمل المايكرو 3D</h3><p>الأطباق والأنابيب قدامك، لفّها وجاوب عليها</p></div>${ic('chevL')}</a>` : ['path', 'para'].includes(sid) && B.g === 'prac' ? `<a class="card stat labc" href="#/scope"><div class="bigico" style="background:var(--${sid}-soft);color:var(--${sid})">${ic('target')}</div><div style="flex:1;min-width:0"><h3>المايكروسكوب</h3><p>سلايدات حقيقية، ظبط الفوكس وقول دي إيه</p></div>${ic('chevL')}</a>` : ''}${shut}<div class="lecs">${rows}</div></div>
     <aside class="card builder bd2" id="bld">
       <div class="bd-h">${tile('sparkle', 'var(--crimson)')}<div><h3>اعمل جلسة على مزاجك</h3><div class="li-s">اختار المحاضرات والإعدادات وابدأ</div></div></div>
-      <div class="field"><div class="row" style="flex-wrap:wrap;gap:6px"><span class="lb bd-l">${ic('book')} المحاضرات</span><span class="sp"></span><button class="btn xs ghost" id="b-all">الكل</button>${Object.keys(GRP).map(g => `<button class="btn xs ghost" data-bg="${g}">${GRP[g]}</button>`).join('')}<button class="btn xs ghost" id="b-none">ولا حاجة</button></div>
-        ${D.subjects.map(x => `<div class="lecpick" data-s="${x.id}" style="margin-top:8px"><span class="lp-s">${esc(x.short)}</span>${lecsOf(x.id).map(l => `<button data-l="${l.id}" class="${B.lecs.has(l.id) ? 'on' : ''}">${esc(l.badge)}</button>`).join('')}</div>`).join('')}</div>
+      <div class="field"><div class="row" style="flex-wrap:wrap;gap:6px"><span class="lb bd-l">${ic('book')} المحاضرات</span><span class="sp"></span><button class="btn xs ghost" id="b-all">الكل</button>${Object.keys(GRP).map(g => `<button class="btn xs ghost" data-bg="${g}" ${CLOSED(g) ? 'disabled title="قريباً"' : ''}>${GRP[g]}</button>`).join('')}<button class="btn xs ghost" id="b-none">ولا حاجة</button></div>
+        ${D.subjects.map(x => `<div class="lecpick" data-s="${x.id}" style="margin-top:8px"><span class="lp-s">${esc(x.short)}</span>${lecsOf(x.id).map(l => `<button data-l="${l.id}" ${CLOSED(l.g) ? 'disabled title="قريباً"' : ''} class="${B.lecs.has(l.id) ? 'on' : ''}">${esc(l.badge)}</button>`).join('')}</div>`).join('')}</div>
       <div class="field"><span class="lb bd-l">${ic('text')} النوع</span>${seg('type', [['all', 'الكل'], ['mcq', 'MCQ'], ['w', 'Written']])}</div>
       <div class="field"><span class="lb bd-l">${ic('flag')} الأسئلة</span>${seg('status', [['all', 'الكل'], ['new', 'اللي لسه'], ['wrong', 'الغلط والتخمين'], ['flag', 'المحفوظة']])}</div>
       <div class="field"><span class="lb bd-l">${ic('target')} العدد <b id="b-n" class="ltr bd-n"></b></span><input type="range" class="range" id="b-range" min="5" max="100" step="5"></div>
@@ -870,7 +873,7 @@ function vBank(r) {
   $('#b-range').value = B.n; $('#b-range').oninput = e => { B.n = +e.target.value; upd(); };
   $$('.seg', el).forEach(sg => sg.onclick = e => { const b = e.target.closest('button'); if (!b) return; B[sg.dataset.k] = b.dataset.v; $$('button', sg).forEach(x => x.classList.toggle('on', x === b)); upd(); });
   $$('.lecpick button', el).forEach(b => b.onclick = () => { const id = b.dataset.l; B.lecs.has(id) ? B.lecs.delete(id) : B.lecs.add(id); b.classList.toggle('on'); upd(); });
-  $('#b-all').onclick = () => { D.lectures.forEach(l => B.lecs.add(l.id)); $$('.lecpick button', el).forEach(b => b.classList.add('on')); upd(); };
+  $('#b-all').onclick = () => { LECS.forEach(l => B.lecs.add(l.id)); $$('.lecpick button:not(:disabled)', el).forEach(b => b.classList.add('on')); upd(); };
   $$('[data-bg]', el).forEach(b => b.onclick = () => { B.lecs = new Set(D.lectures.filter(l => l.g === b.dataset.bg).map(l => l.id)); $$('.lecpick button', el).forEach(x => x.classList.toggle('on', B.lecs.has(x.dataset.l))); upd(); });
   $$('[data-g]', el).forEach(b => b.onclick = () => { if (B.g !== b.dataset.g) go(`#/bank/${sid}?g=${b.dataset.g}`); });
   $('#b-none').onclick = () => { B.lecs.clear(); $$('.lecpick button', el).forEach(b => b.classList.remove('on')); upd(); };
@@ -1050,7 +1053,7 @@ function vCards(r) {
   const lid = r.q.get('l'), dueOnly = r.q.get('due');
   if (!lid && !dueOnly) {
     view(`<div class="ph"><div><span class="eyebrow">Flashcards</span><h1>الكروت</h1><p>اختار محاضرة. هتشوف السؤال، تفتكر الإجابة، تقلب الكارت، وتقيّم نفسك. التقييم بيظبط المراجعة الذكية لوحده.</p></div></div>
-      ${D.subjects.map(s => `<div class="lib-s" data-s="${s.id}"><div class="lib-h lh2" data-k="${s.id}"><img class="lh-disc" src="img/home/m_${s.id}.webp" alt="" width="150" height="150" loading="lazy" decoding="async"><div class="lh-t"><h2>${esc(s.name)}</h2><p>${idsOfS(s.id).length} كارت</p></div></div><div class="grid g3 dks">${lecsOf(s.id).map(l => `<a class="dk" data-k="${l.s}" href="#/cards?l=${l.id}"><b>${esc(l.badge)}</b><span><span class="ltr">${esc(l.title)}</span><small>${byLec[l.id].length} كارت</small></span></a>`).join('')}</div></div>`).join('')}`);
+      ${D.subjects.map(s => `<div class="lib-s" data-s="${s.id}"><div class="lib-h lh2" data-k="${s.id}"><img class="lh-disc" src="img/home/m_${s.id}.webp" alt="" width="150" height="150" loading="lazy" decoding="async"><div class="lh-t"><h2>${esc(s.name)}</h2><p>${idsOfS(s.id).length} كارت</p></div></div><div class="grid g3 dks">${lecsOf(s.id).map(l => `<a class="dk${CLOSED(l.g) ? ' off' : ''}" data-k="${l.s}" ${CLOSED(l.g) ? 'aria-disabled="true"' : `href="#/cards?l=${l.id}"`}><b>${esc(l.badge)}</b><span><span class="ltr">${esc(l.title)}</span><small>${CLOSED(l.g) ? SOONB : `${byLec[l.id].length} كارت`}</small></span></a>`).join('')}</div></div>`).join('')}`);
     return;
   }
   const fkey = (lid || '') + (dueOnly || '');
@@ -1114,7 +1117,7 @@ function vDash() {
     <div class="card"><h3 style="font-size:16px;margin-bottom:14px">آخر 4 شهور</h3>${heat()}<div class="legend" style="margin-top:10px"><span>أقل</span>${[0, 1, 2, 3, 4].map(l => `<span class="heat" style="display:inline-grid;grid-template-rows:13px"><i data-l="${l}"></i></span>`).join('')}<span>أكتر</span></div></div>
   </div>
   <div class="card" style="margin-top:16px"><div class="row" style="margin-bottom:8px"><h3 style="font-size:16px">حسب المحاضرة</h3><span class="sp"></span>${legend()}</div>
-    ${D.subjects.map(s => `<div style="margin-top:14px" data-s="${s.id}"><div class="row"><span class="disp" style="color:var(--s);font-size:18px">${esc(s.code)}</span><span class="li-s">دقتك ${agg(idsOfS(s.id)).acc}%</span></div>${lecsOf(s.id).map(l => { const a = agg(byLec[l.id]); return `<a class="acc-row" href="#/bank/${s.id}?l=${l.id}" style="grid-template-columns:200px minmax(0,1fr) 60px"><span class="ltr" style="text-align:right">${esc(l.label)} · ${esc(l.title.length > 22 ? l.title.slice(0, 21) + '…' : l.title)}</span>${stack(a)}<span>${a.done ? a.acc + '%' : '—'}</span></a>`; }).join('')}</div>`).join('')}
+    ${D.subjects.map(s => `<div style="margin-top:14px" data-s="${s.id}"><div class="row"><span class="disp" style="color:var(--s);font-size:18px">${esc(s.code)}</span><span class="li-s">دقتك ${agg(idsOfS(s.id)).acc}%</span></div>${lecsOf(s.id).map(l => { const a = agg(byLec[l.id]); return `<a class="acc-row" href="#/bank/${s.id}?l=${l.id}" style="grid-template-columns:200px minmax(0,1fr) 60px"><span class="ltr" style="text-align:right">${esc(l.label)} · ${esc(l.title.length > 22 ? l.title.slice(0, 21) + '…' : l.title)}</span>${stack(a)}<span>${CLOSED(l.g) ? SOONB : a.done ? a.acc + '%' : '—'}</span></a>`; }).join('')}</div>`).join('')}
   </div>`);
   pulseOn();
 }
@@ -1462,7 +1465,7 @@ function handleCode(txt) {
 }
 
 /* ready page: the code exists before anyone answers; each of you starts whenever you like */
-function beginDuel(d) { start(d.ids, { mode: 'exam', shuffle: false, title: d.role === 'guest' && d.host ? 'تحدّي ' + d.host : 'تحدّي صاحبك', duel: { key: d.key } }); }
+function beginDuel(d) { if (d.ids.some(id => !QI[id])) return toast('أسئلة التحدي ده بتتراجع دلوقتي، اعمل تحدي جديد'); start(d.ids, { mode: 'exam', shuffle: false, title: d.role === 'guest' && d.host ? 'تحدّي ' + d.host : 'تحدّي صاحبك', duel: { key: d.key } }); }
 function vLobby(r) {
   const d = S.duels[r.p[0]]; if (!d) return go('#/duel');
   if (played(d)) { go('#/duel'); return setTimeout(() => duelModal(d), 50); }
@@ -1504,7 +1507,7 @@ function duelModal(d) {
 
 /* main page */
 function vDuel() {
-  const scopes = `<option value="all">كل المواد</option>${D.subjects.map(s => `<optgroup label="${esc(s.name)}"><option value="s:${s.id}">${esc(s.name)} · كل المحاضرات</option>${lecsOf(s.id).filter(l => l.g === 'final').map(l => `<option value="l:${l.id}">${esc(lecName(l))} · ${esc(l.title)}</option>`).join('')}</optgroup>`).join('')}`;
+  const scopes = `<option value="all">كل المواد</option>${D.subjects.map(s => `<optgroup label="${esc(s.name)}"><option value="s:${s.id}">${esc(s.name)} · كل المحاضرات</option>${lecsOf(s.id).filter(l => l.g === 'final' || CLOSED('final') && byLec[l.id].filter(id => !QI[id].w && (QI[id].o || []).length > 1).length >= DUEL_N).map(l => `<option value="l:${l.id}" ${CLOSED(l.g) ? 'disabled' : ''}>${esc(lecName(l))} · ${esc(l.title)}${CLOSED(l.g) ? ' (قريباً)' : ''}</option>`).join('')}</optgroup>`).join('')}`;
   const past = Object.values(S.duels).sort((a, b) => b.at - a.at).slice(0, 8);
   const row = d => {
     const v = played(d) && d.opp ? verdict(d) : null, other = d.opp ? d.opp.n : d.role === 'guest' ? d.host : '';

@@ -21,6 +21,10 @@ lectures, qs = BANK['lectures'], BANK['questions']
 from collections import Counter
 c = Counter(q['lec'] for q in qs)
 assert len({q['id'] for q in qs}) == len(qs) and set(c) == {l['id'] for l in lectures}
+# 2027-01-01: groups hidden in the app while their questions are being reviewed.
+# To reopen the theory questions: CLOSED = []
+CLOSED = ['final']
+n_open = sum(next(l for l in lectures if l['id'] == q['lec'])['g'] not in CLOSED for q in qs)
 for q in qs:
     for p in q.get('pics', []): assert os.path.exists(os.path.join(PROJ, p)), p
 for l in lectures: print(f"  {l['id']:9} {c[l['id']]:4}  {l['title']}")
@@ -77,7 +81,7 @@ sums.append({'id': 'phar', 's': 'phar', 'lab': 'Lec 1–4', 'title': ph['title']
 order = {'micro': 0, 'para': 1, 'path': 2, 'phar': 3}
 sums.sort(key=lambda s: (order[s['s']], s['extra'] if 'extra' in s else False, s['id']))
 
-data = {'subjects': SUBJECTS, 'lectures': lectures, 'questions': qs, 'sums': sums}
+data = {'subjects': SUBJECTS, 'lectures': lectures, 'questions': qs, 'sums': sums, 'closed': CLOSED}
 
 # ---------- assemble ----------
 import hashlib
@@ -97,7 +101,7 @@ html = f"""<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Shift!</title>
 <meta name="claude:search" content="A study app for medical students revising for the practical and final exams in microbiology, parasitology, pathology and pharmacology. Students read lecture summaries, answer a multiple-choice question bank, take timed mock exams, flip flashcards and review their mistakes. Mixed Arabic and English interface with a crimson header, subject emblems and an istighfar break page where a tree grows as you tap. Similar to a question bank or revision app.">
-<meta name="description" content="Shift! · Foundation 2: {len(qs)} practical and final exam questions, lecture summaries, mock exams, flashcards and spaced review. Made by Mohamed Ellayet.">
+<meta name="description" content="Shift! · Foundation 2: {n_open} {'practical' if CLOSED else 'practical and final'} exam questions, lecture summaries, mock exams, flashcards and spaced review. Made by Mohamed Ellayet.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#C41E3A">
 <link rel="icon" href="{icon}">

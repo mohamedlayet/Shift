@@ -14,8 +14,10 @@ const nq = n => n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالين' : `${n}
 const SUBJ = Object.fromEntries(D.subjects.map(s => [s.id, s]));
 const LEC = Object.fromEntries(D.lectures.map(l => [l.id, l]));
 const SUM = Object.fromEntries(D.sums.map(s => [s.id, s]));
-const Q = D.questions, QI = Object.fromEntries(Q.map(q => [q.id, q]));
-const byLec = {}; Q.forEach(q => (byLec[q.lec] = byLec[q.lec] || []).push(q.id));
+const CLOSED = g => (D.closed || []).includes(g); // groups hidden while they are reviewed: saved answers stay in S and come back with them
+const Q = D.questions.filter(q => !CLOSED(LEC[q.lec].g)), QI = Object.fromEntries(Q.map(q => [q.id, q]));
+const LECS = D.lectures.filter(l => !CLOSED(l.g)), SOONB = '<em class="soon">قريباً</em>';
+const byLec = Object.fromEntries(D.lectures.map(l => [l.id, []])); Q.forEach(q => byLec[q.lec].push(q.id));
 const lecsOf = s => D.lectures.filter(l => l.s === s);
 const idsOfS = s => Q.filter(q => LEC[q.lec].s === s).map(q => q.id);
 const SRC = { final: 'End & Final', azza: 'Dr. Azza', week: 'Weekly', prac: 'Practical' };
@@ -51,7 +53,7 @@ function schedule(id, g) { // 0 wrong · 1 guess/hard · 2 good · 3 easy
   else { r.b = Math.min(5, r.b + (g === 3 ? 2 : 1)); r.d = now() + BOX[r.b] * DAY; }
   r.d = capD(r.d, id); S.srs[id] = r; save();
 }
-Object.keys(S.srs).forEach(id => { const r = S.srs[id]; r.d = capD(r.d, id); }); // pull old long gaps (7, 16, 35 days) back inside the exam window
+Object.keys(S.srs).forEach(id => { if (!QI[id]) return; const r = S.srs[id]; r.d = capD(r.d, id); }); // pull old long gaps (7, 16, 35 days) back inside the exam window
 const due = () => Object.keys(S.srs).filter(id => QI[id] && S.srs[id].d <= now());
 function record(id, res, pick) {
   S.a[id] = { r: res, t: now(), p: pick, n: ((S.a[id] && S.a[id].n) || 0) + 1 };

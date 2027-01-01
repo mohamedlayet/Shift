@@ -1609,3 +1609,6 @@ body.plain .amb{display:none}
 .ph .btn.pri,:root[data-theme="dark"] .ph .btn.pri{background:#fff;color:#0E1215;border-color:#fff}
 .sc3 .cv::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,3,10,.62),transparent 58%)}.sc3 .cv>*{position:relative}
 @media (max-width:640px){.sc3 .cv b:not(:has(small)){font-size:38px}}
+.shut{display:flex;align-items:center;gap:14px;padding:16px 20px;margin:0 0 14px}.shut>svg{flex:none;width:28px;height:28px;color:var(--guess)}.shut h3{margin:0;font-size:17px}.shut p{margin:2px 0 0;color:var(--muted);font-size:14px}.hm-row .soon{flex:none}
+.lecr.lr2.shutl{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"b t a";align-items:center}.shutl:hover{transform:none;box-shadow:none}.shutl .lr-b,.dk.off>b{filter:saturate(.35);opacity:.7}.shutl .lr-b{align-self:center!important}.shutl .t{color:var(--muted)}
+.bd2 .lecpick button:disabled,.bd2 [data-bg]:disabled{opacity:.38;cursor:default;background:none}.dk.off{cursor:default}.dk.off:hover{transform:none}

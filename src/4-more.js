@@ -27,7 +27,7 @@ function vCards(r) {
   const lid = r.q.get('l'), dueOnly = r.q.get('due');
   if (!lid && !dueOnly) {
     view(`<div class="ph"><div><span class="eyebrow">Flashcards</span><h1>الكروت</h1><p>اختار محاضرة. هتشوف السؤال، تفتكر الإجابة، تقلب الكارت، وتقيّم نفسك. التقييم بيظبط المراجعة الذكية لوحده.</p></div></div>
-      ${D.subjects.map(s => `<div class="lib-s" data-s="${s.id}"><div class="lib-h lh2" data-k="${s.id}"><img class="lh-disc" src="img/home/m_${s.id}.webp" alt="" width="150" height="150" loading="lazy" decoding="async"><div class="lh-t"><h2>${esc(s.name)}</h2><p>${idsOfS(s.id).length} كارت</p></div></div><div class="grid g3 dks">${lecsOf(s.id).map(l => `<a class="dk" data-k="${l.s}" href="#/cards?l=${l.id}"><b>${esc(l.badge)}</b><span><span class="ltr">${esc(l.title)}</span><small>${byLec[l.id].length} كارت</small></span></a>`).join('')}</div></div>`).join('')}`);
+      ${D.subjects.map(s => `<div class="lib-s" data-s="${s.id}"><div class="lib-h lh2" data-k="${s.id}"><img class="lh-disc" src="img/home/m_${s.id}.webp" alt="" width="150" height="150" loading="lazy" decoding="async"><div class="lh-t"><h2>${esc(s.name)}</h2><p>${idsOfS(s.id).length} كارت</p></div></div><div class="grid g3 dks">${lecsOf(s.id).map(l => `<a class="dk${CLOSED(l.g) ? ' off' : ''}" data-k="${l.s}" ${CLOSED(l.g) ? 'aria-disabled="true"' : `href="#/cards?l=${l.id}"`}><b>${esc(l.badge)}</b><span><span class="ltr">${esc(l.title)}</span><small>${CLOSED(l.g) ? SOONB : `${byLec[l.id].length} كارت`}</small></span></a>`).join('')}</div></div>`).join('')}`);
     return;
   }
   const fkey = (lid || '') + (dueOnly || '');
@@ -91,7 +91,7 @@ function vDash() {
     <div class="card"><h3 style="font-size:16px;margin-bottom:14px">آخر 4 شهور</h3>${heat()}<div class="legend" style="margin-top:10px"><span>أقل</span>${[0, 1, 2, 3, 4].map(l => `<span class="heat" style="display:inline-grid;grid-template-rows:13px"><i data-l="${l}"></i></span>`).join('')}<span>أكتر</span></div></div>
   </div>
   <div class="card" style="margin-top:16px"><div class="row" style="margin-bottom:8px"><h3 style="font-size:16px">حسب المحاضرة</h3><span class="sp"></span>${legend()}</div>
-    ${D.subjects.map(s => `<div style="margin-top:14px" data-s="${s.id}"><div class="row"><span class="disp" style="color:var(--s);font-size:18px">${esc(s.code)}</span><span class="li-s">دقتك ${agg(idsOfS(s.id)).acc}%</span></div>${lecsOf(s.id).map(l => { const a = agg(byLec[l.id]); return `<a class="acc-row" href="#/bank/${s.id}?l=${l.id}" style="grid-template-columns:200px minmax(0,1fr) 60px"><span class="ltr" style="text-align:right">${esc(l.label)} · ${esc(l.title.length > 22 ? l.title.slice(0, 21) + '…' : l.title)}</span>${stack(a)}<span>${a.done ? a.acc + '%' : '—'}</span></a>`; }).join('')}</div>`).join('')}
+    ${D.subjects.map(s => `<div style="margin-top:14px" data-s="${s.id}"><div class="row"><span class="disp" style="color:var(--s);font-size:18px">${esc(s.code)}</span><span class="li-s">دقتك ${agg(idsOfS(s.id)).acc}%</span></div>${lecsOf(s.id).map(l => { const a = agg(byLec[l.id]); return `<a class="acc-row" href="#/bank/${s.id}?l=${l.id}" style="grid-template-columns:200px minmax(0,1fr) 60px"><span class="ltr" style="text-align:right">${esc(l.label)} · ${esc(l.title.length > 22 ? l.title.slice(0, 21) + '…' : l.title)}</span>${stack(a)}<span>${CLOSED(l.g) ? SOONB : a.done ? a.acc + '%' : '—'}</span></a>`; }).join('')}</div>`).join('')}
   </div>`);
   pulseOn();
 }
