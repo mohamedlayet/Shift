@@ -1219,10 +1219,10 @@ a.card{transition:transform .35s var(--out),box-shadow .35s var(--out),border-co
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.burst{display:none}}
 
 /* ---------- v6.3 · sync pointer ---------- */
-.sytip{position:fixed;z-index:70;width:min(290px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid color-mix(in srgb,var(--crimson) 35%,var(--line));border-radius:18px;padding:16px;box-shadow:var(--sh-3);transform-origin:var(--ax) -8px;animation:tipin .5s var(--spring)}
-.sytip::before{content:"";position:absolute;top:-7px;left:calc(var(--ax) - 7px);width:13px;height:13px;background:inherit;border:inherit;border-right:0;border-bottom:0;border-top-left-radius:4px;transform:rotate(45deg)}
-.sytip b{font-size:15.5px}.sytip p{margin:4px 0 12px;font-size:13.5px;line-height:1.7;color:var(--ink-2)}.sytip .row{gap:6px}
-.sytip.out{opacity:0;transform:scale(.94);transition:opacity .2s,transform .2s}
+.sytip{position:fixed;z-index:39;left:24px;bottom:24px;width:min(440px,calc(100vw - 24px));display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:10px 16px 10px 8px;box-shadow:0 12px 30px -14px rgba(14,18,21,.45);animation:tipup .4s cubic-bezier(.16,1,.3,1)}@keyframes tipup{from{opacity:0;transform:translateY(16px)}}
+.sytip span{flex:1;min-width:0;line-height:1.45}.sytip b{display:block;font-size:14.5px}.sytip small{display:block;font-size:12.5px;color:var(--muted)}.sytip .btn{flex:none}.sy-x{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--muted);cursor:pointer}.sy-x:hover{background:var(--card-2);color:var(--ink)}.sy-x svg{width:18px;height:18px}
+.sytip.out{opacity:0;transform:translateY(12px);transition:opacity .2s,transform .2s}
+@media (prefers-reduced-motion:reduce){.sytip{animation:none}}
 @keyframes tipin{from{opacity:0;transform:scale(.8)}}
 #b-sync.hint{color:var(--crimson);background:var(--crimson-soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--crimson) 30%,transparent)}
 
@@ -1612,3 +1612,12 @@ body.plain .amb{display:none}
 .bd2 .lecpick button:disabled,.bd2 [data-bg]:disabled{opacity:.38;cursor:default;background:none}.dk.off{cursor:default}.dk.off:hover{transform:none}
 /* the page colour under the entrance changes at once: fading it redraws the whole page on every frame */
 body.home{transition:none}
+/* the four discs stand for the four subjects everywhere */
+.emb,.subtabs a.on .emb{background:none;border-radius:50%;box-shadow:none}.emb.xs{border-radius:50%}.emb img{display:block;width:100%;height:100%;border-radius:50%}.subtabs .emb{--e:32px}
+/* on a phone the entrance fills the screen, with room for the bar at the bottom */
+@media (max-width:760px){.sh{min-height:100svh;max-height:none;padding-bottom:calc(66px + env(safe-area-inset-bottom))}#pre .sh{padding-bottom:0}}
+.sytip{left:74px}@media (max-width:760px){.sytip{left:12px;right:12px;width:auto;bottom:calc(var(--tabbar) + env(safe-area-inset-bottom) + 18px)}.tipon :is(.totop,.pomo){margin-bottom:76px}}
+@media (max-width:760px){.sh{--D:max(120px,min(80vw,37svh,100svh - 342px - 47vw))}}
+@media (max-width:760px) and (max-height:730px){.sh{--D:max(120px,min(66vw,29svh,100svh - 306px - 47vw));padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media (max-width:360px){.sh .btn{padding:0 8px;font-size:13.5px;gap:5px;min-width:0}.sh .btn svg{width:17px;height:17px}}
+@media (max-width:760px) and (max-height:620px){.sh-w{font-size:min((100vw - 30px)/var(--ww),19svh)}.sh-n{width:38px;height:38px}}

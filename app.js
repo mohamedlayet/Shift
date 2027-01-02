@@ -416,14 +416,14 @@ function syncTip() {
   if (SY.on || !tipDue() || $('.sytip')) return;
   if (['session', 'cards', 'duel', 'lobby', 'break', 'osce', 'lab', 'scope'].includes(route().v) || $('.ov') || ($('#sh') && scrollY < innerHeight * .4) || document.hidden) return void setTimeout(syncTip, 2500); // never interrupt solving, never cover the entrance
   const b = $('#b-sync'), t = document.createElement('div');
-  t.className = 'sytip'; t.setAttribute('role', 'dialog'); t.setAttribute('aria-label', 'اعمل حساب');
-  t.innerHTML = `<b>احفظ تقدّمك بحساب</b><p>اسم مستخدم وباسورد، وتكمّل من أي جهاز. من غير إيميل.</p><div class="row"><button class="btn sm pri" data-y>اعمل حساب</button><button class="btn sm ghost" data-n>مش دلوقتي</button></div>`;
-  const place = () => { const r = b.getBoundingClientRect(), w = t.offsetWidth, c = r.left + r.width / 2, x = Math.max(12, Math.min(document.documentElement.clientWidth - w - 12, c - w / 2)); t.style.left = x + 'px'; t.style.top = r.bottom + 12 + 'px'; t.style.setProperty('--ax', c - x + 'px'); };
-  const close = e => { tipSet({ n: e === true || (e && e.currentTarget === b) ? 2 : tipGet().n + 1, t: now() }); b.classList.remove('hint'); t.classList.add('out'); setTimeout(() => t.remove(), 220); removeEventListener('resize', place); removeEventListener('hashchange', nav); b.removeEventListener('click', close); };
-  const nav = () => { if (!location.hash || location.hash === '#/') { t.remove(); b.classList.remove('hint'); removeEventListener('resize', place); removeEventListener('hashchange', nav); b.removeEventListener('click', close); setTimeout(syncTip, 2500); return; } if (['session', 'cards', 'duel', 'lobby', 'break', 'osce', 'lab', 'scope'].includes(route().v)) close(); };
-  document.body.appendChild(t); place(); b.classList.add('hint');
+  t.className = 'sytip'; t.setAttribute('role', 'region'); t.setAttribute('aria-label', 'اعمل حساب');
+  t.innerHTML = `<span><b>احفظ تقدّمك بحساب</b><small>وكمّل من أي جهاز</small></span><button class="btn sm pri" data-y>اعمل حساب</button><button class="sy-x" data-n aria-label="مش دلوقتي">${ic('x', 2.4)}</button>`;
+  const off = () => { document.body.classList.remove('tipon'); removeEventListener('hashchange', nav); b.removeEventListener('click', close); };
+  const close = e => { tipSet({ n: e === true || (e && e.currentTarget === b) ? 2 : tipGet().n + 1, t: now() }); t.classList.add('out'); setTimeout(() => t.remove(), 240); off(); };
+  const nav = () => { if (!location.hash || location.hash === '#/') { t.remove(); off(); setTimeout(syncTip, 2500); return; } if (['session', 'cards', 'duel', 'lobby', 'break', 'osce', 'lab', 'scope'].includes(route().v)) close(); };
+  document.body.appendChild(t); document.body.classList.add('tipon');
   $('[data-y]', t).onclick = () => { close(true); syncUI(); }; $('[data-n]', t).onclick = close;
-  b.addEventListener('click', close); addEventListener('resize', place); addEventListener('hashchange', nav);
+  b.addEventListener('click', close); addEventListener('hashchange', nav);
 }
 
 /* ---------- home ----------
@@ -496,7 +496,7 @@ function heroOn() {
   // the first time in: black room, the word comes up, the plate lands and the lights come on
   let first = !calm && !document.hidden; try { first = first && !sessionStorage.getItem('mmr-intro'); sessionStorage.setItem('mmr-intro', '1'); } catch (e) {}
   const pre = $('#pre'), was = pre ? Math.max(0, 420 - (performance.now() - (window.PRE0 || 0))) : 0;
-  if (first) { el.dataset.k = 'off'; bgs.forEach(x => x.classList.remove('on')); busy = true; el.classList.add('in1'); if (pre) el.classList.add('noup'); const go1 = () => { if (dead) return; drop(im[SHI], SHIFTS[SHI], was + (pre ? 60 : 380)); setTimeout(() => { busy = false; el.classList.add('up'); io.observe(el); }, was + 1000); }; im[SHI].classList.remove('on'); Promise.all([im[SHI].decode(), need(SHIFTS[SHI])]).then(go1, go1); } else { el.classList.add('up'); io.observe(el); }
+  if (first) { el.dataset.k = 'off'; bgs.forEach(x => x.classList.remove('on')); busy = true; el.classList.add('in1'); if (pre) el.classList.add('noup'); const go1 = () => { if (dead) return; bgs[SHI].classList.add('warm'); drop(im[SHI], SHIFTS[SHI], was + (pre ? 60 : 380)); setTimeout(() => { busy = false; el.classList.add('up'); io.observe(el); }, was + 1000); }; im[SHI].classList.remove('on'); Promise.all([im[SHI].decode(), need(SHIFTS[SHI])]).then(go1, go1); } else { el.classList.add('up'); io.observe(el); }
   // everything below the entrance is fetched and unpacked while nothing else is happening, so the first scroll is smooth
   const idle = window.requestIdleCallback || (f => setTimeout(f, 600));
   setTimeout(() => idle(async () => { for (const k of SHIFTS) { if (dead) return; await need(k); } const u = [...$$('.hm img').map(i => { i.loading = 'eager'; return i; }), ...SHIFTS.map(k => { const i = new Image(); i.src = `img/home/bgs-${k}.webp`; return i; })]; for (const i of u) { if (dead) return; try { await i.decode(); } catch (e) {} } }), first ? 1900 : 700);
@@ -1247,7 +1247,7 @@ const EMB = {
   phar: `<g transform="rotate(-40 34 28)"><path d="M34 19H20a9 9 0 0 0 0 18h14z" class="sd"/><path d="M34 19h14a9 9 0 0 1 0 18H34z" class="bd"/><path d="M17.5 24h9" class="hl"/></g><circle cx="49" cy="50" r="8.5" class="bd"/><path d="M43 44l12 12" class="ln th"/><circle cx="11" cy="14" r="2.2" class="sd"/><circle cx="19" cy="8.5" r="1.5" class="sd"/>`,
 };
 const embSvg = id => `<svg viewBox="0 0 64 64" aria-hidden="true">${EMB[id] || ''}</svg>`;
-const emb = (id, cls = '') => `<span class="emb ${cls}" data-s="${id}">${embSvg(id)}</span>`;
+const emb = (id, cls = '') => `<span class="emb ${cls}" data-s="${id}"><img src="img/home/s_${id}.webp" alt="" width="144" height="144" decoding="async"></span>`;
 
 /* ---------- istighfar break ---------- */
 const PHR = ['أستغفر الله', 'أستغفر الله وأتوب إليه', 'رب اغفر لي وتب عليّ'];

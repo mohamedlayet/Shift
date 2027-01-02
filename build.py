@@ -105,6 +105,20 @@ html = f"""<!doctype html>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#C41E3A">
 <link rel="icon" href="{icon}">
+<link rel="apple-touch-icon" href="img/icon/180.png">
+<meta name="apple-mobile-web-app-title" content="Shift!">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shift!">
+<meta property="og:title" content="Shift!">
+<meta property="og:description" content="أسئلة وملخصات ومعمل 3D لـ Foundation 2">
+<meta property="og:url" content="https://mohamedlayet.github.io/Shift/">
+<meta property="og:image" content="https://mohamedlayet.github.io/Shift/img/icon/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shift! Foundation 2">
+<meta name="twitter:card" content="summary_large_image">
+<script>/* an iPhone keeps a home-screen app's saved progress apart from Safari's, so only the others open as an app */if(!/iP(hone|ad|od)/.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){{var mf=document.createElement('link');mf.rel='manifest';mf.href='manifest.webmanifest';document.head.appendChild(mf)}}</script>
 <link rel="preload" href="fonts/bricolage-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/readex-var.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{{var s=JSON.parse(localStorage.getItem('mmr-v3')||'{{}}').set||{{}},t=s.theme||'auto';document.documentElement.dataset.accent=s.accent||'crimson';document.documentElement.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t}}catch(e){{}}if(!location.hash||location.hash==='#/'){{document.documentElement.dataset.pre=1;window.PRE0=performance.now()}}</script>

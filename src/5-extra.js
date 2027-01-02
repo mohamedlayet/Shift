@@ -10,7 +10,7 @@ const EMB = {
   phar: `<g transform="rotate(-40 34 28)"><path d="M34 19H20a9 9 0 0 0 0 18h14z" class="sd"/><path d="M34 19h14a9 9 0 0 1 0 18H34z" class="bd"/><path d="M17.5 24h9" class="hl"/></g><circle cx="49" cy="50" r="8.5" class="bd"/><path d="M43 44l12 12" class="ln th"/><circle cx="11" cy="14" r="2.2" class="sd"/><circle cx="19" cy="8.5" r="1.5" class="sd"/>`,
 };
 const embSvg = id => `<svg viewBox="0 0 64 64" aria-hidden="true">${EMB[id] || ''}</svg>`;
-const emb = (id, cls = '') => `<span class="emb ${cls}" data-s="${id}">${embSvg(id)}</span>`;
+const emb = (id, cls = '') => `<span class="emb ${cls}" data-s="${id}"><img src="img/home/s_${id}.webp" alt="" width="144" height="144" decoding="async"></span>`;
 
 /* ---------- istighfar break ---------- */
 const PHR = ['أستغفر الله', 'أستغفر الله وأتوب إليه', 'رب اغفر لي وتب عليّ'];

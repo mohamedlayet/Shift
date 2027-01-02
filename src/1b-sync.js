@@ -254,12 +254,12 @@ function syncTip() {
   if (SY.on || !tipDue() || $('.sytip')) return;
   if (['session', 'cards', 'duel', 'lobby', 'break', 'osce', 'lab', 'scope'].includes(route().v) || $('.ov') || ($('#sh') && scrollY < innerHeight * .4) || document.hidden) return void setTimeout(syncTip, 2500); // never interrupt solving, never cover the entrance
   const b = $('#b-sync'), t = document.createElement('div');
-  t.className = 'sytip'; t.setAttribute('role', 'dialog'); t.setAttribute('aria-label', 'اعمل حساب');
-  t.innerHTML = `<b>احفظ تقدّمك بحساب</b><p>اسم مستخدم وباسورد، وتكمّل من أي جهاز. من غير إيميل.</p><div class="row"><button class="btn sm pri" data-y>اعمل حساب</button><button class="btn sm ghost" data-n>مش دلوقتي</button></div>`;
-  const place = () => { const r = b.getBoundingClientRect(), w = t.offsetWidth, c = r.left + r.width / 2, x = Math.max(12, Math.min(document.documentElement.clientWidth - w - 12, c - w / 2)); t.style.left = x + 'px'; t.style.top = r.bottom + 12 + 'px'; t.style.setProperty('--ax', c - x + 'px'); };
-  const close = e => { tipSet({ n: e === true || (e && e.currentTarget === b) ? 2 : tipGet().n + 1, t: now() }); b.classList.remove('hint'); t.classList.add('out'); setTimeout(() => t.remove(), 220); removeEventListener('resize', place); removeEventListener('hashchange', nav); b.removeEventListener('click', close); };
-  const nav = () => { if (!location.hash || location.hash === '#/') { t.remove(); b.classList.remove('hint'); removeEventListener('resize', place); removeEventListener('hashchange', nav); b.removeEventListener('click', close); setTimeout(syncTip, 2500); return; } if (['session', 'cards', 'duel', 'lobby', 'break', 'osce', 'lab', 'scope'].includes(route().v)) close(); };
-  document.body.appendChild(t); place(); b.classList.add('hint');
+  t.className = 'sytip'; t.setAttribute('role', 'region'); t.setAttribute('aria-label', 'اعمل حساب');
+  t.innerHTML = `<span><b>احفظ تقدّمك بحساب</b><small>وكمّل من أي جهاز</small></span><button class="btn sm pri" data-y>اعمل حساب</button><button class="sy-x" data-n aria-label="مش دلوقتي">${ic('x', 2.4)}</button>`;
+  const off = () => { document.body.classList.remove('tipon'); removeEventListener('hashchange', nav); b.removeEventListener('click', close); };
+  const close = e => { tipSet({ n: e === true || (e && e.currentTarget === b) ? 2 : tipGet().n + 1, t: now() }); t.classList.add('out'); setTimeout(() => t.remove(), 240); off(); };
+  const nav = () => { if (!location.hash || location.hash === '#/') { t.remove(); off(); setTimeout(syncTip, 2500); return; } if (['session', 'cards', 'duel', 'lobby', 'break', 'osce', 'lab', 'scope'].includes(route().v)) close(); };
+  document.body.appendChild(t); document.body.classList.add('tipon');
   $('[data-y]', t).onclick = () => { close(true); syncUI(); }; $('[data-n]', t).onclick = close;
-  b.addEventListener('click', close); addEventListener('resize', place); addEventListener('hashchange', nav);
+  b.addEventListener('click', close); addEventListener('hashchange', nav);
 }
